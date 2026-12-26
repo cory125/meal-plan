@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muscle meal plan</title>
+<meta name="description" content="A personal meal planner: your own calorie and protein targets, a dinner for every night, cooking steps and a Woolworths shopping list.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meal plan"><meta name="theme-color" content="#86123f">
+<meta property="og:title" content="Muscle meal plan"><meta property="og:description" content="Get your own meal plan, dinners and shopping list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c0a13);--ink:light-dark(#2a0a18,#fbeaf1);--soft:light-dark(#6d4a59,#d0a9ba);--line:light-dark(#ecdbe2,#46202f);--beet:light-dark(#86123f,#5c0b2b);--link:light-dark(#86123f,#ffb0cb);--tint:light-dark(#fbeef3,#2e1220);--sun:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;text-align:start}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:680px;margin:auto;padding-inline:20px}
+.soft{color:var(--soft);font-size:15px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--beet);color:#fff;padding-block:24px 28px}
+.plate{position:relative;width:min(72vw,290px);margin:20px auto 22px;aspect-ratio:1}
+.plate svg{width:100%;height:100%;display:block}
+.plate circle.seg{fill:none;stroke-width:11;stroke:#ffffff38;transition:stroke .3s}.plate circle.on{stroke:var(--sun)}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#2a0a18}
+.mid b{font:700 46px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pair b{font:700 24px/1.2 Gabarito,sans-serif}
+.bar{height:8px;border-radius:9px;background:#ffffff38;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .3s}
+.water b,.water span{white-space:nowrap}.water{display:flex;justify-content:space-between;align-items:center}
+.water button{width:44px;border-radius:50%;background:#ffffff26;font-size:24px;line-height:1;text-align:center}
+.water button:disabled{opacity:.4}
+</style>
+<main>
+<section id="p-home">
+<style>
+.hero{background:var(--beet);color:#fff;padding-block:28px 26px}.hero p{max-width:46ch;margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.nums b{display:block;font:700 28px/1.1 Gabarito,sans-serif;color:var(--sun)}.nums span{font-size:14px}
+form{padding-block:8px 20px}fieldset{border:0;margin:26px 0 0;padding:0}legend,.lab{font:600 18px/1.2 Gabarito,sans-serif;padding:0 0 8px;display:block}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.two label{font-size:15px;font-weight:600}
+input[type=number],select{width:100%;min-height:48px;margin-top:4px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.opts{display:grid;gap:8px}.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.opts label,.check{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-weight:500}
+.opts label:has(:checked){border-color:var(--link);background:var(--tint)}.opts input,.check input{width:20px;height:20px;flex:none;margin:0;accent-color:#b3205c}
+.err{color:light-dark(#a3121b,#ffb3b3);font-weight:600;padding-block:10px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.row .go{padding-inline:20px}
+.card{padding-block:24px 0}.card p{margin-top:6px}
+</style>
+<div id="intro" class="hero"><div class="w"><h1>A meal plan sized for you</h1><p>Enter your details and goal. The app sets your calories, protein, meals, portions and shopping list to match.</p></div></div>
+<div id="mine" hidden><div class="hero"><div class="w"><h1 id="hgoal"></h1><p id="hwhy"></p><div class="nums"><div><b id="hk"></b><span>kcal a day</span></div><div><b id="hp"></b><span>protein a day</span></div><div><b id="hw"></b><span>water a day</span></div></div></div></div>
+<div class="w"><div id="hnote" class="card"></div>
+<div class="card" id="weigh"><h2>Weekly weigh-in</h2><p class="soft" id="wlast"></p><div class="row" style="padding-top:8px"><label for="wkg"><b>Weight today (kg)</b><input type="number" id="wkg" inputmode="decimal" step="0.1" min="35" max="300"></label><button class="go" id="wsave" type="button">Save</button></div><p id="wmsg" role="status"></p><p class="soft">Your targets, portions and shopping list update each time. After 3 weeks, calories also adjust if your weight isn't moving as planned.</p></div>
+<div class="card"><button class="plain" id="edit" type="button">Change my details or goal</button></div></div></div>
+<form id="pf" class="w" novalidate>
+<fieldset><legend>Gender</legend><div class="opts"><label><input type="radio" name="g" id="g-f" value="f">Female</label><label><input type="radio" name="g" id="g-m" value="m">Male</label><label><input type="radio" name="g" id="g-o" value="o">Non-binary or rather not say</label></div><p class="soft" style="padding-top:6px">Used only to estimate energy needs.</p></fieldset>
+<fieldset><legend>About you</legend><div class="two"><label for="f-age">Age<input type="number" id="f-age" inputmode="numeric" min="18" max="100"></label><label for="f-h">Height, cm<input type="number" id="f-h" inputmode="decimal" min="120" max="230"></label><label for="f-w">Weight, kg<input type="number" id="f-w" inputmode="decimal" step="0.1" min="35" max="300"></label></div></fieldset>
+<fieldset><legend>Goal</legend><div class="opts" id="goals"></div></fieldset>
+<fieldset><legend>Activity</legend><label for="f-days"><b>Exercise days each week</b><select id="f-days"><option value="">Choose</option><option value="0">None</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></label><label class="check" style="margin-top:10px"><input type="checkbox" id="f-feet">I'm on my feet most of the working day</label></fieldset>
+<fieldset><legend>How you eat</legend><select id="f-diet" aria-label="How you eat"><option value="all">I eat everything</option><option value="pesc">Pescatarian</option><option value="veg">Vegetarian</option><option value="vegan">Vegan</option></select></fieldset>
+<fieldset><legend>Foods to avoid</legend><div class="opts c2" id="avoid"></div><p class="soft" style="padding-top:8px">Meals with these foods are changed or swapped. If you have an allergy or coeliac disease, still check every label. The app can't guarantee a product is free of traces.</p></fieldset>
+<fieldset><legend>Health</legend><label class="check"><input type="checkbox" id="f-care"><span>I'm pregnant or breastfeeding, or a health condition or past eating disorder affects how I eat</span></label></fieldset>
+<p class="err" id="ferr" role="alert" hidden></p>
+<div style="padding-top:20px"><button class="go" type="submit" id="fsave">Create my plan</button></div>
+<p style="padding-top:8px"><button class="plain" type="button" id="cancel" hidden>Cancel</button></p></form>
+<div class="w"><div class="card" id="inst" hidden><h2>Install the app</h2><p id="insth"></p><button class="go" id="instb" type="button" style="margin-top:12px" hidden>Install</button></div>
+<div class="card" id="share"><h2>Share the app</h2><p class="soft">Anyone can scan this or open the link to make their own plan. Your details aren't included.</p>
+<div id="qr" style="width:220px;background:#fff;border-radius:16px;padding:14px;margin:14px auto"></div><p id="qurl" style="text-align:center;overflow-wrap:anywhere"></p>
+<div class="acts" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px"><button id="shgo" type="button">Share link</button><button id="shcp" type="button">Copy link</button></div><p id="shmsg" class="soft" role="status"></p></div></div>
+<div class="w" style="padding-bottom:24px;padding-top:24px"><p class="soft" id="priv">Your details, ticks and weigh-ins stay on this device. Everyone who opens the link gets their own separate plan, and nobody else can see yours.</p><p class="soft" id="saved" role="status"></p><p class="soft" style="padding-top:8px">For adults. Targets are estimates, not medical advice.</p><button class="plain" type="button" id="wipe" hidden>Delete my details</button></div>
+</section>
+<section id="p-today" hidden>
+ <div class="top"><div class="w">
+  <h1 id="dayname">Today</h1><p id="date"></p>
+  <div class="plate"><svg id="ring" viewBox="0 0 120 120" role="img" aria-label="Calories eaten today, by meal"></svg><div class="mid"><b id="kcal">0</b><span id="kcalOf"></span></div></div>
+  <div class="pair"><div><span>Protein</span><br><b id="prot"></b><div class="bar"><i id="protBar"></i></div></div>
+  <div><div class="water"><button id="less" aria-label="Remove a 250 ml glass">−</button><div style="text-align:center"><span>Water</span><br><b id="litres"></b></div><button id="more" aria-label="Add a 250 ml glass">+</button></div><div class="bar"><i id="waterBar"></i></div><small id="wof" style="font-size:14px"></small></div></div>
+ </div></div>
+<style>
+.list{padding-block:12px}
+.meal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.tick{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.tick i{width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}
+[aria-pressed=true]>i{background:var(--sun);border-color:var(--sun)}[aria-pressed=true]>i::after{content:"";width:7px;height:13px;border:solid #2a0a18;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.open{padding:14px 0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.open .soft{grid-column:1}.open em{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;text-align:end;font-size:14px;color:var(--soft)}
+</style>
+ <div class="w list" id="meals"></div><div class="w"><a id="wkend" href="#week" style="display:inline-block;padding:10px 0;color:var(--link);font-weight:600" hidden></a></div>
+</section>
+<section id="p-dinners" hidden>
+<style>
+#p-dinners a,#src a{color:var(--link);font-weight:600}.night{border-bottom:1px solid var(--line);padding:16px 0}.night .d{font-weight:600;color:var(--link)}.night h2{margin:2px 0 4px;font-size:22px}
+.night .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.acts button,.pickd{border-radius:12px;font-weight:600;text-align:center}
+.acts button:first-child{background:var(--sun);color:#2a0a18}.acts button:last-child{border:2px solid var(--line)}
+.pickd{display:block;width:100%;text-align:start;border:2px solid var(--line);padding:12px 14px;margin-top:8px}.pickd small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+summary{min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer;margin-top:12px}
+</style>
+ <div class="w head"><h1>Dinner plan</h1><div class="seg" id="dnseg"></div><p class="soft" id="dnote"></p></div>
+ <div class="w" id="nights"></div><div class="w" style="padding-block:18px"><button class="go" id="dshop" type="button">Shopping list for these dinners</button><h2 style="padding-top:30px">More Jamie Oliver ideas</h2><p class="soft">These open his website, where you can read his original recipes. They don't add to your shopping list.</p><ul class="tips"><li><a href="https://www.jamieoliver.com/inspiration/quick-easy-healthy-dinner-ideas">Quick and healthy dinner ideas</a></li><li><a href="https://www.jamieoliver.com/inspiration/hassle-free-healthy-dinners/">Hassle-free healthy dinners</a></li><li><a href="https://www.jamieoliver.com/recipes/salmon/">Salmon recipes</a></li><li><a href="https://www.jamieoliver.com/recipes/course/healthy-vegetarian/">Healthy vegetarian recipes</a></li></ul></div>
+</section>
+<section id="p-week" hidden>
+<style>
+.head{padding-block:28px 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin-block:14px}
+.seg button{text-align:center;border-radius:11px;font-weight:600}.seg [aria-pressed=true]{background:var(--beet);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px}.pick button{border:2px solid var(--line);border-radius:12px;text-align:center;font-weight:600}.pick [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a0a18}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.days button{text-align:center;border-radius:12px;background:var(--tint);font-weight:600;padding:0;font-size:14px}
+.days [aria-pressed=true]{background:var(--beet);color:#fff}
+</style>
+ <div class="w head"><h1>Your week</h1><div class="seg" id="wkseg"></div></div><div class="w days" id="days"></div>
+ <div class="w list"><h2 id="wname" style="padding-top:12px"></h2><p class="soft" id="wsum"></p><div id="wmeals"></div><h2 style="padding-top:32px">Weekend menu</h2><p class="soft">Changes each week. Tap another to swap it, and the shopping list updates.</p><div class="pick" id="menus"></div><p class="soft" id="mdesc"></p></div>
+</section>
+<section id="p-prep" hidden>
+<style>.tips{list-style:none;margin:0;padding:0}.tips li{padding:14px 0;border-bottom:1px solid var(--line)}</style>
+ <div class="w head"><h1>Prep and fuel</h1></div>
+ <div class="w"><h2>Batch cook and store safely</h2><ul class="tips" id="prep"></ul><h2 style="padding-top:32px">Fuel your training</h2><ul class="tips" id="fuel"></ul>
+ <p class="soft" style="padding-block:20px">Calories and protein are estimates. If you have a medical condition or take regular medication, check the plan with your GP or a dietitian.</p></div>
+</section>
+<section id="p-shop" hidden>
+<style>
+.shop h2{padding-top:26px;padding-bottom:4px}.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:6px 0;border-bottom:1px solid var(--line)}
+.item>i{margin-left:8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}
+.item[aria-pressed=true] span{text-decoration:line-through;color:var(--soft)}
+.item small{display:block;font-size:14px;color:var(--soft)}.tag{color:#2a0a18;background:var(--sun);border-radius:6px;padding:1px 7px;font-size:13px;margin-inline-end:2px}
+.item[aria-pressed=true] small{text-decoration:none}#upd{background:var(--tint);border-radius:16px;padding:16px;margin-top:10px}#upd ul{margin:8px 0;padding-left:20px}#upd p{margin-top:6px}
+.plain{color:var(--link);font-weight:600;padding:0}
+</style>
+ <div class="w head"><h1>Woolworths list</h1><div class="seg" id="shseg"></div><div class="seg" id="odseg"></div><p class="soft" id="smenu"></p><p class="soft" id="left" style="padding-top:6px"></p></div>
+ <div class="w"><div id="upd" hidden></div></div><div class="w shop" id="shop"></div><div class="w" style="padding-top:16px"><button class="plain" id="clear">Clear all ticks</button></div>
+</section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav a{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:600;border-radius:12px}
+nav a[aria-current]{color:var(--link);background:var(--tint)}nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;inset:auto 16px 92px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 8px 4px 16px;display:flex;justify-content:space-between;align-items:center;z-index:6}#toast button{font-weight:700;padding-inline:12px}
+</style>
+<nav aria-label="Main"><div>
+<a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.500V20h14V9.500M10 20v-6h4v6"/></svg>Home</a>
+<a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Today</a>
+<a href="#dinners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg>Dinners</a>
+<a href="#week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Week</a>
+<a href="#prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2 10h20M9 6V3M15 6V3"/></svg>Prep</a>
+<a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Shop</a>
+</div></nav>
+<div id="toast" role="status" hidden><span>Ticks cleared</span><button id="undo">Undo</button></div>
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:680px;max-height:92dvh;margin:auto auto 0;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1c0a13a8}
+.dh{position:sticky;top:0;background:var(--beet);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh button{flex:none;width:44px;padding:0;font-size:28px;line-height:1;text-align:center;border-radius:50%;background:#ffffff26}
+.db{padding:20px}.db ul{margin:8px 0 24px;padding-left:20px}.db ol{list-style:none;margin:8px 0 24px;padding:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.step b{width:34px;height:34px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.step[aria-pressed=true]{color:var(--soft)}.step[aria-pressed=true] b{background:var(--sun);color:#2a0a18}
+.go{width:100%;min-height:52px;border-radius:14px;background:var(--sun);color:#2a0a18;font-weight:700;text-align:center}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><p id="dn"></p></div><button id="dx" aria-label="Close">×</button></div>
+<div class="db"><h3>Ingredients</h3><ul id="di"></ul><h3>Method</h3><p class="soft">Tap a step when it's done.</p><ol id="ds"></ol><p class="soft" id="src" style="padding-bottom:16px"></p><button class="go" id="de"></button><p style="padding-top:10px"><button class="plain" id="dl">See the shopping list for this week's dinners</button></p></div></dialog>
+<dialog id="sd" aria-labelledby="st"><div class="dh"><div><h2 id="st"></h2><p>Your shopping list updates to match.</p></div><button id="sx" aria-label="Close">×</button></div><div class="db" id="sb"></div></dialog>
+<script>
+{
+// Foods: [name, unit, kcal per unit, protein g per unit, role, tags, shop key, shop amount per unit]
+// role: p = protein food, c = energy food (both are resized per person), x = same for everyone
+const G={
+chicken:['chicken breast','g',1.1,.225,'p','poultry','chicken',1],turkey:['turkey mince','g',1.5,.24,'p','poultry','turkey',1],
+salmon:['salmon','g',2.05,.2,'p','fish','salmon',1],beef:['lean beef strips','g',1.4,.215,'p','redmeat','beef',1],
+prawn:['raw prawn meat','g',.6,.14,'p','shellfish','prawn',1],kanga:['kangaroo or lean steak','g',1,.22,'p','redmeat','kanga',1],
+barra:['barramundi fillet','g',1.2,.2,'p','fish','barra',1],tuna:['tuna (185 g tin)','tin',150,33,'p','fish','tuna',1],
+mince:['lean beef mince','g',1.5,.21,'p','redmeat','mince',1],tofu:['firm tofu','g',1.25,.14,'p','soy','tofu',1],edamame:['shelled edamame','g',1.25,.11,'p','soy','edamame',1],
+egg:['eggs','ea',75,6.5,'p','egg','egg',1],yog:['high-protein yoghurt','g',.75,.1,'p','dairy','yog',1],soyyog:['plain soy yoghurt','g',.7,.05,'p','soy','soyyog',1],
+milk:['milk','ml',.48,.034,'x','dairy','milk',1],soymilk:['soy milk','ml',.48,.034,'x','soy','soymilk',1],
+whey:['whey protein','scoop',120,24,'x','dairy','whey',1],pea:['pea protein powder','scoop',120,24,'x','','pea',1],
+feta:['feta','g',2.7,.17,'c','dairy','feta',1],nuts:['unsalted nuts','g',6,.2,'c','nuts','nuts',1],peanut:['unsalted peanuts','g',6,.25,'c','nuts','peanut',1],
+oats:['oats','g',3.8,.13,'c','gluten','oats',1],bread:['wholegrain toast','slice',90,4,'c','gluten','bread',1],gfbread:['gluten-free toast','slice',90,2,'c','','gfbread',1],
+wrap:['large wholegrain wraps','ea',170,5,'c','gluten','wrap',1],gfwrap:['large gluten-free wraps','ea',170,3,'c','','gfwrap',1],
+pasta:['dry pasta','g',3.5,.13,'c','gluten','pasta',1],gfpasta:['dry gluten-free pasta','g',3.5,.07,'c','','gfpasta',1],
+couscous:['dry couscous','g',3.6,.125,'c','gluten','couscous',1],noodle:['dry rice noodles','g',3.5,.06,'c','','noodle',1],
+rice:['cooked rice','cup',220,4,'c','','rice',65],potato:['potatoes','g',.77,.02,'c','','potato',1],sweet:['sweet potato','g',.86,.016,'c','','sweet',1],
+cake:['rice cakes','ea',35,.7,'c','','cake',1],bbean:['black beans','tin',260,16,'c','','bbean',1],lentil:['lentils','tin',220,16,'c','','lentil',1],chick:['chickpeas','tin',240,13,'c','','chick',1],
+avo:['avocado','avo',320,4,'c','','avo',1],oil:['olive oil','tsp',40,0,'c','','oil',1],
+banana:['banana','one',100,1,'x','','banana',1],fruit:['1 piece of fruit','as',80,1,'x','','fruit',1],apple:['1 grated apple','as',80,0,'x','','fruit',1],berry:['Berries','as',40,1,'x','','berry',80],
+corn:['1 corn cob','as',90,3,'x','','corn',1],tom:['1 tin diced tomatoes','as',80,4,'x','','tom',1],spin:['Spinach and tomato','as',30,2,'x','','spin',1],veg:['Vegetables','as',80,4,'x','','veg',300],salad:['Salad','as',40,2,'x','','veg',150]};
+const FLAV={soy:'soy gluten',tamari:'soy'};
+// When a food is avoided: use the substitute, or leave out foods marked optional, or change the whole meal.
+const SUB={dairy:{yog:'soyyog',milk:'soymilk',whey:'pea'},gluten:{bread:'gfbread',wrap:'gfwrap',pasta:'gfpasta',soy:'tamari'}},OPT=['nuts','peanut','feta'];
+const RICE='Simmer {rice.dry} dry rice in {rice.water} water, covered, for 12 minutes. Rest 10 minutes.';
+const SPUD='Cut the potatoes into chunks. Boil 15 minutes, until tender.';
+// Meals: slot, title, foods, flavours, method. {food} prints that food's amount for the serves being cooked.
+const R={
+oats:['b','Berry oats with yoghurt',{oats:90,yog:200,banana:1,berry:1,nuts:30},'',['Put {oats} oats in a deep bowl and cover with water by about 2 cm.','Microwave on high for 2 minutes. Stir, then cook 30-60 seconds more until thick.','Top with everything else on the list.','No-cook option: mix the oats, yoghurt, berries and a splash of water, then chill overnight.']],
+pancake:['b','Banana oat protein pancakes',{oats:70,banana:1,egg:2,yog:150,berry:1},'',['Blend {oats} oats, the banana and {egg} until smooth. Rest 5 minutes.','Heat a non-stick pan on medium. Pour in small pancakes.','Cook 2 minutes, until bubbles form. Flip and cook 1-2 minutes more, until set through.','Top with the yoghurt and berries.']],
+shak:['b','Shakshuka',{egg:3,tom:1,bread:2,yog:100,fruit:1,oil:1,feta:30},'garlic cumin',['Heat {oil} oil in a small pan. Cook garlic and 1 tsp cumin for 1 minute.','Add the tomatoes and simmer 8 minutes, until thick.','Make a well for each egg and crack in {egg}. Cover and cook 5-7 minutes, until the whites are set.','Add any toppings listed. Serve with the toast, and have the yoghurt and fruit on the side.']],
+omelette:['b','Spinach omelette',{egg:3,spin:1,bread:2,yog:100,fruit:1,oil:1,feta:30},'',['Heat {oil} oil in a non-stick pan. Wilt the spinach and tomato for 1-2 minutes, then set aside.','Beat {egg} and pour in. Cook 2-3 minutes, drawing in the edges, until set.','Add the vegetables and any toppings listed, then fold.','Serve with the toast, and have the yoghurt and fruit on the side.']],
+bircher:['b','Overnight apple bircher',{oats:90,yog:200,apple:1,berry:1,nuts:30},'',['The night before, mix {oats} oats, the yoghurt, grated apple and half a cup of water.','Cover and refrigerate overnight.','Loosen with a splash of water, then add everything else on the list.']],
+friedrice:['b','Egg and veg fried rice',{egg:3,rice:1,veg:1,yog:150,fruit:1,oil:1},'soy',['The night before, cook the rice with dinner and refrigerate it within 2 hours.','Heat {oil} oil in a wok on high. Stir-fry a handful of the vegetables for 2 minutes.','Add {rice} cold cooked rice. Cook 3-4 minutes, until steaming hot.','Push aside, scramble {egg} until set, then mix with 2 tsp reduced-salt soy sauce.','Have the yoghurt and fruit on the side.']],
+scramble:['b','Tofu scramble and potatoes',{tofu:200,potato:250,spin:1,avo:.25,oil:2,banana:1},'paprika',['Boil {potato} diced potatoes for 10 minutes, until tender. Drain.','Heat {oil} oil in a pan and brown the potatoes for 5 minutes.','Crumble in {tofu} tofu with 1 tsp paprika. Cook 4-5 minutes.','Stir in the spinach and tomato to wilt. Serve with avocado, and the banana on the side.']],
+pboats:['b','Peanut banana protein oats',{oats:90,pea:1,banana:1,berry:1,peanut:30},'',['Put {oats} oats in a deep bowl and cover with water by about 2 cm.','Microwave 2-3 minutes, stirring once, until thick. Cool 1 minute.','Stir in the protein powder with a splash of water.','Top with banana, berries and peanuts.']],
+eggtoast:['s','Egg toast and fruit',{egg:2,bread:2,fruit:1},'pepper',['Lower {egg} into boiling water. Cook 7 minutes for jammy, 10 minutes for firm.','Cool in cold water for 2 minutes, then peel.','Top the toast with sliced egg and pepper. Have the fruit on the side.']],
+edasnack:['s','Edamame, rice cakes and fruit',{edamame:200,cake:2,fruit:1},'lemon',['Boil {edamame} frozen edamame for 4-5 minutes. Drain.','Season with lemon and pepper.','Serve with the rice cakes and fruit.']],
+chicksnack:['s','Chickpea rice cakes and fruit',{chick:.5,cake:4,fruit:1},'lemon garlic',['Drain {chick} chickpeas. Mash with lemon, garlic and a splash of water.','Spread on the rice cakes.','Have the fruit on the side.']],
+shake:['k','Protein shake',{whey:1,milk:250,banana:1},'',['Blend the milk, banana and protein powder for 30 seconds. Add ice if you like.','No blender? Shake the powder and milk, and eat the banana.']],
+peashake:['k','Berry pea protein shake',{pea:1,banana:1,berry:1},'',['Blend the protein powder, banana and berries with 1 cup cold water for 30 seconds.']],
+chickrice:['l','Chicken rice bowl',{chicken:200,rice:1.5,salad:1,oil:3},'pepper',['Heat the oven to 200°C (180°C fan). Season {chicken} raw chicken breast.','Bake 20-25 minutes, until 75°C in the thickest part. Rest 5 minutes, then slice.',RICE,'Serve with the salad and oil.']],
+tunarice:['l','Tuna rice bowl',{tuna:1,rice:1.5,salad:1,oil:3},'lemon',[RICE,'Top each serve with drained tuna, salad, the oil and a squeeze of lemon.']],
+turkrice:['l','Turkey and bean rice bowl',{turkey:165,bbean:.5,rice:1.5,salad:1,oil:3},'paprika',[RICE,'Heat {oil} oil in a pan. Brown {turkey} turkey mince for 6-8 minutes, breaking it up.','Add 1 tsp paprika and {bbean} drained black beans. Cook 3 minutes, until no pink remains.','Serve with the rice and salad.']],
+turkwrap:['l','Turkey and black bean wraps',{turkey:165,bbean:.5,wrap:2,avo:.25,yog:50,salad:1},'cumin paprika',['Brown {turkey} turkey mince in a non-stick pan for 6-8 minutes, breaking it up.','Add 2 tsp cumin, 1 tsp paprika and {bbean} drained black beans. Cook 3 minutes, until no pink remains.','Warm the wraps when you eat. Fill with turkey, salad, avocado and yoghurt.']],
+kofta:['l','Turkey koftas and couscous',{turkey:165,couscous:80,chick:.5,yog:50,salad:1,oil:3},'garlic cumin lemon',['Mix {turkey} turkey mince with garlic, 2 tsp cumin and pepper. Shape into small koftas.','Pan-fry in {oil} oil for 10-12 minutes, turning, until 75°C in the middle.','Put {couscous} couscous in a bowl and just cover with boiling water. Stand 5 minutes, then fluff.','Stir through {chick} drained chickpeas.','Add salad and yoghurt with lemon when you serve.']],
+turknoodle:['l','Ginger turkey noodles',{turkey:165,noodle:100,veg:1,oil:2,peanut:20},'soy garlic ginger lime',['Soak {noodle} rice noodles to the packet directions, then drain.','Heat {oil} oil in a wok. Brown {turkey} turkey mince for 6-8 minutes, until no pink remains.','Add garlic, grated ginger and the vegetables. Cook 3 minutes.','Toss in the noodles, 1 tbsp reduced-salt soy sauce per serve and lime juice.','Add any toppings listed when you serve.']],
+tofubowl:['l','Tofu and black bean rice bowl',{tofu:200,bbean:.5,rice:1.5,salad:1,oil:2},'cumin paprika lime',[RICE,'Heat {oil} oil in a pan. Fry {tofu} cubed tofu for 8 minutes, turning, until golden.','Add 1 tsp cumin, 1 tsp paprika and {bbean} drained black beans. Cook 3 minutes.','Serve with the rice, salad and lime.']],
+egglentil:['l','Egg and lentil rice bowl',{egg:3,lentil:.5,rice:1.5,salad:1,oil:2},'lemon',[RICE,'Boil {egg} for 10 minutes. Cool in cold water, then peel.','Warm {lentil} drained lentils. Serve over the rice with egg, salad, oil and lemon.']],
+lentilbowl:['l','Lentil and chickpea rice bowl',{lentil:.75,chick:.5,rice:1,avo:.25,salad:1,oil:2},'cumin lemon',[RICE,'Warm {oil} oil with 1 tsp cumin. Add {lentil} lentils and {chick} chickpeas, both drained. Cook 5 minutes.','Serve over the rice with salad, avocado and lemon.']],
+salmon:['d','Salmon and potatoes',{salmon:200,potato:300,veg:1},'lemon',[SPUD,'Pat the salmon dry and season it.','Place skin-side down in a hot non-stick pan. Cook 4-5 minutes.','Flip and cook 2-3 minutes, until it flakes easily.','Steam the vegetables for 4-5 minutes and serve with lemon.']],
+beefstir:['d','Beef stir-fry',{beef:180,rice:1.5,veg:1,oil:2},'soy garlic',[RICE,'Heat {oil} oil in a wok on high.','Stir-fry {beef} beef for 2-3 minutes, then set aside on a clean plate.','Stir-fry chopped vegetables and garlic for 3-4 minutes.','Return the beef with 1 tbsp reduced-salt soy sauce. Toss 1 minute and serve.']],
+bolog:['d','Turkey bolognese',{turkey:165,pasta:100,tom:1,veg:1},'garlic italian',['Brown {turkey} turkey mince in a hot non-stick pan for 6-8 minutes.','Add garlic and chopped vegetables. Cook 4 minutes.','Add the tomatoes and 1 tsp Italian herbs. Simmer 15 minutes.','Meanwhile, boil {pasta} pasta to the packet time, then drain.','Check no pink remains in the mince, then toss through the pasta.']],
+roast:['d','Roast chicken and sweet potato',{chicken:200,sweet:350,veg:1,oil:2},'paprika',['Heat the oven to 200°C (180°C fan).','Cut {sweet} sweet potato into 2 cm chunks. Toss in half the oil and roast 15 minutes.','Rub {chicken} chicken with the rest of the oil and 1 tsp paprika. Add to the tray.','Roast 20-25 minutes more, until the chicken reaches 75°C in the thickest part.','Rest 5 minutes. Steam the vegetables and serve.']],
+prawns:['d','Garlic soy prawns and rice',{prawn:220,rice:1.5,veg:1,oil:2},'soy garlic lemon',[RICE,'Pat the thawed prawns dry.','Heat {oil} oil in a pan on high. Cook chopped vegetables and garlic for 3-4 minutes.','Add {prawn} prawns. Cook 2-3 minutes, turning, until pink and opaque.','Add 1 tbsp reduced-salt soy sauce and a squeeze of lemon, then serve.']],
+kanga:['d','Kangaroo steak and potatoes',{kanga:200,potato:300,veg:1,oil:2},'pepper',[SPUD,'Take the steak out of the fridge 10 minutes before cooking. Rub with the oil.','Cook in a very hot pan for 2-3 minutes each side for medium-rare. Thicker steaks need longer.','Rest 5 minutes, then slice across the grain. Kangaroo toughens if overcooked.','Steam the vegetables and serve.']],
+curry:['d','Chicken and lentil curry',{chicken:200,lentil:.5,rice:1.5,tom:1,veg:1},'garlic curry',['Dice {chicken} chicken. Brown in a non-stick pan for 5 minutes.','Add garlic, chopped vegetables and 1 tbsp curry powder. Cook 2 minutes.','Add the tomatoes and {lentil} drained lentils. Simmer 15 minutes.',RICE,'Check the chicken is cooked through with no pink, then serve over the rice.']],
+fajita:['d','Beef fajita rice bowl',{beef:200,rice:1.5,veg:1,avo:.25,oil:2},'cumin paprika lemon',[RICE,'Toss {beef} beef with 1 tsp cumin, 1 tsp paprika and a squeeze of lemon.','Heat {oil} oil in a pan on high. Cook the beef 2-3 minutes, then set aside on a clean plate.','Cook sliced capsicum and onion for 5 minutes, until charred at the edges.','Return the beef for 1 minute. Serve over the rice with avocado.']],
+peri:['d','Peri-peri chicken and corn',{chicken:200,potato:300,corn:1,salad:1,oil:2},'paprika chilli garlic lemon',['Heat the oven to 200°C (180°C fan). Roast {potato} potato chunks in half the oil for 15 minutes.','Rub {chicken} chicken with the rest of the oil, 1 tsp paprika, a pinch of chilli, garlic and lemon.','Add the chicken to the tray. Roast 20-25 minutes, until 75°C in the thickest part.','Boil the corn for 5 minutes.','Rest the chicken 5 minutes, then serve with the salad.']],
+barra:['d','Barramundi with lemon potatoes',{barra:200,potato:400,veg:1,oil:3},'lemon italian',['Heat the oven to 200°C (180°C fan). Roast {potato} potato chunks in half the oil for 35-40 minutes.','Pat the fish dry. Heat the remaining oil in a pan on medium-high.','Cook skin-side down for 4-5 minutes. Flip and cook 2-3 minutes, until it flakes easily.','Steam the vegetables for 4 minutes. Finish with lemon and Italian herbs.']],
+souv:['d','Chicken souvlaki bowl',{chicken:200,rice:1.5,salad:1,oil:2,feta:30},'garlic lemon italian',['Dice {chicken} chicken. Toss with the oil, garlic, lemon and 1 tsp Italian herbs. Chill 15 minutes.',RICE,'Pan-fry the chicken on medium-high for 8-10 minutes, turning, until cooked through with no pink.','Serve over the rice with the salad and any toppings listed.']],
+thai:['d','Thai-style beef salad',{beef:200,rice:1.5,salad:1,oil:1,peanut:15},'soy garlic lime chilli',[RICE,'Mix lime juice, 1 tbsp reduced-salt soy sauce, garlic and a pinch of chilli for the dressing.','Heat {oil} oil in a pan on high. Sear {beef} beef for 2-3 minutes.','Toss the beef with the salad and dressing.','Serve with the rice and any toppings listed.']],
+gingerch:['d','Ginger-soy chicken and greens',{chicken:200,rice:1.5,veg:1,oil:2},'soy garlic ginger',[RICE,'Slice {chicken} chicken thinly.','Heat {oil} oil in a wok on high. Stir-fry the chicken for 6-8 minutes, until cooked through with no pink.','Add garlic, ginger and the vegetables. Cook 2-3 minutes.','Add 1 tbsp reduced-salt soy sauce, toss, and serve over the rice.']],
+traysalmon:['d','Tray-baked salmon, greens and rice',{salmon:200,rice:1.5,veg:1,oil:2},'soy garlic ginger',['Heat the oven to 200°C (180°C fan). Line a tray with baking paper.',RICE,'Toss the vegetables in the oil on the tray. Roast 8 minutes.','Mix 1 tbsp reduced-salt soy sauce with garlic and grated ginger. Add {salmon} salmon to the tray and spoon the sauce over.','Roast 10-12 minutes, until the salmon flakes easily. Serve over the rice.']],
+basilch:['d','Chilli basil chicken noodles',{chicken:200,noodle:90,veg:1,oil:2},'soy garlic chilli basil lime',['Soak {noodle} rice noodles to the packet directions, then drain.','Slice {chicken} chicken thinly.','Heat {oil} oil in a wok on high. Stir-fry the chicken for 6-8 minutes, until cooked through with no pink.','Add garlic, a pinch of chilli and the vegetables. Cook 3 minutes.','Toss in the noodles, 1 tbsp reduced-salt soy sauce, lime juice and a handful of basil.']],
+rissole:['d','Veg-packed beef rissoles and sweet potato mash',{mince:180,sweet:350,veg:1,oil:1},'garlic italian',['Boil {sweet} chopped sweet potato for 12-15 minutes, until soft. Drain and mash.','Grate a third of the vegetables and squeeze dry. Mix with {mince} beef mince, garlic and 1 tsp Italian herbs. Shape into 3-4 flat rissoles.','Heat {oil} oil in a pan on medium. Cook the rissoles 5-6 minutes each side, until 75°C in the middle.','Steam the rest of the vegetables for 4 minutes. Serve with the mash.']],
+frittata:['d','Sweet potato and spinach frittata',{egg:3,sweet:250,spin:1,salad:1,bread:2,oil:2,feta:30},'pepper',['Boil {sweet} sweet potato in 1 cm dice for 6-8 minutes, until tender. Drain.','Heat {oil} oil in a small ovenproof pan. Add the sweet potato, spinach and tomato. Cook 2 minutes.','Beat {egg} with pepper and pour in. Cook on low for 5 minutes, until the edges set.','Add any toppings listed. Grill for 3-4 minutes, until the middle is set.','Serve with the salad and toast.']],
+fishtaco:['d','Soft fish tacos',{barra:200,wrap:2,salad:1,avo:.25,yog:50,oil:2},'paprika cumin lime',['Rub {barra} fish with 1 tsp paprika and half a tsp of cumin.','Heat {oil} oil in a pan on medium-high. Cook the fish 3-4 minutes each side, until it flakes easily.','Mix the yoghurt with a squeeze of lime.','Warm the wraps. Fill with flaked fish, the salad, avocado and lime yoghurt.']],
+tandoori:['d','Tandoori-style chicken tray bake',{chicken:200,yog:60,potato:300,veg:1,oil:2},'curry garlic lemon',['Heat the oven to 200°C (180°C fan). Line a tray with baking paper.','Toss {potato} potato in 2 cm chunks with half the oil. Roast 15 minutes.','Mix the yoghurt with 2 tsp curry powder, garlic and lemon. Coat {chicken} chicken in it.','Add the chicken, vegetables and the rest of the oil to the tray.','Roast 20-25 minutes, until the chicken reaches 75°C in the thickest part. Rest 5 minutes.']],
+peanutbeef:['d','Mild curry beef and peanut stir-fry',{beef:200,rice:1.5,veg:1,oil:2,peanut:15},'soy garlic curry lime',[RICE,'Heat half the oil in a wok on high. Stir-fry {beef} beef for 2-3 minutes, then set aside on a clean plate.','Add the rest of the oil, garlic, the vegetables and 2 tsp curry powder. Cook 3-4 minutes.','Return the beef with 1 tbsp reduced-salt soy sauce and lime juice. Toss 1 minute.','Serve over the rice with any toppings listed.']],
+lentilbol:['d','Lentil and tomato bolognese',{lentil:1,pasta:100,tom:1,veg:1,oil:2,feta:30},'garlic italian',['Heat {oil} oil in a pan. Cook garlic and the diced vegetables for 5 minutes.','Add the tomatoes, {lentil} drained lentils and 1 tsp Italian herbs. Simmer 12 minutes.','Meanwhile, boil {pasta} pasta to the packet time, then drain.','Toss together and add any toppings listed.']],
+smokysalmon:['d','Smoky salmon with chickpeas and greens',{salmon:200,chick:.5,sweet:200,spin:1,oil:2},'paprika garlic lemon',['Heat the oven to 200°C (180°C fan). Line a tray with baking paper.','Toss {sweet} sweet potato in 2 cm chunks and {chick} drained chickpeas with the oil, garlic and 1 tsp paprika. Roast 20 minutes.','Add {salmon} salmon to the tray. Roast 10-12 minutes, until it flakes easily.','Stir the spinach and tomato through the hot chickpeas. Serve with lemon.']],
+prawnpasta:['d','Garlic prawn and spinach pasta',{prawn:220,pasta:100,veg:1,spin:1,oil:3},'garlic lemon chilli',['Boil {pasta} pasta to the packet time. Keep a splash of the water, then drain.','Heat {oil} oil in a pan. Cook the vegetables for 3 minutes.','Add garlic, a pinch of chilli and {prawn} thawed, dried prawns. Cook 2-3 minutes, turning, until pink and opaque.','Stir in the spinach, tomato, pasta, lemon and a splash of pasta water.']],
+greekfish:['d','Greek-style fish in tomato',{barra:200,tom:1,chick:.5,potato:250,veg:1,oil:2,feta:30},'garlic italian lemon',['Cut {potato} potatoes into chunks. Boil 15 minutes, until tender.','Heat {oil} oil in a deep pan. Cook garlic and the vegetables for 4 minutes.','Add the tomatoes, {chick} drained chickpeas and 1 tsp Italian herbs. Simmer 8 minutes.','Sit {barra} fish in the sauce. Cover and cook 6-8 minutes, until it flakes easily.','Add any toppings listed and lemon. Serve with the potatoes.']],
+mexch:['d','One-pan Mexican chicken and beans',{chicken:200,bbean:.5,tom:1,rice:1,veg:1,oil:2},'cumin paprika garlic lime',['Dice {chicken} chicken. Heat {oil} oil in a large pan and brown it for 5 minutes.','Add garlic, the vegetables, 1 tsp cumin and 1 tsp paprika. Cook 3 minutes.','Add the tomatoes and {bbean} drained black beans. Simmer 12 minutes, until the chicken is cooked through with no pink.',RICE,'Serve over the rice with lime.']],
+beefburrito:['d','Beef and bean burrito bowl',{mince:180,bbean:.5,rice:1,salad:1,avo:.25,yog:50},'cumin paprika garlic lime',[RICE,'Brown {mince} beef mince in a hot non-stick pan for 6-8 minutes, breaking it up, until no pink remains.','Add garlic, 1 tsp cumin, 1 tsp paprika and {bbean} drained black beans. Cook 3 minutes.','Serve over the rice with the salad, avocado, yoghurt and lime.']],
+tunapasta:['d','Tuna, tomato and spinach pasta',{tuna:1,pasta:100,tom:1,spin:1,veg:1,oil:2},'garlic chilli lemon',['Boil {pasta} pasta to the packet time, then drain.','Heat {oil} oil in a pan. Cook garlic, a pinch of chilli and the vegetables for 4 minutes.','Add the tomatoes and simmer 8 minutes.','Stir in the drained tuna, spinach and pasta until hot. Finish with lemon.']],
+stickychick:['d','Sticky ginger chickpeas and greens',{chick:1,edamame:100,rice:1.5,veg:1,oil:3},'soy garlic ginger lime',[RICE,'Heat {oil} oil in a wok on high. Fry {chick} drained, dried chickpeas for 6 minutes, until golden.','Add garlic, ginger, the vegetables and {edamame} edamame. Cook 4 minutes.','Add 1 tbsp reduced-salt soy sauce and lime juice. Toss until sticky, then serve over the rice.']],
+chickcurry:['d','Sweet potato, spinach and chickpea curry',{chick:1,sweet:200,spin:1,tom:1,rice:1,yog:100,oil:2},'garlic ginger curry',['Heat {oil} oil in a pan. Cook garlic, grated ginger and 1 tbsp curry powder for 1 minute.','Add {sweet} sweet potato in 1 cm dice, the tinned tomatoes and half a cup of water. Cover and simmer 15 minutes, until tender.','Add {chick} drained chickpeas. Simmer 5 minutes, then stir in the spinach and fresh tomato to wilt.',RICE,'Serve over the rice with the yoghurt.']],
+fishcurry:['d','Speedy fish curry',{barra:200,tom:1,veg:1,rice:1.5,yog:60,oil:2},'garlic ginger curry lemon',[RICE,'Heat {oil} oil in a deep pan. Cook garlic, grated ginger, the vegetables and 1 tbsp curry powder for 4 minutes.','Add the tomatoes and half a cup of water. Simmer 6 minutes.','Add {barra} fish in large chunks. Cover and cook gently for 5-6 minutes, until it flakes easily.','Take off the heat and add lemon. Serve over the rice with the yoghurt.']],
+caulistew:['d','Cauliflower and chickpea stew with couscous',{chick:1,couscous:80,tom:1,veg:1,oil:2,feta:30},'garlic chilli paprika lemon',['Heat {oil} oil in a pan. Cook the vegetables in small pieces for 6 minutes, until golden.','Add garlic, 1 tsp paprika and a pinch of chilli. Cook 1 minute.','Add the tomatoes, {chick} drained chickpeas and half a cup of water. Simmer 12 minutes.','Put {couscous} couscous in a bowl and just cover with boiling water. Stand 5 minutes, then fluff.','Serve the stew over the couscous with lemon and any toppings listed.']],
+tofucurry:['d','Tofu and sweet potato curry',{tofu:200,lentil:.5,sweet:150,rice:1,tom:1,veg:1,oil:2},'garlic curry',['Heat {oil} oil in a pan. Fry {tofu} cubed tofu for 6-8 minutes, until golden, then set aside.','Cook garlic, chopped vegetables and 1 tbsp curry powder for 2 minutes.','Add the tomatoes, {sweet} diced sweet potato, {lentil} drained lentils and a splash of water. Simmer 20 minutes.',RICE,'Return the tofu and serve over the rice.']],
+chilli:['d','Smoky black bean chilli',{tofu:150,bbean:.5,tom:1,rice:1.5,avo:.25,veg:1},'cumin paprika garlic chilli',['Crumble {tofu} tofu into a hot non-stick pan. Cook 6 minutes, until browned.','Add garlic, chopped vegetables, 1 tsp cumin, 1 tsp paprika and a pinch of chilli. Cook 3 minutes.','Add the tomatoes and {bbean} drained black beans. Simmer 15 minutes.',RICE,'Serve over the rice with avocado.']],
+gingertofu:['d','Ginger-soy tofu and greens',{tofu:200,edamame:100,rice:1.5,veg:1,oil:2},'soy garlic ginger',[RICE,'Heat {oil} oil in a wok on high. Fry {tofu} cubed tofu for 8 minutes, turning, until golden.','Add garlic, ginger, the vegetables and {edamame} edamame. Cook 4 minutes.','Add 1 tbsp reduced-salt soy sauce, toss, and serve over the rice.']],
+chickpasta:['d','Chickpea and spinach pasta',{pasta:100,chick:.75,tom:1,spin:1,veg:1,oil:2,feta:30},'garlic italian',['Boil {pasta} pasta to the packet time, then drain.','Heat {oil} oil. Cook garlic and chopped vegetables for 4 minutes.','Add the tomatoes, {chick} drained chickpeas and 1 tsp Italian herbs. Simmer 10 minutes.','Stir in the spinach and pasta, then add any toppings listed.']],
+lentilstew:['d','Lentil, bean and sweet potato stew',{lentil:.75,bbean:.5,sweet:200,rice:1,tom:1,veg:1,oil:2},'garlic cumin paprika',['Heat {oil} oil. Cook garlic, chopped vegetables, 1 tsp cumin and 1 tsp paprika for 4 minutes.','Add the tomatoes, {sweet} diced sweet potato and a cup of water. Simmer 15 minutes.','Add {lentil} lentils and {bbean} black beans, both drained. Simmer 5 minutes.',RICE,'Serve the stew over the rice.']]};
+const ALT={b:['scramble','pboats','omelette','oats','shak','pancake'],s:['edasnack','chicksnack','eggtoast'],k:['peashake','shake'],
+ l:['tofubowl','egglentil','lentilbowl','chickrice','tunarice','turkrice'],d:['tofucurry','chilli','gingertofu','chickcurry','chickpasta','stickychick','caulistew','lentilstew','lentilbol','frittata','roast','souv','beefstir','salmon','fajita','prawns']};
+const WEEKDAY={b:'oats',l:['chickrice','tunarice'],d:[['salmon','beefstir','bolog','roast','prawns'],['traysalmon','basilch','rissole','frittata','fishtaco'],['tandoori','peanutbeef','lentilbol','smokysalmon','prawnpasta'],['greekfish','mexch','beefburrito','chickcurry','fishcurry']]};
+const MENUS=[['Classic',['oats','turkrice','kanga'],['oats','turkrice','curry']],['Mexican',['pancake','turkwrap','fajita'],['shak','turkwrap','peri']],['Mediterranean',['omelette','kofta','barra'],['bircher','kofta','souv']],['Asian',['friedrice','turknoodle','thai'],['pancake','turknoodle','gingerch']]];
+// Shopping: section, kind, size, name, known product texts with the amount each covers.
+const SECT=['Meat, seafood and tofu','Dairy, eggs and alternatives','Freezer','Fruit and veg','Pantry','Flavour (check cupboard)'];
+const S={
+chicken:[0,'pack',650,'650 g chicken breast fillets',{'2 x 650 g chicken breast fillets':2}],turkey:[0,'pack',500,"500 g Ingham's turkey breast mince",{"500 g Ingham's turkey breast mince":1}],
+salmon:[0,'g',1,'Tasmanian salmon fillet',{'200 g Tasmanian salmon fillet':200}],beef:[0,'pack',500,'500 g beef stir fry',{'500 g beef stir fry':1}],mince:[0,'pack',500,'500 g lean beef mince',{'500 g lean beef mince':1}],
+prawn:[0,'pack',220,'220 g raw prawn meat',{'220 g raw prawn meat':1}],kanga:[0,'pack',400,'400 g K-Roo kangaroo steak',{'400 g K-Roo kangaroo steak':1}],
+barra:[0,'g',1,'barramundi fillet',{'200 g barramundi fillet':200}],tofu:[0,'pack',450,'450 g firm tofu',{'450 g firm tofu':1}],
+yog:[1,'pack',900,'900 g high protein plain yoghurt',{'2 x 900 g high protein plain yoghurt':2}],soyyog:[1,'pack',500,'500 g plain soy yoghurt',{'500 g plain soy yoghurt':1}],
+milk:[1,'pack',2000,'2 L milk',{'2 L milk':1}],soymilk:[1,'pack',1000,'1 L soy milk',{'1 L soy milk':1}],egg:[1,'egg',12,'',{'2 dozen eggs':24,'18 eggs':18}],feta:[1,'pack',200,'200 g feta',{'200 g feta':1}],
+berry:[2,'pack',1000,'1 kg frozen mixed berries',{'1 kg frozen mixed berries':1}],edamame:[2,'pack',500,'500 g frozen shelled edamame',{'500 g frozen shelled edamame':1}],
+banana:[3,'n',1,'bananas',{'14 bananas':14}],fruit:[3,'n',1,'apples or oranges',{'7 apples or oranges':7}],potato:[3,'g',1,'potatoes',{'600 g potatoes':600,'700 g potatoes':700,'300 g potatoes':300}],sweet:[3,'g',1,'sweet potato',{'350 g sweet potato':350}],
+veg:[3,'kg',1,'mixed veg and salad',{'3 kg mixed veg and salad':3000}],spin:[3,'pack',4,'1 bag baby spinach',{'1 bag baby spinach':1}],avo:[3,'pack',1,'1 avocado',{'1 avocado':1}],corn:[3,'pack',1,'1 corn cob',{'1 corn cob':1}],
+oats:[4,'pack',1000,'1 kg rolled oats',{'1 kg rolled oats':1}],rice:[4,'pack',1000,'1 kg basmati rice',{'1 kg basmati rice':1}],pasta:[4,'pack',500,'500 g pasta',{'500 g pasta':1}],gfpasta:[4,'pack',250,'250 g gluten-free pasta',{'250 g gluten-free pasta':1}],
+couscous:[4,'pack',500,'500 g couscous',{'500 g couscous':1}],noodle:[4,'pack',200,'200 g dry rice noodles',{'200 g dry rice noodles':1}],bread:[4,'pack',18,'1 loaf wholegrain bread',{'1 loaf wholegrain bread':1}],gfbread:[4,'pack',12,'1 loaf gluten-free bread',{'1 loaf gluten-free bread':1}],
+wrap:[4,'pack',8,'1 pack large wholegrain wraps',{'1 pack large wholegrain wraps':1}],gfwrap:[4,'pack',6,'1 pack large gluten-free wraps',{'1 pack large gluten-free wraps':1}],cake:[4,'pack',14,'1 pack rice cakes',{'1 pack rice cakes':1}],
+tuna:[4,'pack',1,'185 g tuna in springwater',{'2 x 185 g tuna in springwater':2}],lentil:[4,'pack',1,'1 tin lentils',{'1 tin lentils':1}],bbean:[4,'pack',1,'1 tin black beans',{'1 tin black beans':1}],chick:[4,'pack',1,'1 tin chickpeas',{'1 tin chickpeas':1}],
+tom:[4,'pack',1,'1 tin diced tomatoes',{'1 tin diced tomatoes':1,'2 tins diced tomatoes':2}],nuts:[4,'pack',250,'250 g unsalted nuts',{'250 g unsalted nuts':1}],peanut:[4,'pack',100,'100 g unsalted peanuts',{'100 g unsalted peanuts':1}],
+oil:[4,'one',1,'Olive oil',{'Olive oil':1}],whey:[4,'one',1,'Whey protein',{'Whey protein':1}],pea:[4,'one',1,'Pea protein powder',{'Pea protein powder':1}],
+garlic:[5,'one',1,'Garlic',{Garlic:1}],lemon:[5,'one',1,'2 lemons',{'2 lemons':1}],lime:[5,'one',1,'2 limes',{'2 limes':1}],ginger:[5,'one',1,'Fresh ginger',{'Fresh ginger':1}],soy:[5,'one',1,'Reduced-salt soy sauce',{'Reduced-salt soy sauce':1}],tamari:[5,'one',1,'Tamari (gluten-free soy sauce)',{'Tamari (gluten-free soy sauce)':1}],
+basil:[5,'one',1,'Fresh basil',{'Fresh basil':1}],italian:[5,'one',1,'Italian herbs',{'Italian herbs':1}],paprika:[5,'one',1,'Paprika',{Paprika:1}],curry:[5,'one',1,'Curry powder',{'Curry powder':1}],cumin:[5,'one',1,'Ground cumin',{'Ground cumin':1}],chilli:[5,'one',1,'Chilli flakes',{'Chilli flakes':1}],pepper:[5,'one',1,'Pepper',{Pepper:1}]};
+// Dinners: minutes start to finish, and the vegetables to buy.
+const DIN={salmon:[25,'broccoli, green beans'],beefstir:[25,'capsicum, broccoli'],bolog:[30,'mushrooms, zucchini'],roast:[50,'broccoli, carrots'],prawns:[25,'snow peas, capsicum'],kanga:[30,'green beans, carrots'],curry:[35,'cauliflower, onion'],fajita:[30,'capsicum, onion'],peri:[45,'cabbage, carrots'],barra:[45,'broccolini, green beans'],souv:[35,'tomato, cucumber, lettuce'],thai:[25,'cucumber, tomato, lettuce'],gingerch:[25,'bok choy, broccoli'],
+traysalmon:[30,'broccolini, bok choy'],basilch:[25,'green beans, capsicum'],rissole:[35,'zucchini, carrots, green beans'],frittata:[30,'lettuce, cucumber'],fishtaco:[20,'cabbage, tomato'],tandoori:[45,'cauliflower, red onion'],peanutbeef:[25,'green beans, capsicum'],lentilbol:[25,'mushrooms, carrots'],smokysalmon:[40,''],prawnpasta:[20,'zucchini, asparagus'],greekfish:[35,'zucchini, capsicum'],mexch:[30,'capsicum, onion'],beefburrito:[25,'lettuce, tomato'],tunapasta:[20,'zucchini, onion'],
+stickychick:[25,'broccoli, capsicum'],chickcurry:[30,''],fishcurry:[25,'green beans, capsicum'],caulistew:[30,'cauliflower, onion'],tofucurry:[40,'cauliflower, onion'],chilli:[35,'capsicum, onion'],gingertofu:[25,'bok choy, capsicum'],chickpasta:[25,'zucchini, onion'],lentilstew:[35,'carrots, onion']};
+// Where a dish idea came from. The recipes here are our own.
+const JO='Jamie Oliver',HF='Heart Foundation',HU='https://www.heartfoundation.org.au/heart-healthy-meal-plans/week-',JU='https://www.jamieoliver.com/';
+const SRC={chickcurry:[JO,JU+'recipes/course/healthy-vegetarian/'],fishcurry:[JO,JU+'inspiration/hassle-free-healthy-dinners/'],caulistew:[JO,JU+'recipes/vegetables/sicilian-cauliflower-chickpea-stew-with-fluffy-couscous/'],traysalmon:[JO,JU+'recipes/salmon/'],chickpasta:[JO,JU+'inspiration/7-vegetarian-pasta-recipes/'],basilch:[HF,HU+'1'],greekfish:[HF,HU+'1'],frittata:[HF,HU+'1'],rissole:[HF,HU+'4'],mexch:[HF,HU+'4'],tandoori:[HF,'https://www.heartfoundation.org.au/getmedia/c1682ef5-f4c5-491a-966b-3e6fbcaf5fa2/Winter-Comfort-Recipe-Book.pdf'],fishtaco:['Health and Wellbeing Queensland','https://hw.qld.gov.au/recipes-category/dinner/']};
+const GOALS={both:['Build muscle and performance',1.04,1.95,.05,.3],muscle:['Build muscle',1.06,1.9,.05,.3],perf:['Improve fitness and performance',1,1.7,-.2,.2],lose:['Lose fat, keep muscle',.85,2,0,0],keep:['Stay healthy at my weight',1,1.4,-.2,.2]};
+const DIETS={all:'',pesc:'poultry redmeat',veg:'poultry redmeat fish shellfish',vegan:'poultry redmeat fish shellfish egg dairy'};
+const ageOf=p=>p.age+Math.floor((Date.now()-new Date(p.ageAt+'T12:00'))/31557600000);
+// Mifflin-St Jeor resting energy x activity x goal. Never cuts below resting energy, 1,500 kcal or maintenance, whichever applies.
+function targets(p){
+  const bmi=p.weight/(p.height/100)**2,rest=10*p.weight+6.25*p.height-5*ageOf(p)+(p.gender==='m'?5:p.gender==='f'?-161:-78);
+  const act=[1.3,1.4,1.4,1.48,1.48,1.55,1.62,1.62][p.days]+(p.feet?.1:0);
+  const goal=p.care||(p.goal==='lose'&&bmi<21)?'keep':p.goal,g=GOALS[goal];
+  const use=rest*act,kcal=Math.max(1200,Math.min(use,Math.max(rest,1500)),use*g[1]+(p.care?0:p.adj||0));
+  const ref=Math.min(p.weight,30*(p.height/100)**2);
+  return{goal,bmi,shake:Math.round(kcal/50)*50>=1900&&p.days>0,use:Math.round(use/50)*50,kcal:Math.round(kcal/50)*50,prot:Math.round(ref*g[2]/5)*5,glass:Math.round(Math.min(14,Math.max(8,p.weight*.033*4)))};
+}
+const avoidOf=p=>new Set((DIETS[p.diet]+' '+(p.avoid||[]).join(' ')).split(' ').filter(Boolean));
+const tagsOf=k=>((G[k]?G[k][5]:FLAV[k])||'').split(' ').filter(Boolean);
+// A recipe with substitutes for the foods this person avoids, or null when it can't be adapted.
+function adapt(id,av){
+  const r=R[id],foods={},flav=[];let soyswap=false;
+  const fit=k=>{for(let i=0;i<3;i++){const t=tagsOf(k).find(t=>av.has(t));if(!t)return k;if(OPT.includes(k)&&id!=='pboats')return'';const s=SUB[t]?.[k];if(!s)return null;k=s}return null};
+  for(const[k,n]of Object.entries(r[2])){const f=fit(k);if(f===null)return null;if(f)foods[f]=n}
+  for(const k of r[3].split(' ').filter(Boolean)){const f=fit(k);if(f===null)return null;if(f){flav.push(f);if(f==='tamari')soyswap=true}}
+  return{id,slot:r[0],title:r[1],foods,flav,steps:soyswap?r[4].map(s=>s.replace('reduced-salt soy sauce','tamari')):r[4],from:r[2]};
+}
+// no = weekend menu, rot = week of the 4-week dinner rotation, own = dinners this person swapped in, by day.
+function menuFor(no,av,rot=no,own={}){
+  const out=[],M=MENUS[no];
+  const used=[];const pick=(id,slot,n)=>{const a=adapt(id,av);if(a){used.push(id);return a}
+    const c=ALT[slot].filter(x=>adapt(x,av));if(!c.length)return null;const x=c.find(y=>!used.includes(y))||c[n%c.length];used.push(x);return adapt(x,av)};
+  const L=[pick(WEEKDAY.l[0],'l',0),pick(WEEKDAY.l[1],'l',1),pick(M[1][1],'l',2)];
+  const sn=pick('eggtoast','s',0),sh=pick('shake','k',0);let b;
+  for(let d=0;d<7;d++){const we=d>4?M[d-4]:null;
+    const bid=we?we[0]:WEEKDAY.b,a=adapt(bid,av);if(a)b=a;else{const c=ALT.b.filter(x=>adapt(x,av));b=c.length?adapt(c[d%c.length],av):null}
+    out.push([b,d<3?L[0]:d<5?L[1]:L[2],sn,sh,(own[d]&&R[own[d]]&&adapt(own[d],av))||pick(we?we[2]:WEEKDAY.d[rot][d],'d',d)])}
+  return out;
+}
+const STEP={g:n=>n<100?5:10,cup:()=>.25,tin:()=>.25,ea:()=>1,slice:()=>1,tsp:()=>1,avo:()=>.25};
+const size=(k,n,f)=>{const g=G[k],m=g[4]==='p'?f.p:g[4]==='c'?f.c:1;if(m===1)return n;const v=n*m,s=(STEP[g[1]]||(()=>1))(v);return Math.max(s,Math.round(v/s)*s)};
+const sums=foods=>Object.entries(foods).reduce((a,[k,n])=>[a[0]+G[k][2]*n,a[1]+G[k][3]*n],[0,0]);
+const OWN={b:.25,l:.27,s:.13,k:.11,d:.24};
+// One pair of portion factors per person, so batch cooking and shopping stay consistent all week.
+function factors(t,av){
+  const s={p:[0,0],c:[0,0],x:[0,0]};
+  for(let m=0;m<4;m++)for(const d of menuFor(m,av))d.forEach((x,i)=>{if(i===3&&!t.shake)return;if(!x){s.x[0]+=t.kcal*OWN['blskd'[i]]/28;s.x[1]+=t.prot/5/28;return}for(const[k,n]of Object.entries(x.foods)){const g=G[k];s[g[4]][0]+=g[2]*n/28;s[g[4]][1]+=g[3]*n/28}});
+  const K=s.p[0]+s.c[0]+s.x[0],P=s.p[1]+s.c[1]+s.x[1],cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const u=(t.kcal-s.x[0])/(s.p[0]+s.c[0]),pu=s.x[1]+u*(s.p[1]+s.c[1]);
+  if(Math.abs(t.kcal/K-1)<=.03&&P>=t.prot*.97&&P<=t.prot*1.25)return{p:1,c:1};
+  const want=pu<t.prot?t.prot:pu>t.prot*1.2?t.prot*1.2:null;
+  if(want===null)return{p:cl(u,.4,2),c:cl(u,.3,2.2)};
+  const a=s.p[0],b=s.c[0],c=s.p[1],d=s.c[1],E=t.kcal-s.x[0],Q=want-s.x[1],det=a*d-b*c;
+  let p=cl((E*d-b*Q)/det,.4,1.9),q=cl((E-a*p)/b,.45,2.2);
+  if(a*p+b*q>E)p=cl((E-b*q)/a,.4,1.9); // calories come before protein when both can't be met
+  return{p,c:q};
+}
+const FR={0:'',.25:'¼',.5:'½',.75:'¾'},fr=n=>{const w=Math.floor(n+1e-6),r=Math.round((n-w)*4)/4;return(w||!r?w:'')+FR[r]};
+const amt=(k,n)=>{const u=G[k][1];n=Math.round(n*100)/100;
+  if(u==='g'||u==='ml')return Math.round(n)+' '+u;if(u==='cup')return fr(n)+(n>1?' cups':' cup');if(u==='tin')return n<1?fr(n)+' tin':fr(n)+(n>1?' tins':' tin');
+  if(u==='tsp')return n>=3?fr(Math.round(n/3*4)/4)+' tbsp':n+' tsp';if(u==='slice')return n+(n>1?' slices':' slice');if(u==='scoop')return n+(n>1?' scoops':' scoop');return fr(n)};
+const line=(k,n)=>{const g=G[k],u=g[1];if(u==='as')return g[0];if(u==='one')return n+' '+g[0];
+  if(k==='tuna')return amt(k,n)+' of tuna (185 g)';if(u==='tin')return amt(k,n)+' of '+g[0];if(u==='avo')return amt(k,n)+' avocado';if(k==='egg')return n+(n>1?' eggs':' egg');
+  if(u==='slice'||u==='ea')return amt(k,n)+' '+(n===1?g[0].replace(/s$/,''):g[0]).replace(/^/,u==='slice'?'':'');return amt(k,n)+' '+g[0]};
+const SLOT={b:['breakfast','Breakfast'],l:['lunch','Lunch'],s:['snack','Snack'],k:['shake','After training'],d:['dinner','Dinner']};
+const BATCH=[[3,'Monday to Wednesday','Sunday'],[2,'Thursday and Friday','Wednesday night'],[2,'Saturday and Sunday','Saturday']];
+function finish(m,slot,d,f,t){
+  const[id,name]=SLOT[slot];
+  if(!m)return{id,name,title:'Your own choice',items:['Any '+name.toLowerCase()+' that suits you'],steps:["None of the app's meals for this time avoid everything you listed. Choose something close to the calories and protein shown."],kcal:Math.round(t.kcal*OWN[slot]),protein:Math.round(t.prot/5),foods:{},flav:[]};
+  const foods={};for(const[k,n]of Object.entries(m.foods))foods[k]=size(k,n,f);
+  const[kc,pr]=sums(foods),bt=slot==='l'?BATCH[d<3?0:d<5?1:2]:null,N=bt?bt[0]:1;
+  const back={};for(const k in foods)for(const o in m.from)if(!(o in foods)&&(k===SUB.dairy[o]||k===SUB.gluten[o]))back[o]=k;
+  const tok=(_,k,x)=>{const q=back[k]||k,n=(foods[q]||0)*N;if(x==='dry')return amt('rice',Math.max(.25,Math.round(n/3*4)/4))+(1?' of':'');if(x==='water')return amt('rice',Math.max(.5,Math.round(Math.max(.25,Math.round(n/3*4)/4)*1.5*4)/4))+' of';
+    return q==='egg'?n+(n>1?' eggs':' egg'):amt(q,n)+(/g|ml|ea/.test(G[q][1])&&G[q][1]!=='avo'?' of':' of')};
+  let steps=m.steps.map(s=>s.replace(/\{(\w+)(?:\.(\w+))?\}/g,tok));
+  if(bt)steps=[`These amounts make ${N} serves, for ${bt[1]}. Cook on ${bt[2]}.`,...steps,'Refrigerate the other serves within 2 hours. Reheat until steaming hot.'];
+  const vg=slot==='d'&&DIN[m.id]?.[1];
+  return{id,name,rid:m.id,mins:slot==='d'?DIN[m.id]?.[0]:0,vg,title:m.title,items:Object.entries(foods).map(([k,n])=>vg&&(k==='veg'||k==='salad')?`About ${k==='veg'?300:150} g ${vg}`:line(k,n)),cup:m.flav.map(k=>S[k][3].replace(/^2 (\w+)s$/,'$1').toLowerCase()).join(', '),steps,kcal:Math.round(kc/5)*5,protein:Math.round(pr),foods,flav:m.flav};
+}
+let memo={};
+function planWeek(p,no,rot=no,own={}){const key=JSON.stringify([p,no,rot,own,new Date().getFullYear()]);if(memo[key])return memo[key];
+  const t=targets(p),av=avoidOf(p),f=factors(t,av),slots=['b','l','s','k','d'];
+  if(Object.keys(memo).length>12)memo={};
+  return memo[key]=menuFor(no,av,rot,own).map((day,d)=>day.map((m,i)=>finish(m,slots[i],d,f,t)).filter(m=>t.shake||m.id!=='shake'))}
+// Alternatives for one night: different main foods, nothing already planned that week.
+const kind=id=>{const t=new Set(Object.keys(R[id][2]).flatMap(tagsOf));return t.has('poultry')?'poultry':t.has('redmeat')?'redmeat':t.has('fish')||t.has('shellfish')?'fish':'veg'};
+function dinner(p,id){const t=targets(p),av=avoidOf(p),a=adapt(id,av);return a&&finish(a,'d',0,factors(t,av),t)}
+function options(p,week,d,seed){
+  const av=avoidOf(p),used=new Set(week.map(x=>x.find(m=>m.id==='dinner').rid)),cur=week[d].find(m=>m.id==='dinner').rid;
+  const all=Object.keys(DIN).filter(id=>id!==cur&&adapt(id,av)),free=all.filter(id=>!used.has(id)),out=[];
+  const order=['veg','poultry','fish','redmeat'].filter(k=>!cur||k!==kind(cur));
+  for(const k of order){const c=free.filter(id=>kind(id)===k);if(c.length&&out.length<3)out.push(c[(seed*7+d)%c.length])}
+  for(const id of free)if(out.length<3&&!out.includes(id))out.push(id);
+  const near=all.filter(id=>!out.includes(id));for(let i=0;out.length<3&&near.length;i++)out.push(near.splice((seed*7+d)%near.length,1)[0]);
+  return{alt:out,rest:all.filter(id=>!out.includes(id)).sort((a,b)=>R[a][1].localeCompare(R[b][1]))};
+}
+const ALIAS={};for(const k in S)for(const id in S[k][4])ALIAS[id]=k;
+function shopping(week,F,only){
+  const need={},when={},vegs=new Set();week.forEach((day,di)=>{for(const m of day){if(only&&m.id!=='dinner')continue;if(m.vg)m.vg.split(', ').forEach(v=>vegs.add(v));for(const k of[...Object.keys(m.foods).map(k=>G[k][6]),...m.flav])(when[k]??=new Set()).add(di);for(const[k,n]of Object.entries(m.foods))need[G[k][6]]=(need[G[k][6]]||0)+n*G[k][7];for(const k of m.flav)need[k]=1}});
+  const secs=SECT.map(n=>({name:n,items:[]}));
+  for(const k in S)if(need[k]){const[sec,kind,sz,nm,ids]=S[k];let q=need[k],n,label;
+    if(kind==='pack'){n=q=Math.max(1,Math.ceil(q/sz-.05));label=n===1?nm:/^1 tin/.test(nm)?n+' tins'+nm.slice(5):/^1 /.test(nm)&&!/^1 (k|L)/.test(nm)?n+' x '+nm.slice(2):n+' x '+nm}
+    else if(kind==='g'){q=Math.ceil(q/50-.01)*50;label=q+' g '+nm}else if(kind==='kg'){q=Math.max(500,Math.round(q/500)*500);label=q/1000+' kg '+nm}
+    else if(kind==='n'){label=q+' '+nm}else if(kind==='egg'){const big=q>12&&q<=18;q=big?18:Math.ceil(q/12)*12;label=big?'18 eggs':q===12?'1 dozen eggs':q/12+' dozen eggs'}else{q=1;label=nm}
+    let hit=F[Object.keys(ids).find(i=>ids[i]===q&&F[i]?.price>0)];let base=q;
+    if(!hit){const i=Object.keys(ids).find(i=>F[i]?.price>0)||Object.keys(ids).find(i=>F[i]);if(i){hit=F[i];base=ids[i]}}
+    const price=hit?.price>0?hit.price/base*q:null;let note=hit?.note||'';
+    if(hit?.status==='swap'&&hit.buy){if(kind==='pack')label=(q>1?q+' x ':'')+hit.buy;else if(base===q)label=hit.buy;else note='Buy: '+hit.buy+'. '+note}
+    if(k==='veg'&&vegs.size)note='For dinners: '+[...vegs].sort().join(', ');
+    secs[sec].items.push({k,label,days:[...when[k]],price,note,swap:hit?.status==='swap',special:hit?.special===true})}
+  return secs.filter(s=>s.items.length);
+}
+// Weight check-in: after 3 weeks, nudge calories if weight isn't moving as the goal intends.
+function checkIn(p,kg,today){
+  const log=[...(p.log||[]).filter(x=>x.d!==today),{d:today,kg}].slice(-60),q={...p,weight:kg,log};let msg='Your targets now use '+kg+' kg.';
+  const t=targets(q);if(p.care)return[q,msg];
+  const since=p.adjAt||'',days=(a,b)=>(new Date(b)-new Date(a))/864e5,old=log.filter(x=>x.d>=since&&days(x.d,today)>=20).pop();
+  if(!old)return[q,msg];
+  const rate=(kg-old.kg)/(days(old.d,today)/7);let[, , ,lo,hi]=GOALS[t.goal];if(t.goal==='lose'){lo=-.01*kg;hi=-.002*kg}
+  let ch=rate<lo?150:rate>hi?-150:0;if(ch<0&&t.bmi<21)ch=0;const adj=Math.max(-300,Math.min(300,(p.adj||0)+ch));
+  if(adj===(p.adj||0))return[q,msg+(ch?'':' Your weight is moving as planned, so calories stay on track.')];
+  q.adj=adj;q.adjAt=today;const r=Math.abs(rate).toFixed(1);
+  return[q,msg+` Over the last ${Math.round(days(old.d,today)/7)} weeks ${r==='0.0'?'your weight has stayed about the same':`you've ${rate<0?'lost':'gained'} about ${r} kg a week`}, so your calories went ${ch>0?'up':'down'} by up to ${Math.abs(adj-(p.adj||0))}.`];
+}
+
+const $=i=>document.getElementById(i),DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+// w is 0 for this week, 1 for next week. Weekend menus rotate every 4 weeks unless one is picked.
+const monday=w=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7+7*w)};
+const iso=n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const rotNo=w=>{const m=monday(w),k=Math.round((Date.UTC(m.getFullYear(),m.getMonth(),m.getDate())-Date.UTC(2026,11,21))/6048e5);return(k%4+4)%4};
+const menuNo=w=>{const p=picks.v[iso(monday(w))];return MENUS[p]?p:rotNo(w)};
+const P=()=>prof.v.weight?prof.v:null;
+const weekOf=w=>planWeek(P(),menuNo(w),rotNo(w),swaps.v[iso(monday(w))]||{}),meals=(d,w=0)=>weekOf(w)[d];
+const canon=a=>[...new Set((a||[]).map(x=>ALIAS[x]||x))];
+const ticks=w=>{const k=iso(monday(w));return canon(shop.v.weeks?.[k]??(k==='2026-12-28'?shop.v.bought:[]))};
+const setTicks=(w,f)=>{const k=iso(monday(w));shop.change(v=>{const old=v.weeks?.[k]??(k==='2026-12-28'?v.bought:[]),weeks={};for(const x of Object.keys(v.weeks||{}))if(x>=iso(monday(-1)))weeks[x]=v.weeks[x];weeks[k]=f(canon(old));return{...v,weeks}})};
+const key=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const idx=()=>(new Date().getDay()+6)%7;
+let date=key(),today=idx(),sel=today,wk=0,sw=today>4?1:0,dw=sw,od=0,opened=null,undoList=null,tt;
+
+// Storage: private per-person database when available, this browser otherwise.
+let col=null,feed=null,feedCol=null;
+const loadFeed=async()=>{try{const n=await fetch('feed.json',{cache:'no-store'});if(n.ok){const f=await n.json();if(Array.isArray(f.items)){feed=f;lput('feed',feed);draw()}}}catch{}};
+const lget=k=>{try{return JSON.parse(localStorage.getItem('meal-'+k))}catch{return null}};
+const lput=(k,v)=>{try{localStorage.setItem('meal-'+k,JSON.stringify(v))}catch{}};
+function store(id,empty){
+  const s={id,v:lget(id)||empty,ready:false,ops:[],busy:false,dirty:false};
+  s.change=f=>{s.v=f(s.v);if(!s.ready)s.ops.push(f);lput(id,s.v);draw();s.save()};
+  s.reset=()=>{s.v=s.ops.reduce((v,f)=>f(v),empty)};
+  s.load=async()=>{
+    if(!col||s.busy||s.dirty)return;
+    try{const n=await col.doc(id).get();
+      if(s.busy||s.dirty)return;
+      if(!n.exists&&n.metadata?.fromCache)return;
+      const first=!s.ready,had=s.ops.length;
+      if(n.exists){s.v={...empty,...n.data()};if(first)for(const f of s.ops)s.v=f(s.v)}
+      s.ready=true;s.ops=[];lput(id,s.v);draw();
+      if(first&&had)s.save();
+    }catch{note()}
+  };
+  s.save=async()=>{
+    if(!col||!s.ready){return}
+    s.dirty=true;if(s.busy)return;s.busy=true;
+    try{while(s.dirty){s.dirty=false;await col.doc(id).set(JSON.parse(JSON.stringify(s.v)))}bad=false}
+    catch{bad=true;s.dirty=false}
+    s.busy=false;note();
+  };
+  return s;
+}
+let bad=false,mode='wait';
+const E0={eaten:[],water:0};
+feed=lget('feed');
+let day=store('day-'+date,E0);const shop=store('shop',{bought:[]}),picks=store('menus',{}),prof=store('profile',{}),swaps=store('dinners',{});
+const note=()=>{$('saved').textContent=bad||mode==='local'?'':''};
+const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+
+const row=(m,d,tick,w=0)=>`<div class="meal" ${tick?'':'style="grid-template-columns:minmax(0,1fr)"'}>${tick?`<button class="tick" data-eat="${m.id}" aria-pressed="${day.v.eaten.includes(m.id)}" aria-label="${m.name} eaten"><i></i></button>`:''}<button class="open" data-open="${m.id}" data-day="${d}" data-w="${w}"><h3>${m.name}</h3><span class="soft">${m.title}</span><em>${m.kcal} kcal<br>${m.protein} g protein</em></button></div>`;
+const put=(el,h)=>{if(el._h===h)return;const a=document.activeElement,q=el.contains(a)&&['eat','open','item','d','menu','wkseg','shseg','dnseg','od','swap'].map(k=>a.dataset[k]!=null&&`[data-${k}="${CSS.escape(a.dataset[k])}"]`).find(Boolean);el.innerHTML=el._h=h;if(q)el.querySelector(q)?.focus({preventScroll:true})};
+
+function draw(){
+  drawHome();if(!P())return;
+  const T=targets(P()),KC=T.kcal,PR=T.prot,GL=T.glass;$('wof').textContent='of '+GL/4+' L';
+  const ms=meals(today),on=m=>day.v.eaten.includes(m.id),sum=k=>ms.filter(on).reduce((a,m)=>a+m[k],0),tot=ms.reduce((a,m)=>a+m.kcal,0);
+  $('dayname').textContent=DAYS[today];
+  $('date').textContent=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long'});
+  let at=0;
+  put($('ring'),'<circle cx="60" cy="60" r="46" fill="#fff"/><circle cx="60" cy="60" r="36" fill="none" stroke="#ecdbe2" stroke-width="1"/>'+ms.map(m=>{const l=m.kcal/tot*100,s=`<circle class="seg ${on(m)?'on':''}" cx="60" cy="60" r="53.5" pathLength="100" stroke-dasharray="${l-1.2} ${101.2-l}" stroke-dashoffset="${-at}" transform="rotate(-90 60 60)"/>`;at+=l;return s}).join(''));
+  $('kcal').textContent=sum('kcal').toLocaleString('en-AU');$('kcalOf').textContent='of '+KC.toLocaleString('en-AU')+' kcal';
+  $('prot').textContent=sum('protein')+' / '+PR+' g';$('protBar').style.width=Math.min(100,sum('protein')/PR*100)+'%';
+  $('litres').textContent=(day.v.water*.25)+' L';$('waterBar').style.width=Math.min(100,day.v.water/GL*100)+'%';$('less').disabled=!day.v.water;
+  put($('meals'),ms.map(m=>row(m,today,true)).join(''));
+  put($('days'),DAYS.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===sel}" aria-label="${n}">${n.slice(0,3)}</button>`).join(''));
+  const w=meals(sel,wk);$('wname').textContent=DAYS[sel]+(sel===today&&!wk?' (today)':'');
+  $('wsum').textContent=w.reduce((a,m)=>a+m.kcal,0).toLocaleString('en-AU')+' kcal, '+w.reduce((a,m)=>a+m.protein,0)+' g protein';
+  put($('wmeals'),w.map(m=>row(m,sel,false,wk)).join(''));
+  for(const[i,v]of[['wkseg',wk],['shseg',sw],['dnseg',dw]])put($(i),['This week','Next week'].map((n,j)=>`<button data-${i}="${j}" aria-pressed="${j===v}">${n}</button>`).join(''));
+  const mn=menuNo(wk);put($('menus'),MENUS.map((m,i)=>`<button data-menu="${i}" aria-pressed="${i===mn}">${m[0]}</button>`).join(''));
+  const W=weekOf(wk),din=d=>W[d].find(m=>m.id==='dinner').title;$('mdesc').textContent='Saturday dinner: '+din(5)+'. Sunday dinner: '+din(6)+'.';
+  $('wkend').hidden=today<5;$('wkend').textContent='Weekend menu: '+MENUS[menuNo(0)][0]+'. Change it';
+  $('smenu').textContent='Includes the '+MENUS[menuNo(sw)][0]+' weekend menu.';
+  const F=feed&&Array.isArray(feed.items)?Object.fromEntries(feed.items.map(x=>[x.id,x])):{};
+  put($('odseg'),['All meals','Dinners only'].map((n,j)=>`<button data-od="${j}" aria-pressed="${j===od}">${n}</button>`).join(''));drawDinners();
+  const L=shopping(weekOf(sw),F,od),got=ticks(sw),all=L.flatMap(s=>s.items),n=all.filter(i=>!got.includes(i.k)).length;
+  $('left').textContent=n?`${n} of ${all.length} items left. ${od?'Dinners only, for one person.':'One week for one person.'}`:'All done. Everything is in the trolley.';
+  put($('shop'),L.map(s=>`<h2>${s.name}</h2>`+s.items.map(i=>`<button class="item" data-item="${i.k}" aria-pressed="${got.includes(i.k)}"><i></i><span>${esc(i.label)}${info(i)}${od?`<small>For ${i.days.map(d=>DAYS[d].slice(0,3)).join(', ')}</small>`:''}</span></button>`).join('')).join(''));
+  drawPrep(T);
+  if(opened)eatBtn();
+  const pr=all.map(i=>i.price).filter(p=>p>0),up=$('upd');up.hidden=!feed;
+  if(feed){const d=new Date(feed.checkedAt),age=(Date.now()-d)/864e5;
+    put(up,`<h3>Updated ${esc(d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))}</h3>`+(age>9?'<p><b>This is more than a week old, so prices may have changed.</b></p>':'')+
+    ((feed.changes||[]).length?'<ul>'+feed.changes.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>':'<p>No changes this week.</p>')+
+    `<p class="soft">Prices found for ${pr.length} of ${all.length} items on this list, about $${pr.reduce((a,b)=>a+b,0).toFixed(2)} in total. They are the last prices seen online, so check the shelf or the Woolworths app.</p>`)}
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const info=f=>{const a=[];if(f.swap)a.push('<b class="tag">Swapped</b>');if(f.special)a.push('<b class="tag">On special</b>');if(f.price>0)a.push('$'+f.price.toFixed(2)+(f.note?'.':''));if(f.note)a.push(esc(f.note));return a.length?`<small>${a.join(' ')}</small>`:''};
+const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+function drawPrep(T){
+  const av=avoidOf(P()),meat=!(av.has('poultry')&&av.has('redmeat')&&av.has('fish'));
+  put($('prep'),li([meat&&"Shopping day: portion raw meat and fish by meal. Freeze anything you won't cook within 2 days.",meat&&'Thaw meat and fish in the fridge overnight, not on the bench.',"Sunday: cook lunches for Monday to Wednesday. Monday's lunch has the steps.","Wednesday night: cook lunches for Thursday and Friday. Thursday's lunch has the steps.","Saturday: cook both weekend lunches together. Saturday's lunch has the steps.",'Refrigerate cooked food within 2 hours. Eat cooked rice within 3 days, and reheat it once only.',meat&&"Keep raw meat away from salad, and don't rinse raw chicken."].filter(Boolean)));
+  const rate={both:'Aim to gain about 0.1-0.25 kg a week.',muscle:'Aim to gain about 0.1-0.25 kg a week.',lose:'Aim to lose about 0.5 kg a week. Losing faster can cost you muscle.',perf:'Aim to keep your weight about steady.',keep:'Aim to keep your weight about steady.'}[T.goal];
+  put($('fuel'),li([P().days&&'Eat a carb-based meal 2-3 hours before hard sessions.',P().days&&'For sessions over 90 minutes, have 30-60 g carbs an hour, such as a banana or sports drink.',/both|muscle|lose/.test(T.goal)&&!P().care&&'Lift weights 2-3 times a week, adding load or reps over time.',!P().care&&rate,'Weigh in on the Home page once a week so your plan stays matched to you.'].filter(Boolean)));
+}
+const facts=m=>`${m.mins?m.mins+' min, ':''}${m.kcal} kcal, ${m.protein} g protein`;
+function drawDinners(){
+  const W=weekOf(dw),mine=swaps.v[iso(monday(dw))]||{};
+  $('dnote').textContent='A new set of dinners starts every Monday, on a 4-week rotation. Swap any night you like.';
+  put($('nights'),W.map((day,d)=>{const m=day.find(x=>x.id==='dinner'),t=new Date(monday(dw));t.setDate(t.getDate()+d);
+    return`<div class="night"><p class="d">${DAYS[d]} ${t.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${!dw&&d===today?', tonight':''}${mine[d]?', your swap':''}</p><h2>${m.title}</h2><p class="soft">${facts(m)}</p><div class="acts"><button data-open="dinner" data-day="${d}" data-w="${dw}">Recipe</button><button data-swap="${d}">Other options</button></div></div>`}).join(''));
+}
+let swapDay=0;
+function openSwap(d){swapDay=d;const W=weekOf(dw),o=options(P(),W,d,rotNo(dw)),mine=(swaps.v[iso(monday(dw))]||{})[d];
+  const b=id=>{const m=dinner(P(),id);return`<button class="pickd" data-pick="${id}">${m.title}<small>${facts(m)}</small></button>`};
+  $('st').textContent=DAYS[d]+' dinner';
+  $('sb').innerHTML=(mine?'<button class="plain" data-pick="">Go back to the planned dinner</button>':'')+'<h3>Try instead</h3>'+o.alt.map(b).join('')+(o.rest.length?`<details><summary>See all other dinners</summary>${o.rest.map(b).join('')}</details>`:'');
+  $('sd').showModal();$('sd').scrollTop=0}
+let editing=false,filled=false;
+function drawHome(){
+  const p=P(),f=!p||editing;$('intro').hidden=!!p;$('mine').hidden=f;$('pf').hidden=!f;$('cancel').hidden=!p;$('wipe').hidden=!p;$('fsave').textContent=p?'Update my plan':'Create my plan';
+  if(p&&!filled)fill(p);if(!p)return;
+  const t=targets(p);$('hgoal').textContent=GOALS[t.goal][0];$('hk').textContent=t.kcal.toLocaleString('en-AU');$('hp').textContent=t.prot+' g';$('hw').textContent=t.glass/4+' L';
+  $('hwhy').textContent=`Based on ${p.weight} kg, ${p.height} cm, age ${ageOf(p)} and ${p.days||'no'} exercise day${p.days===1?'':'s'} a week. You use about ${t.use.toLocaleString('en-AU')} kcal a day.`;
+  const n=[],wk4=weekOf(0),avg=wk4.flat().reduce((a,m)=>a+m.kcal,0)/7,own=wk4.flat().some(m=>m.title==='Your own choice');
+  if(p.care)n.push('Because of your health answer, the app sets no weight goal and uses maintenance calories. Check the plan with your GP, midwife or a dietitian before you follow it.');
+  else if(p.goal==='lose'&&t.goal!=='lose')n.push("Losing weight isn't advised at your current height and weight, so your plan keeps your weight steady.");
+  if(!p.care&&t.bmi<18.5)n.push('Your weight is low for your height. Please talk to your GP about it.');
+  if(!p.care&&t.bmi>=40)n.push('A GP or dietitian can give you a safer, more precise target than this app.');
+  if(p.diet==='vegan')n.push('Vegan diets need a reliable source of vitamin B12. Ask your GP or pharmacist about a supplement.');
+  if(own)n.push("Some meals show 'Your own choice', because nothing in the app avoids every food you listed.");
+  if(Math.abs(avg/t.kcal-1)>.07)n.push(`Your meals average about ${(Math.round(avg/50)*50).toLocaleString('en-AU')} kcal a day. ${avg<t.kcal?'Add snacks you like to reach your target.':'Trim a snack to match your target.'}`);
+  const pa=wk4.flat().reduce((a,m)=>a+m.protein,0)/7;if(pa<t.prot*.9)n.push(`Your meals average about ${Math.round(pa/5)*5} g protein a day, under your target. An extra scoop of protein powder adds about 24 g.`);
+  if(!t.shake)n.push("Your plan leaves out the after-training shake, because you don't need it to meet your targets.");
+  put($('hnote'),n.map(x=>`<p>${x}</p>`).join(''));$('weigh').hidden=!!p.care;
+  const l=(p.log||[]).at(-1);$('wlast').textContent=l?`Last saved: ${l.kg} kg on ${new Date(l.d+'T12:00').toLocaleDateString('en-AU',{day:'numeric',month:'long'})}.`:'Weigh yourself in the morning, on the same day each week.';
+}
+const rad=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+function fill(p){filled=true;$('g-'+p.gender).checked=true;$('f-age').value=ageOf(p);$('f-h').value=p.height;$('f-w').value=p.weight;$('go-'+p.goal).checked=true;$('f-days').value=p.days;$('f-feet').checked=!!p.feet;$('f-diet').value=p.diet;for(const x of document.querySelectorAll('#avoid input'))x.checked=(p.avoid||[]).includes(x.value);$('f-care').checked=!!p.care}
+$('goals').innerHTML=Object.entries(GOALS).map(([k,g])=>`<label><input type="radio" name="goal" id="go-${k}" value="${k}">${g[0]}</label>`).join('');
+$('avoid').innerHTML=[['gluten','Gluten'],['dairy','Dairy'],['egg','Eggs'],['nuts','Nuts and peanuts'],['fish','Fish'],['shellfish','Shellfish'],['soy','Soy'],['redmeat','Red meat']].map(([k,n])=>`<label><input type="checkbox" id="av-${k}" value="${k}">${n}</label>`).join('');
+const fail=(m,id)=>{$('ferr').textContent=m;$('ferr').hidden=false;$(id)?.focus()};
+$('pf').onsubmit=e=>{e.preventDefault();$('ferr').hidden=true;
+  const g=rad('g'),goal=rad('goal'),age=Math.floor(+$('f-age').value),h=+$('f-h').value,w=+$('f-w').value;
+  if(!g)return fail('Choose a gender option.','g-f');if(!age)return fail('Enter your age.','f-age');
+  if(age<18)return fail('This app is for adults. Under 18s have different needs while growing, so ask a GP or dietitian for advice.','f-age');
+  if(age>100)return fail('Enter an age from 18 to 100.','f-age');if(!(h>=120&&h<=230))return fail('Enter your height in centimetres, from 120 to 230.','f-h');if(!(w>=35&&w<=300))return fail('Enter your weight in kilograms, from 35 to 300.','f-w');if(!goal)return fail('Choose a goal.','go-both');if($('f-days').value==='')return fail('Choose how many days you exercise.','f-days');
+  const o=P(),d=key(),n={gender:g,age,ageAt:d,height:h,weight:w,goal,days:+$('f-days').value,feet:$('f-feet').checked,diet:$('f-diet').value,avoid:[...document.querySelectorAll('#avoid input:checked')].map(x=>x.value),care:$('f-care').checked};
+  const same=o&&o.goal===goal&&o.days===n.days&&o.feet===n.feet,log=[...(o?.log||[]).filter(x=>x.d!==d)];if(!o||o.weight!==w)log.push({d,kg:w});else log.splice(0,log.length,...(o.log||[]));
+  editing=false;filled=true;prof.change(()=>({...n,log,adj:same?o.adj||0:0,adjAt:same?o.adjAt||'':d}));scrollTo(0,0)};
+$('edit').onclick=()=>{editing=true;fill(P());draw();scrollTo(0,0)};
+$('cancel').onclick=()=>{editing=false;$('ferr').hidden=true;fill(P());draw();scrollTo(0,0)};
+$('wsave').onclick=()=>{const kg=+$('wkg').value;if(!(kg>=35&&kg<=300)){$('wmsg').textContent='Enter your weight in kilograms, from 35 to 300.';return}
+  const[q,m]=checkIn(P(),kg,key());$('wmsg').textContent=m;$('wkg').value='';filled=false;prof.change(()=>q)};
+let armed;$('wipe').onclick=()=>{const b=$('wipe');if(!armed){b.textContent='Tap again to delete your details and weigh-ins';armed=setTimeout(()=>{armed=0;b.textContent='Delete my details'},5000);return}
+  clearTimeout(armed);armed=0;b.textContent='Delete my details';editing=false;filled=false;$('pf').reset();prof.change(()=>({}));location.hash='#home';scrollTo(0,0)};
+const eatBtn=()=>{const b=$('de');b.hidden=opened.d!==today||opened.w!==0;b.textContent=day.v.eaten.includes(opened.m.id)?'Eaten. Tap to undo':'Mark as eaten'};
+function show(id,d,w){
+  const m=meals(d,w).find(x=>x.id===id);opened={m,d,w};
+  $('dt').textContent=m.title;$('dn').textContent=`${m.name} on ${DAYS[d]}, ${m.mins?m.mins+' min, ':''}${m.kcal} kcal, ${m.protein} g protein`;
+  $('di').innerHTML=m.items.map(i=>`<li>${i}</li>`).join('')+(m.cup?`<li>From the cupboard: ${m.cup}</li>`:'');
+  $('ds').innerHTML=m.steps.map((s,i)=>`<li><button class="step" aria-pressed="false"><b>${i+1}</b><span>${s}</span></button></li>`).join('');
+  const sr=m.id==='dinner'&&SRC[m.rid];$('src').innerHTML=sr?`Dish idea from ${sr[0]}. This is our own version. <a href="${sr[1]}">See theirs</a>`:'';
+  $('dl').hidden=m.id!=='dinner';eatBtn();$('dlg').showModal();$('dlg').scrollTop=0;
+}
+const eat=id=>{roll();day.change(v=>({...v,eaten:flip(v.eaten,id)}))};
+const drink=n=>{roll();day.change(v=>({...v,water:Math.max(0,v.water+n)}))};
+function roll(){const k=key();if(k===date)return;const f=sel===today;date=k;today=idx();if(f)sel=today;wk=0;dw=sw=today>4?1:0;day=store('day-'+k,E0);day.load();draw()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.eat)eat(s.eat);else if(s.open)show(s.open,+s.day,+s.w);else if(s.d){sel=+s.d;draw()}
+  else if(s.item)setTicks(sw,o=>flip(o,s.item));
+  else if(s.wkseg){wk=+s.wkseg;draw()}else if(s.shseg){sw=+s.shseg;draw()}
+  else if(s.dnseg){dw=+s.dnseg;draw()}else if(s.od){od=+s.od;draw()}
+  else if(s.swap)openSwap(+s.swap);
+  else if(s.pick!==undefined){const k=iso(monday(dw)),d=swapDay;swaps.change(v=>{const n={};for(const x of Object.keys(v))if(x>=iso(monday(-1)))n[x]=v[x];const w={...n[k]};if(s.pick)w[d]=s.pick;else delete w[d];n[k]=w;return n});$('sd').close()}
+  else if(s.menu){const k=iso(monday(wk)),n=+s.menu;picks.change(v=>({...v,[k]:n}));if(sel<5){sel=5;draw()}}
+  else if(b.classList.contains('step'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+});
+$('less').onclick=()=>drink(-1);$('more').onclick=()=>drink(1);
+$('de').onclick=()=>{eat(opened.m.id);$('dlg').close()};
+$('sx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};
+$('dshop').onclick=()=>{sw=dw;od=1;draw();location.hash='#shop'};$('dl').onclick=()=>{sw=opened.w;od=1;$('dlg').close();draw();location.hash='#shop'};
+$('dx').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dlg').onclose=()=>{opened=null};
+$('clear').onclick=()=>{const o=ticks(sw);if(!o.length)return;undoList=[iso(monday(sw)),o];setTicks(sw,()=>[]);$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)};
+$('undo').onclick=()=>{const[k,o]=undoList;shop.change(v=>({...v,weeks:{...v.weeks,[k]:o}}));$('toast').hidden=true};
+const TABS=['home','today','dinners','week','prep','shop'];
+function route(){const h=TABS.find(x=>'#'+x===location.hash),t=!P()?'home':h||'today';
+  for(const x of TABS)$('p-'+x).hidden=x!==t;
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(!P()&&h&&h!=='home'&&mode!=='wait')fail('Create your plan first to see this page.');scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){roll();day.load();shop.load();picks.load();prof.load();swaps.load();loadFeed()}});
+setInterval(roll,60000);
+draw();route();
+// QR code (byte mode, error correction M, versions 1-10). Returns rows of true/false.
+function qr(text){
+  const B=[...new TextEncoder().encode(text)],T=[0,[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27],[18,4,31],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44]],AL=[0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  let v=1,cap;for(;v<=10;v++){const[,a,b,c=0,d=0]=T[v];cap=a*b+c*d;if(4+(v>9?16:8)+B.length*8<=cap*8)break}if(v>10)return null;
+  let bits='0100'+B.length.toString(2).padStart(v>9?16:8,'0')+B.map(x=>x.toString(2).padStart(8,'0')).join('');bits+='0'.repeat(Math.min(4,cap*8-bits.length));bits+='0'.repeat((8-bits.length%8)%8);
+  const D=bits.match(/.{8}/g).map(x=>parseInt(x,2));for(let i=0;D.length<cap;i++)D.push(i%2?17:236);
+  const E=[],L=[];let x=1;for(let i=0;i<255;i++){E[i]=x;L[x]=i;x<<=1;if(x>255)x^=285}const mul=(a,b)=>a&&b?E[(L[a]+L[b])%255]:0;
+  const[ec,n1,k1,n2=0,k2=0]=T[v];let g=[1];for(let i=0;i<ec;i++){const n=[...g,0];g.forEach((c,j)=>n[j+1]^=mul(c,E[i]));g=n}
+  const blocks=[];let p=0;for(let i=0;i<n1+n2;i++){const d=D.slice(p,p+=i<n1?k1:k2),r=[...d,...Array(ec).fill(0)];for(let j=0;j<d.length;j++){const f=r[j];if(f)g.forEach((c,k)=>r[j+k]^=mul(c,f))}blocks.push([d,r.slice(d.length)])}
+  const out=[];for(let i=0;i<Math.max(k1,k2);i++)for(const b of blocks)if(i<b[0].length)out.push(b[0][i]);for(let i=0;i<ec;i++)for(const b of blocks)out.push(b[1][i]);
+  const N=17+4*v,M=Array.from({length:N},()=>Array(N).fill(null)),set=(r,c,q)=>{if(r>=0&&c>=0&&r<N&&c<N)M[r][c]=q};
+  for(const[r,c]of[[0,0],[0,N-7],[N-7,0]])for(let i=-1;i<8;i++)for(let j=-1;j<8;j++)set(r+i,c+j,i>=0&&i<7&&j>=0&&j<7&&(i%6===0||j%6===0||(i>1&&i<5&&j>1&&j<5)));
+  for(const r of AL[v])for(const c of AL[v]){if((r===6&&c===6)||(r===6&&c===N-7)||(r===N-7&&c===6))continue;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)set(r+i,c+j,Math.max(Math.abs(i),Math.abs(j))!==1)}
+  for(let i=8;i<N-8;i++)M[6][i]=M[i][6]=i%2===0;
+  const fmt=m=>{let d=m,r=d<<10;for(let i=14;i>=10;i--)if(r>>i&1)r^=1335<<(i-10);const f=(d<<10|r)^21522;
+    for(let i=0;i<15;i++){const b=!!(f>>i&1);if(i<6)M[i][8]=b;else if(i<8)M[i+1][8]=b;else M[N-15+i][8]=b;if(i<8)M[8][N-1-i]=b;else if(i<9)M[8][7]=b;else M[8][14-i]=b}M[N-8][8]=true};
+  fmt(0);if(v>6){let r=v<<12;for(let i=17;i>=12;i--)if(r>>i&1)r^=7973<<(i-12);const f=v<<12|r;for(let i=0;i<18;i++){const b=!!(f>>i&1),a=Math.floor(i/3),c=N-11+i%3;M[a][c]=M[c][a]=b}}
+  const free=M.map(r=>r.map(c=>c===null)),s=out.map(x=>x.toString(2).padStart(8,'0')).join('');let k=0,up=true;
+  for(let c=N-1;c>0;c-=2){if(c===6)c--;for(let i=0;i<N;i++){const r=up?N-1-i:i;for(const cc of[c,c-1])if(free[r][cc]){M[r][cc]=s[k++]==='1'!==((r+cc)%2===0)}}up=!up}
+  return M;
+}
+
+mode='local';loadFeed();setInterval(loadFeed,36e5);
+try{navigator.storage?.persist?.()}catch{}
+const LINK=location.origin+location.pathname.replace(/index\.html$/,''),web=/^https?:$/.test(location.protocol);
+if(web){const m=qr(LINK),n=m?.length;$('qurl').textContent=LINK;
+  if(m)$('qr').innerHTML=`<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR code for ${esc(LINK)}" shape-rendering="crispEdges" style="display:block;width:100%"><path fill="#2a0a18" d="${m.map((r,y)=>r.map((c,x)=>c?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg>`;else $('qr').hidden=true;
+  $('shgo').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'Muscle meal plan',text:'Make your own meal plan:',url:LINK})}catch{}else $('shcp').click()};
+  $('shcp').onclick=async()=>{try{await navigator.clipboard.writeText(LINK);$('shmsg').textContent='Link copied.'}catch{$('shmsg').textContent='Press and hold the link above to copy it.'}};
+}else $('share').hidden=true;
+// Install help
+const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ask;
+if(web&&!inApp){$('inst').hidden=false;$('insth').textContent=ios?'In Safari, tap Share, then Add to Home Screen. Do this before you enter your details, because the installed app keeps its own copy.':"Use your browser's menu and choose Install app or Add to Home screen."}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('instb').hidden=false});$('instb').onclick=async()=>{await ask?.prompt();ask=null;$('instb').hidden=true};
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+// Background updates: a new version downloads while you use the app and takes over once it's out of sight.
+if(web&&'serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller,fresh=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const chk=()=>reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,36e5)}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)fresh=true;had=true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&fresh&&$('pf').hidden&&!$('dlg').open&&!$('sd').open){fresh=false;location.reload()}});
+}
+}
+</script>
+</body></html>

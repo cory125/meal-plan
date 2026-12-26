@@ -1,0 +1,372 @@
+{
+ "changes": [
+  "Woolworths online shopping has been down since 8 December after a cyber attack and is due back in the new year, so shop in store.",
+  "South East Queensland stores have had some of the biggest stock gaps, mainly meat, fresh produce and dairy. Have a backup in mind.",
+  "Most prices here were listed before the shutdown, so check the shelf price.",
+  "No specials on your items were confirmed for 23 to 29 December. The chicken 2 for $16 deal could not be confirmed as still running.",
+  "Swaps are unchanged: Ingham's turkey mince 500 g, lean beef strips 500 g and barramundi 220 g."
+ ],
+ "checkedAt": "2026-12-26T21:36:26+10:00",
+ "items": [
+  {
+   "buy": "",
+   "id": "2 x 650 g chicken breast fillets",
+   "note": "$9.40 each. Was 2 for $16, check if still on",
+   "price": 18.8,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/poultry-meat-seafood/poultry"
+  },
+  {
+   "buy": "500 g Ingham's turkey mince",
+   "id": "500 g Ingham's turkey breast mince",
+   "note": "The breast mince now comes in 400 g, $10.70",
+   "price": 6.8,
+   "special": false,
+   "status": "swap",
+   "url": "https://www.woolworths.com.au/shop/browse/poultry-meat-seafood/mince"
+  },
+  {
+   "buy": "",
+   "id": "200 g Tasmanian salmon fillet",
+   "note": "Skin on, $44 per kg",
+   "price": 8.8,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/95171/woolworths-fresh-tasmanian-atlantic-skin-on-salmon-fillets"
+  },
+  {
+   "buy": "500 g Woolworths lean beef strips",
+   "id": "500 g beef stir fry",
+   "note": "Beef stir fry still shows no price",
+   "price": 12,
+   "special": false,
+   "status": "swap",
+   "url": "https://www.woolworths.com.au/shop/productdetails/6044171/woolworths-lean-beef-strips"
+  },
+  {
+   "buy": "",
+   "id": "220 g raw prawn meat",
+   "note": "",
+   "price": 10,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/poultry-meat-seafood/seafood/prawns"
+  },
+  {
+   "buy": "",
+   "id": "400 g K-Roo kangaroo steak",
+   "note": "Sizzle steak 400 g. Plain steak is 500 g, $15",
+   "price": 11,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/120304/k-roo-kangaroo-sizzle-steak"
+  },
+  {
+   "buy": "220 g skin-on barramundi fillet",
+   "id": "200 g barramundi fillet",
+   "note": "$40 per kg",
+   "price": 8.8,
+   "special": false,
+   "status": "swap",
+   "url": "https://www.woolworths.com.au/shop/browse/poultry-meat-seafood/seafood/salmon-other-fish"
+  },
+  {
+   "buy": "",
+   "id": "2 x 900 g high protein plain yoghurt",
+   "note": "$7.00 each",
+   "price": 14,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/86817/woolworths-high-protein-plain-yoghurt"
+  },
+  {
+   "buy": "",
+   "id": "2 L milk",
+   "note": "Woolworths full cream",
+   "price": 3.4,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/dairy-eggs-fridge/milk/full-cream-milk"
+  },
+  {
+   "buy": "",
+   "id": "18 eggs",
+   "note": "Large cage free. Pace Farm free range is $11.20",
+   "price": 8,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/dairy-eggs-fridge/eggs-butter-margarine/eggs"
+  },
+  {
+   "buy": "",
+   "id": "2 dozen eggs",
+   "note": "$6.70 for each 12 pack, extra large free range",
+   "price": 13.4,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/224763/woolworths-12-pack-x-large-free-range-eggs"
+  },
+  {
+   "buy": "",
+   "id": "200 g feta",
+   "note": "Danish style. No current price found this week",
+   "price": null,
+   "special": false,
+   "status": "ok",
+   "url": ""
+  },
+  {
+   "buy": "",
+   "id": "1 kg frozen mixed berries",
+   "note": "",
+   "price": 13,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/freezer/frozen-fruit"
+  },
+  {
+   "buy": "",
+   "id": "14 bananas",
+   "note": "$0.57 each",
+   "price": 7.98,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/fruit"
+  },
+  {
+   "buy": "",
+   "id": "7 apples or oranges",
+   "note": "Royal Gala $1.26 each. Navel oranges $1.16 each",
+   "price": 8.82,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/155003/apple-royal-gala"
+  },
+  {
+   "buy": "",
+   "id": "600 g potatoes",
+   "note": "$4.80 per kg, baby white potatoes, 1 kg bag",
+   "price": 2.88,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/vegetables"
+  },
+  {
+   "buy": "",
+   "id": "700 g potatoes",
+   "note": "$4.80 per kg, baby white potatoes, 1 kg bag",
+   "price": 3.36,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/vegetables"
+  },
+  {
+   "buy": "",
+   "id": "300 g potatoes",
+   "note": "$4.80 per kg, baby white potatoes, 1 kg bag",
+   "price": 1.44,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/vegetables"
+  },
+  {
+   "buy": "",
+   "id": "350 g sweet potato",
+   "note": "$4.90 per kg",
+   "price": 1.72,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/156015/woolworths-gold-sweet-potatoes-bag"
+  },
+  {
+   "buy": "",
+   "id": "1 avocado",
+   "note": "A 5 pack is $9.90",
+   "price": 3.9,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/salad"
+  },
+  {
+   "buy": "",
+   "id": "1 bag baby spinach",
+   "note": "120 g",
+   "price": 3.3,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/vegetables"
+  },
+  {
+   "buy": "",
+   "id": "2 lemons",
+   "note": "Seen at $1.66 and $1.73 each",
+   "price": null,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/259514/lemon-loose"
+  },
+  {
+   "buy": "",
+   "id": "2 limes",
+   "note": "$2.00 each",
+   "price": 4,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/fruit-veg/fruit"
+  },
+  {
+   "buy": "",
+   "id": "Fresh ginger",
+   "note": "For 80 g, $33 per kg",
+   "price": 2.64,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/363764/the-odd-bunch-lemons"
+  },
+  {
+   "buy": "",
+   "id": "Garlic",
+   "note": "3 pack, price from 2 December",
+   "price": 3.8,
+   "special": false,
+   "status": "ok",
+   "url": ""
+  },
+  {
+   "buy": "",
+   "id": "2 bunches Asian greens",
+   "note": "Buk choy, $3.00 each on 2 December",
+   "price": 6,
+   "special": false,
+   "status": "ok",
+   "url": ""
+  },
+  {
+   "buy": "",
+   "id": "1 kg rolled oats",
+   "note": "Macro Organic. Woolworths 750 g pack is $1.70",
+   "price": 5.8,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/breakfast-spreads/muesli-oats"
+  },
+  {
+   "buy": "",
+   "id": "1 kg basmati rice",
+   "note": "",
+   "price": 4,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/694550/woolworths-select-basmati-rice"
+  },
+  {
+   "buy": "",
+   "id": "500 g pasta",
+   "note": "Woolworths spaghetti or spirals",
+   "price": 1,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/pasta-rice-grains"
+  },
+  {
+   "buy": "",
+   "id": "500 g couscous",
+   "note": "",
+   "price": 2,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/720060/woolworths-cous-cous"
+  },
+  {
+   "buy": "",
+   "id": "1 loaf wholegrain bread",
+   "note": "Woolworths Multigrain Hi-Fibre, 700 g",
+   "price": 3.25,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/bakery/packaged-bread-bakery/packaged-bread"
+  },
+  {
+   "buy": "",
+   "id": "1 pack large wholegrain wraps",
+   "note": "Woolworths 8 pack, 360 g",
+   "price": 2.2,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/634919"
+  },
+  {
+   "buy": "",
+   "id": "2 x 185 g tuna in springwater",
+   "note": "$2.20 each",
+   "price": 4.4,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/6047799/woolworths-tuna-chunks-in-springwater"
+  },
+  {
+   "buy": "",
+   "id": "1 tin lentils",
+   "note": "Edgell brown lentils, 400 g",
+   "price": 2.2,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/pasta-rice-grains/beans-legumes"
+  },
+  {
+   "buy": "",
+   "id": "1 tin black beans",
+   "note": "Edgell, 400 g",
+   "price": 2.2,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/pasta-rice-grains/beans-legumes"
+  },
+  {
+   "buy": "",
+   "id": "1 tin chickpeas",
+   "note": "Woolworths, 420 g",
+   "price": 0.95,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/pasta-rice-grains/beans-legumes"
+  },
+  {
+   "buy": "",
+   "id": "2 tins diced tomatoes",
+   "note": "Woolworths Italian, $1.10 each",
+   "price": 2.2,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/770320/woolworths-diced-italian-tomatoes-no-added-salt"
+  },
+  {
+   "buy": "",
+   "id": "1 tin diced tomatoes",
+   "note": "Woolworths Italian, 400 g",
+   "price": 1.1,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/770320/woolworths-diced-italian-tomatoes-no-added-salt"
+  },
+  {
+   "buy": "",
+   "id": "100 g unsalted peanuts",
+   "note": "Price is for a 375 g pack",
+   "price": 2.8,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/productdetails/598179/woolworths-peanuts-unsalted"
+  },
+  {
+   "buy": "",
+   "id": "Olive oil",
+   "note": "Woolworths Spanish extra virgin, 500 mL",
+   "price": 9,
+   "special": false,
+   "status": "ok",
+   "url": "https://www.woolworths.com.au/shop/browse/pantry/oil-vinegar/oil"
+  }
+ ]
+}
