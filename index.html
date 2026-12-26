@@ -346,7 +346,7 @@ function finish(m,slot,d,f,t){
   const foods={};for(const[k,n]of Object.entries(m.foods))foods[k]=size(k,n,f);
   const[kc,pr]=sums(foods),bt=slot==='l'?BATCH[d<3?0:d<5?1:2]:null,N=bt?bt[0]:1;
   const back={};for(const k in foods)for(const o in m.from)if(!(o in foods)&&(k===SUB.dairy[o]||k===SUB.gluten[o]))back[o]=k;
-  const tok=(_,k,x)=>{const q=back[k]||k,n=(foods[q]||0)*N;if(x==='dry')return amt('rice',Math.max(.25,Math.round(n/3*4)/4))+(1?' of':'');if(x==='water')return amt('rice',Math.max(.5,Math.round(Math.max(.25,Math.round(n/3*4)/4)*1.5*4)/4))+' of';
+  const tok=(_,k,x)=>{const q=back[k]||k;let n=(foods[q]||0)*N;if(x)n=Math.max(15,Math.round(n*13)*5);if(x==='dry')return n+' g of';if(x==='water')return Math.round(n*.15)*10+' ml of';
     return q==='egg'?n+(n>1?' eggs':' egg'):amt(q,n)+(/g|ml|ea/.test(G[q][1])&&G[q][1]!=='avo'?' of':' of')};
   let steps=m.steps.map(s=>s.replace(/\{(\w+)(?:\.(\w+))?\}/g,tok));
   if(bt)steps=[`These amounts make ${N} serves, for ${bt[1]}. Cook on ${bt[2]}.`,...steps,'Refrigerate the other serves within 2 hours. Reheat until steaming hot.'];
