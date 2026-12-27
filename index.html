@@ -271,7 +271,7 @@ wrap:[4,'pack',8,'1 pack large wholegrain wraps',{'1 pack large wholegrain wraps
 tuna:[4,'pack',1,'185 g tuna in springwater',{'2 x 185 g tuna in springwater':2}],lentil:[4,'pack',1,'1 tin lentils',{'1 tin lentils':1}],bbean:[4,'pack',1,'1 tin black beans',{'1 tin black beans':1}],chick:[4,'pack',1,'1 tin chickpeas',{'1 tin chickpeas':1}],
 tom:[4,'pack',1,'1 tin diced tomatoes',{'1 tin diced tomatoes':1,'2 tins diced tomatoes':2}],nuts:[4,'pack',250,'250 g unsalted nuts',{'250 g unsalted nuts':1}],peanut:[4,'pack',100,'100 g unsalted peanuts',{'100 g unsalted peanuts':1}],
 oil:[4,'one',1,'Olive oil',{'Olive oil':1}],whey:[4,'one',1,'Whey protein',{'Whey protein':1}],pea:[4,'one',1,'Pea protein powder',{'Pea protein powder':1}],
-garlic:[5,'one',1,'Garlic',{Garlic:1}],lemon:[5,'one',1,'2 lemons',{'2 lemons':1}],lime:[5,'one',1,'2 limes',{'2 limes':1}],ginger:[5,'one',1,'Fresh ginger',{'Fresh ginger':1}],soy:[5,'one',1,'Reduced-salt soy sauce',{'Reduced-salt soy sauce':1}],tamari:[5,'one',1,'Tamari (gluten-free soy sauce)',{'Tamari (gluten-free soy sauce)':1}],
+garlic:[5,'one',1,'Garlic',{Garlic:1}],lemon:[5,'one',1,'2 lemons',{'2 lemons':1}],lime:[5,'one',1,'2 limes',{'2 limes':1}],ginger:[5,'one',1,'Fresh ginger',{'Fresh ginger':1}],soy:[5,'one',1,'Reduced-salt soy sauce',{'Reduced-salt soy sauce':1}],tamari:[5,'one',1,'Soy sauce labelled gluten free',{'Tamari (gluten-free soy sauce)':1}],
 basil:[5,'one',1,'Fresh basil',{'Fresh basil':1}],italian:[5,'one',1,'Italian herbs',{'Italian herbs':1}],paprika:[5,'one',1,'Paprika',{Paprika:1}],curry:[5,'one',1,'Curry powder',{'Curry powder':1}],cumin:[5,'one',1,'Ground cumin',{'Ground cumin':1}],chilli:[5,'one',1,'Chilli flakes',{'Chilli flakes':1}],pepper:[5,'one',1,'Pepper',{Pepper:1}]};
 // Dinners: minutes start to finish, and the vegetables to buy.
 const DIN={salmon:[25,'broccoli, green beans'],beefstir:[25,'capsicum, broccoli'],bolog:[30,'mushrooms, zucchini'],roast:[50,'broccoli, carrots'],prawns:[25,'snow peas, capsicum'],kanga:[30,'green beans, carrots'],curry:[35,'cauliflower, onion'],fajita:[30,'capsicum, onion'],peri:[45,'cabbage, carrots'],barra:[45,'broccolini, green beans'],souv:[35,'tomato, cucumber, lettuce'],thai:[25,'cucumber, tomato, lettuce'],gingerch:[25,'bok choy, broccoli'],
@@ -315,7 +315,7 @@ function adapt(id,av){
   const fit=k=>{for(let i=0;i<3;i++){const t=tagsOf(k).find(t=>av.has(t));if(!t)return k;if(OPT.includes(k)&&id!=='pboats')return'';const s=SUB[t]?.[k];if(!s)return null;k=s}return null};
   for(const[k,n]of Object.entries(r[2])){const f=fit(k);if(f===null)return null;if(f)foods[f]=n}
   for(const k of r[3].split(' ').filter(Boolean)){const f=fit(k);if(f===null)return null;if(f){flav.push(f);if(f==='tamari')soyswap=true}}
-  return{id,slot:r[0],title:r[1],foods,flav,steps:soyswap?r[4].map(s=>s.replace('reduced-salt soy sauce','tamari')):r[4],from:r[2]};
+  return{id,slot:r[0],title:r[1],foods,flav,steps:soyswap?r[4].map(s=>s.replace('reduced-salt soy sauce','gluten-free soy sauce')):r[4],from:r[2]};
 }
 // no = weekend menu, rot = week of the 4-week dinner rotation, own = dinners this person swapped in, by day.
 function menuFor(no,av,rot=no,own={}){
@@ -399,6 +399,7 @@ function shopping(week,F,only){
     const price=hit?.price>0?hit.price/base*q:null;let note=hit?.note||'';
     if(hit?.status==='swap'&&hit.buy){if(kind==='pack')label=(q>1?q+' x ':'')+hit.buy;else if(base===q)label=hit.buy;else note='Buy: '+hit.buy+'. '+note}
     if(k==='veg'&&vegs.size)note='For dinners: '+[...vegs].sort().join(', ');
+    if(k==='tamari')note='Must say gluten free on the label. Some tamari contains wheat.';
     secs[sec].items.push({k,label,days:[...when[k]],price,note,swap:hit?.status==='swap',special:hit?.special===true})}
   return secs.filter(s=>s.items.length);
 }
