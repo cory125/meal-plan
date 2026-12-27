@@ -43,19 +43,20 @@ form{padding-block:8px 20px}fieldset{border:0;margin:26px 0 0;padding:0}legend,.
 .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.two label{font-size:15px;font-weight:600}
 input[type=number],select{width:100%;min-height:48px;margin-top:4px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:0 12px}
 .opts{display:grid;gap:8px}.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.opts label,.check{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-weight:500}
-.opts label:has(:checked){border-color:var(--link);background:var(--tint)}.opts input,.check input{width:20px;height:20px;flex:none;margin:0;accent-color:#b3205c}
+.gg{padding-top:8px;font-size:16px}.opts small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.opts label[hidden]{display:none}.opts label:has(:checked){border-color:var(--link);background:var(--tint)}.opts input,.check input{width:20px;height:20px;flex:none;margin:0;accent-color:#b3205c}
 .err{color:light-dark(#a3121b,#ffb3b3);font-weight:600;padding-block:10px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.row .go{padding-inline:20px}
 .card{padding-block:24px 0}.card p{margin-top:6px}
 </style>
 <div id="intro" class="hero"><div class="w"><h1>A meal plan sized for you</h1><p>Enter your details and goal. The app sets your calories, protein, meals, portions and shopping list to match.</p></div></div>
 <div id="mine" hidden><div class="hero"><div class="w"><h1 id="hgoal"></h1><p id="hwhy"></p><div class="nums"><div><b id="hk"></b><span>kcal a day</span></div><div><b id="hp"></b><span>protein a day</span></div><div><b id="hw"></b><span>water a day</span></div></div></div></div>
 <div class="w"><div id="hnote" class="card"></div>
+<div class="card" id="fem" hidden><h2>Nutrition for women</h2><div id="femt"></div></div>
 <div class="card" id="weigh"><h2>Weekly weigh-in</h2><p class="soft" id="wlast"></p><div class="row" style="padding-top:8px"><label for="wkg"><b>Weight today (kg)</b><input type="number" id="wkg" inputmode="decimal" step="0.1" min="35" max="300"></label><button class="go" id="wsave" type="button">Save</button></div><p id="wmsg" role="status"></p><p class="soft">Your targets, portions and shopping list update each time. After 3 weeks, calories also adjust if your weight isn't moving as planned.</p></div>
 <div class="card"><button class="plain" id="edit" type="button">Change my details or goal</button></div></div></div>
 <form id="pf" class="w" novalidate>
 <fieldset><legend>Gender</legend><div class="opts"><label><input type="radio" name="g" id="g-f" value="f">Female</label><label><input type="radio" name="g" id="g-m" value="m">Male</label><label><input type="radio" name="g" id="g-o" value="o">Non-binary or rather not say</label></div><p class="soft" style="padding-top:6px">Used only to estimate energy needs.</p></fieldset>
 <fieldset><legend>About you</legend><div class="two"><label for="f-age">Age<input type="number" id="f-age" inputmode="numeric" min="18" max="100"></label><label for="f-h">Height, cm<input type="number" id="f-h" inputmode="decimal" min="120" max="230"></label><label for="f-w">Weight, kg<input type="number" id="f-w" inputmode="decimal" step="0.1" min="35" max="300"></label></div></fieldset>
-<fieldset><legend>Goal</legend><div class="opts" id="goals"></div></fieldset>
+<fieldset><legend>Goal</legend><p class="soft" id="gnote" hidden>Includes extra options for women.</p><div class="opts" id="goals"></div></fieldset>
 <fieldset><legend>Activity</legend><label for="f-days"><b>Exercise days each week</b><select id="f-days"><option value="">Choose</option><option value="0">None</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></label><label class="check" style="margin-top:10px"><input type="checkbox" id="f-feet">I'm on my feet most of the working day</label></fieldset>
 <fieldset><legend>How you eat</legend><select id="f-diet" aria-label="How you eat"><option value="all">I eat everything</option><option value="pesc">Pescatarian</option><option value="veg">Vegetarian</option><option value="vegan">Vegan</option></select></fieldset>
 <fieldset><legend>Foods to avoid</legend><div class="opts c2" id="avoid"></div><p class="soft" style="padding-top:8px">Meals with these foods are changed or swapped. If you have an allergy or coeliac disease, still check every label. The app can't guarantee a product is free of traces.</p></fieldset>
@@ -279,17 +280,32 @@ stickychick:[25,'broccoli, capsicum'],chickcurry:[30,''],fishcurry:[25,'green be
 // Where a dish idea came from. The recipes here are our own.
 const JO='Jamie Oliver',HF='Heart Foundation',HU='https://www.heartfoundation.org.au/heart-healthy-meal-plans/week-',JU='https://www.jamieoliver.com/';
 const SRC={chickcurry:[JO,JU+'recipes/course/healthy-vegetarian/'],fishcurry:[JO,JU+'inspiration/hassle-free-healthy-dinners/'],caulistew:[JO,JU+'recipes/vegetables/sicilian-cauliflower-chickpea-stew-with-fluffy-couscous/'],traysalmon:[JO,JU+'recipes/salmon/'],chickpasta:[JO,JU+'inspiration/7-vegetarian-pasta-recipes/'],basilch:[HF,HU+'1'],greekfish:[HF,HU+'1'],frittata:[HF,HU+'1'],rissole:[HF,HU+'4'],mexch:[HF,HU+'4'],tandoori:[HF,'https://www.heartfoundation.org.au/getmedia/c1682ef5-f4c5-491a-966b-3e6fbcaf5fa2/Winter-Comfort-Recipe-Book.pdf'],fishtaco:['Health and Wellbeing Queensland','https://hw.qld.gov.au/recipes-category/dinner/']};
-const GOALS={both:['Build muscle and performance',1.04,1.95,.05,.3],muscle:['Build muscle',1.06,1.9,.05,.3],perf:['Improve fitness and performance',1,1.7,-.2,.2],lose:['Lose fat, keep muscle',.85,2,0,0],keep:['Stay healthy at my weight',1,1.4,-.2,.2]};
+// Goal: name, share of maintenance energy, protein g/kg, expected kg a week (low, high), group, women only, what it does.
+const GOALS={
+lose:['Lose fat, keep muscle',.85,2,0,0,'Lose weight',0,'A steady cut, about 15% under what you use'],
+gentle:['Lose fat gently',.9,1.9,0,0,'Lose weight',1,'A smaller cut, about 10%, that is easier to keep up'],
+tone:['Lose fat and get stronger',.95,1.9,0,0,'Lose weight',1,'Close to maintenance with high protein. Changes shape more than weight'],
+menolose:['Lose fat around menopause',.9,1.9,0,0,'Lose weight',1,'A gentle cut with extra protein to protect muscle'],
+muscle:['Build muscle',1.06,1.9,.05,.3,'Gain muscle',0,'About 6% above what you use'],
+lean:['Gain lean muscle slowly',1.03,1.8,.02,.2,'Gain muscle',1,'About 3% above what you use, to limit fat gain'],
+both:['Build muscle and performance',1.04,1.95,.05,.3,'Gain muscle',0,'Extra protein and fuel for regular training'],
+meno:['Build strength around menopause',1.01,1.7,-.1,.2,'Gain muscle',1,'About maintenance, with protein to support muscle and bone'],
+perf:['Improve fitness and performance',1,1.7,-.2,.2,'Fitness and health',0,'Maintenance energy to fuel training'],
+keep:['Stay healthy at my weight',1,1.4,-.2,.2,'Fitness and health',0,'Balanced meals at maintenance']};
+// Fat-loss goals and the weekly change to expect, as a share of body weight.
+const CUT={lose:[-.01,-.002],gentle:[-.007,-.0015],menolose:[-.007,-.0015],tone:[-.005,.001]};
 const DIETS={all:'',pesc:'poultry redmeat',veg:'poultry redmeat fish shellfish',vegan:'poultry redmeat fish shellfish egg dairy'};
 const ageOf=p=>p.age+Math.floor((Date.now()-new Date(p.ageAt+'T12:00'))/31557600000);
 // Mifflin-St Jeor resting energy x activity x goal. Never cuts below resting energy, 1,500 kcal or maintenance, whichever applies.
 function targets(p){
   const bmi=p.weight/(p.height/100)**2,rest=10*p.weight+6.25*p.height-5*ageOf(p)+(p.gender==='m'?5:p.gender==='f'?-161:-78);
   const act=[1.3,1.4,1.4,1.48,1.48,1.55,1.62,1.62][p.days]+(p.feet?.1:0);
-  const goal=p.care||(p.goal==='lose'&&bmi<21)?'keep':p.goal,g=GOALS[goal];
-  const use=rest*act,kcal=Math.max(1200,Math.min(use,Math.max(rest,1500)),use*g[1]+(p.care?0:p.adj||0));
+  const goal=p.care||(CUT[p.goal]&&bmi<21)?'keep':p.goal,g=GOALS[goal];
+  // Women training 5 or more days get a smaller cut, to lower the risk of under-fuelling.
+  const eased=p.gender==='f'&&p.days>4&&g[1]<.9,mult=eased?.9:g[1];
+  const use=rest*act,kcal=Math.max(1200,Math.min(use,Math.max(rest,1500)),use*mult+(p.care?0:p.adj||0));
   const ref=Math.min(p.weight,30*(p.height/100)**2);
-  return{goal,bmi,shake:Math.round(kcal/50)*50>=1900&&p.days>0,use:Math.round(use/50)*50,kcal:Math.round(kcal/50)*50,prot:Math.round(ref*g[2]/5)*5,glass:Math.round(Math.min(14,Math.max(8,p.weight*.033*4)))};
+  return{goal,bmi,eased,shake:Math.round(kcal/50)*50>=1900&&p.days>0,use:Math.round(use/50)*50,kcal:Math.round(kcal/50)*50,prot:Math.round(ref*g[2]/5)*5,glass:Math.round(Math.min(14,Math.max(8,p.weight*.033*4)))};
 }
 const avoidOf=p=>new Set((DIETS[p.diet]+' '+(p.avoid||[]).join(' ')).split(' ').filter(Boolean));
 const tagsOf=k=>((G[k]?G[k][5]:FLAV[k])||'').split(' ').filter(Boolean);
@@ -392,7 +408,7 @@ function checkIn(p,kg,today){
   const t=targets(q);if(p.care)return[q,msg];
   const since=p.adjAt||'',days=(a,b)=>(new Date(b)-new Date(a))/864e5,old=log.filter(x=>x.d>=since&&days(x.d,today)>=20).pop();
   if(!old)return[q,msg];
-  const rate=(kg-old.kg)/(days(old.d,today)/7);let[, , ,lo,hi]=GOALS[t.goal];if(t.goal==='lose'){lo=-.01*kg;hi=-.002*kg}
+  const rate=(kg-old.kg)/(days(old.d,today)/7);let[, , ,lo,hi]=GOALS[t.goal];if(CUT[t.goal]){lo=CUT[t.goal][0]*kg;hi=CUT[t.goal][1]*kg}
   let ch=rate<lo?150:rate>hi?-150:0;if(ch<0&&t.bmi<21)ch=0;const adj=Math.max(-300,Math.min(300,(p.adj||0)+ch));
   if(adj===(p.adj||0))return[q,msg+(ch?'':' Your weight is moving as planned, so calories stay on track.')];
   q.adj=adj;q.adjAt=today;const r=Math.abs(rate).toFixed(1);
@@ -493,19 +509,20 @@ const li=a=>a.map(t=>`<li>${t}</li>`).join('');
 function drawPrep(T){
   const av=avoidOf(P()),meat=!(av.has('poultry')&&av.has('redmeat')&&av.has('fish'));
   put($('prep'),li([meat&&"Shopping day: portion raw meat and fish by meal. Freeze anything you won't cook within 2 days.",meat&&'Thaw meat and fish in the fridge overnight, not on the bench.',"Sunday: cook lunches for Monday to Wednesday. Monday's lunch has the steps.","Wednesday night: cook lunches for Thursday and Friday. Thursday's lunch has the steps.","Saturday: cook both weekend lunches together. Saturday's lunch has the steps.",'Refrigerate cooked food within 2 hours. Eat cooked rice within 3 days, and reheat it once only.',meat&&"Keep raw meat away from salad, and don't rinse raw chicken."].filter(Boolean)));
-  const rate={both:'Aim to gain about 0.1-0.25 kg a week.',muscle:'Aim to gain about 0.1-0.25 kg a week.',lose:'Aim to lose about 0.5 kg a week. Losing faster can cost you muscle.',perf:'Aim to keep your weight about steady.',keep:'Aim to keep your weight about steady.'}[T.goal];
-  put($('fuel'),li([P().days&&'Eat a carb-based meal 2-3 hours before hard sessions.',P().days&&'For sessions over 90 minutes, have 30-60 g carbs an hour, such as a banana or sports drink.',/both|muscle|lose/.test(T.goal)&&!P().care&&'Lift weights 2-3 times a week, adding load or reps over time.',!P().care&&rate,'Weigh in on the Home page once a week so your plan stays matched to you.'].filter(Boolean)));
+  const rate={both:'Aim to gain about 0.1-0.25 kg a week.',muscle:'Aim to gain about 0.1-0.25 kg a week.',lean:'Aim to gain about 0.1 kg a week.',meno:'Aim to keep your weight about steady while you get stronger.',gentle:'Aim to lose about 0.25 kg a week.',menolose:'Aim to lose about 0.25 kg a week.',tone:'Your weight may barely move. Go by your strength, waist and how clothes fit.',lose:T.eased?'Aim to lose about 0.25-0.5 kg a week. Losing faster can cost you muscle.':'Aim to lose about 0.5 kg a week. Losing faster can cost you muscle.',perf:'Aim to keep your weight about steady.',keep:'Aim to keep your weight about steady.'}[T.goal];
+  put($('fuel'),li([P().days&&'Eat a carb-based meal 2-3 hours before hard sessions.',P().days&&'For sessions over 90 minutes, have 30-60 g carbs an hour, such as a banana or sports drink.',!/perf|keep/.test(T.goal)&&!P().care&&'Lift weights 2-3 times a week, adding load or reps over time.',!P().care&&rate,'Weigh in on the Home page once a week so your plan stays matched to you.'].filter(Boolean)));
 }
+const ironTag=m=>P().gender==='f'&&ageOf(P())<51&&['beef','mince','kanga','lentil','bbean','chick','tofu'].some(k=>m.foods[k])?'<b class="tag">Iron-rich</b>':'';
 const facts=m=>`${m.mins?m.mins+' min, ':''}${m.kcal} kcal, ${m.protein} g protein`;
 function drawDinners(){
   const W=weekOf(dw),mine=swaps.v[iso(monday(dw))]||{};
   $('dnote').textContent='A new set of dinners starts every Monday, on a 4-week rotation. Swap any night you like.';
   put($('nights'),W.map((day,d)=>{const m=day.find(x=>x.id==='dinner'),t=new Date(monday(dw));t.setDate(t.getDate()+d);
-    return`<div class="night"><p class="d">${DAYS[d]} ${t.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${!dw&&d===today?', tonight':''}${mine[d]?', your swap':''}</p><h2>${m.title}</h2><p class="soft">${facts(m)}</p><div class="acts"><button data-open="dinner" data-day="${d}" data-w="${dw}">Recipe</button><button data-swap="${d}">Other options</button></div></div>`}).join(''));
+    return`<div class="night"><p class="d">${DAYS[d]} ${t.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${!dw&&d===today?', tonight':''}${mine[d]?', your swap':''}</p><h2>${m.title}</h2><p class="soft">${facts(m)} ${ironTag(m)}</p><div class="acts"><button data-open="dinner" data-day="${d}" data-w="${dw}">Recipe</button><button data-swap="${d}">Other options</button></div></div>`}).join(''));
 }
 let swapDay=0;
 function openSwap(d){swapDay=d;const W=weekOf(dw),o=options(P(),W,d,rotNo(dw)),mine=(swaps.v[iso(monday(dw))]||{})[d];
-  const b=id=>{const m=dinner(P(),id);return`<button class="pickd" data-pick="${id}">${m.title}<small>${facts(m)}</small></button>`};
+  const b=id=>{const m=dinner(P(),id);return`<button class="pickd" data-pick="${id}">${m.title}<small>${facts(m)} ${ironTag(m)}</small></button>`};
   $('st').textContent=DAYS[d]+' dinner';
   $('sb').innerHTML=(mine?'<button class="plain" data-pick="">Go back to the planned dinner</button>':'')+'<h3>Try instead</h3>'+o.alt.map(b).join('')+(o.rest.length?`<details><summary>See all other dinners</summary>${o.rest.map(b).join('')}</details>`:'');
   $('sd').showModal();$('sd').scrollTop=0}
@@ -517,7 +534,8 @@ function drawHome(){
   $('hwhy').textContent=`Based on ${p.weight} kg, ${p.height} cm, age ${ageOf(p)} and ${p.days||'no'} exercise day${p.days===1?'':'s'} a week. You use about ${t.use.toLocaleString('en-AU')} kcal a day.`;
   const n=[],wk4=weekOf(0),avg=wk4.flat().reduce((a,m)=>a+m.kcal,0)/7,own=wk4.flat().some(m=>m.title==='Your own choice');
   if(p.care)n.push('Because of your health answer, the app sets no weight goal and uses maintenance calories. Check the plan with your GP, midwife or a dietitian before you follow it.');
-  else if(p.goal==='lose'&&t.goal!=='lose')n.push("Losing weight isn't advised at your current height and weight, so your plan keeps your weight steady.");
+  else if(CUT[p.goal]&&!CUT[t.goal])n.push("Losing weight isn't advised at your current height and weight, so your plan keeps your weight steady.");
+  if(t.eased)n.push('You train 5 or more days a week, so your calorie cut is kept to 10% to help you recover.');
   if(!p.care&&t.bmi<18.5)n.push('Your weight is low for your height. Please talk to your GP about it.');
   if(!p.care&&t.bmi>=40)n.push('A GP or dietitian can give you a safer, more precise target than this app.');
   if(p.diet==='vegan')n.push('Vegan diets need a reliable source of vitamin B12. Ask your GP or pharmacist about a supplement.');
@@ -526,11 +544,19 @@ function drawHome(){
   const pa=wk4.flat().reduce((a,m)=>a+m.protein,0)/7;if(pa<t.prot*.9)n.push(`Your meals average about ${Math.round(pa/5)*5} g protein a day, under your target. An extra scoop of protein powder adds about 24 g.`);
   if(!t.shake)n.push("Your plan leaves out the after-training shake, because you don't need it to meet your targets.");
   put($('hnote'),n.map(x=>`<p>${x}</p>`).join(''));$('weigh').hidden=!!p.care;
+  const fw=[],ag=ageOf(p);if(p.gender==='f'&&!p.care){
+    if(ag<51)fw.push('<b>Iron:</b> women aged 19-50 are advised to get 18 mg a day, compared with 8 mg for men. Look for dinners tagged <span class="tag">Iron-rich</span>. For plant sources, add vitamin C foods such as lemon, tomato or capsicum to absorb more.');
+    fw.push(ag<51?'<b>Calcium:</b> aim for about 1,000 mg a day from dairy or calcium-fortified alternatives.':'<b>Calcium:</b> from age 51, women are advised to get 1,300 mg a day, up from 1,000 mg. Choose dairy or calcium-fortified alternatives, and ask your GP about bone health.');
+    if(/meno/.test(t.goal))fw.push('<b>Strength:</b> lift weights 2-3 times a week. With enough protein, it helps protect muscle and bone as oestrogen drops.');
+    if(ag<56&&(p.days>3||CUT[t.goal]))fw.push('<b>Fuel check:</b> if your periods stop or become irregular, or you feel worn out, see your GP. It can mean you need more food.');}
+  $('fem').hidden=!fw.length;put($('femt'),fw.map(x=>`<p>${x}</p>`).join(''));
   const l=(p.log||[]).at(-1);$('wlast').textContent=l?`Last saved: ${l.kg} kg on ${new Date(l.d+'T12:00').toLocaleDateString('en-AU',{day:'numeric',month:'long'})}.`:'Weigh yourself in the morning, on the same day each week.';
 }
 const rad=n=>document.querySelector(`[name=${n}]:checked`)?.value;
-function fill(p){filled=true;$('g-'+p.gender).checked=true;$('f-age').value=ageOf(p);$('f-h').value=p.height;$('f-w').value=p.weight;$('go-'+p.goal).checked=true;$('f-days').value=p.days;$('f-feet').checked=!!p.feet;$('f-diet').value=p.diet;for(const x of document.querySelectorAll('#avoid input'))x.checked=(p.avoid||[]).includes(x.value);$('f-care').checked=!!p.care}
-$('goals').innerHTML=Object.entries(GOALS).map(([k,g])=>`<label><input type="radio" name="goal" id="go-${k}" value="${k}">${g[0]}</label>`).join('');
+function fill(p){filled=true;$('g-'+p.gender).checked=true;showGoals();$('f-age').value=ageOf(p);$('f-h').value=p.height;$('f-w').value=p.weight;$('go-'+p.goal).checked=true;$('f-days').value=p.days;$('f-feet').checked=!!p.feet;$('f-diet').value=p.diet;for(const x of document.querySelectorAll('#avoid input'))x.checked=(p.avoid||[]).includes(x.value);$('f-care').checked=!!p.care}
+$('goals').innerHTML=[...new Set(Object.values(GOALS).map(g=>g[5]))].map(s=>`<h3 class="gg">${s}</h3>`+Object.entries(GOALS).filter(([,g])=>g[5]===s).map(([k,g])=>`<label${g[6]?' data-f hidden':''}><input type="radio" name="goal" id="go-${k}" value="${k}"><span>${g[0]}<small>${g[7]}</small></span></label>`).join('')).join('');
+const showGoals=()=>{const f=rad('g')==='f';for(const l of document.querySelectorAll('#goals [data-f]')){l.hidden=!f;const i=l.querySelector('input');if(!f&&i.checked)i.checked=false}$('gnote').hidden=!f};
+for(const i of document.querySelectorAll('[name=g]'))i.addEventListener('change',showGoals);
 $('avoid').innerHTML=[['gluten','Gluten'],['dairy','Dairy'],['egg','Eggs'],['nuts','Nuts and peanuts'],['fish','Fish'],['shellfish','Shellfish'],['soy','Soy'],['redmeat','Red meat']].map(([k,n])=>`<label><input type="checkbox" id="av-${k}" value="${k}">${n}</label>`).join('');
 const fail=(m,id)=>{$('ferr').textContent=m;$('ferr').hidden=false;$(id)?.focus()};
 $('pf').onsubmit=e=>{e.preventDefault();$('ferr').hidden=true;
@@ -546,7 +572,7 @@ $('cancel').onclick=()=>{editing=false;$('ferr').hidden=true;fill(P());draw();sc
 $('wsave').onclick=()=>{const kg=+$('wkg').value;if(!(kg>=35&&kg<=300)){$('wmsg').textContent='Enter your weight in kilograms, from 35 to 300.';return}
   const[q,m]=checkIn(P(),kg,key());$('wmsg').textContent=m;$('wkg').value='';filled=false;prof.change(()=>q)};
 let armed;$('wipe').onclick=()=>{const b=$('wipe');if(!armed){b.textContent='Tap again to delete your details and weigh-ins';armed=setTimeout(()=>{armed=0;b.textContent='Delete my details'},5000);return}
-  clearTimeout(armed);armed=0;b.textContent='Delete my details';editing=false;filled=false;$('pf').reset();prof.change(()=>({}));location.hash='#home';scrollTo(0,0)};
+  clearTimeout(armed);armed=0;b.textContent='Delete my details';editing=false;filled=false;$('pf').reset();showGoals();prof.change(()=>({}));location.hash='#home';scrollTo(0,0)};
 const eatBtn=()=>{const b=$('de');b.hidden=opened.d!==today||opened.w!==0;b.textContent=day.v.eaten.includes(opened.m.id)?'Eaten. Tap to undo':'Mark as eaten'};
 function show(id,d,w){
   const m=meals(d,w).find(x=>x.id===id);opened={m,d,w};
