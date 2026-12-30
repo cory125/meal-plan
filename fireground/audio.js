@@ -85,4 +85,4 @@ function viewAudio(){const a=aud(),lv_=!!a?.live,hide=lv_&&S.cfg.mode==='assess'
   $('#apr').onclick=()=>{const f=aFilt;aFilt='all';draw();print();aFilt=f;draw()};
   $('#acl').onclick=()=>open_('Clear audio sheet','<p>This deletes the marks and every recording from this device.</p><button class="btn go wide" id="y">Clear audio sheet</button>',r=>$('#y',r).onclick=async()=>{store.del('aud');await dropRecs();dlg.close();viewAudio()})}
 /* the tab only shows when audio marking is chosen for the scenario */
-function navAudio(){const on=(S&&!S.done&&S.live?S.cfg.rec:cfg.rec)==='on';$('#nav [data-tab=audio]').hidden=!on;$('#nav').classList.toggle('seven',on);return on}
+function navAudio(){const on=(S&&!S.done&&S.live?S.cfg.rec:cfg.rec)==='on';$('#nav [data-tab=audio]').hidden=!on;return on}
