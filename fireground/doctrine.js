@@ -1,5 +1,5 @@
 /* Study notes written for this app in its own words. They are not QFD text.
-   lic: by / nd = Creative Commons, unaltered PDF included. none = PDF not included. */
+   lic: by / nd = Creative Commons, ok = no licence stated, text = text only, none = private pack only. */
 const DOCS={
 OG01:['Operational Guide 1: Level 1 Incidents, Tactical Command','4.3, 13 December 2023','by','Queensland Fire and Emergency Services, 2023'],
 OG02:['Operational Guide 2: Management of Level 2 and 3 Incidents','4.1, 17 September 2019','none'],
@@ -16,18 +16,19 @@ OG17:['Operational Guide 17: Fire Communication Codes and Abbreviations','2.0, 1
 'TacD-04-06-00':['TacD 04.06.00: BA Use in Aquatic Environment','1.1, 30 July 2026','nd','Queensland Fire Department, 2026'],
 'TacD-04-07-00':['TacD 04.07.00: BA Wearer','2.2, 23 July 2025','nd','Queensland Fire Department, 2025'],
 'TacD-05-08-00':['TacD 05.08.00: Control Vehicles, Incident Identification','2.1, 28 July 2026','nd','Queensland Fire Department, 2026'],
-'TacD-05-09-00':['TacD 05.09.00: Communications Plans','1.0, 15 December 2015','none'],
+'TacD-05-09-00':['TacD 05.09.00: Communications Plans','1.0, 15 December 2015','ok','Queensland Fire and Emergency Services, 2015'],
 'TacD-05-10-00':['TacD 05.10.00: Duress Alarm Activations','3.1, 4 September 2025','none'],
 'TacD-07-01-00':['TacD 07.01.00: Turnout Notification','2.4, 17 June 2026','by','Queensland Fire Department, 2026'],
 'TacD-07-02-00':['TacD 07.02.00: Greater Alarm Response System','1.5, 27 August 2026','nd','Queensland Fire Department, 2026'],
 'TacD-11-02-00':['TacD 11.02.00: Pump Operator','1.1, 28 February 2024','nd','Queensland Fire and Emergency Services, 2024'],
-'TacD-15-01-00':['TacD 15.01.00: Incident Control Zones','1.0, 15 December 2015','none'],
+'TacD-15-01-00':['TacD 15.01.00: Incident Control Zones','1.0, 15 December 2015','ok','Queensland Fire and Emergency Services, 2015'],
 'TacD-15-03-00':['TacD 15.03.00: Tactics and Command Kits','1.1, 9 January 2026','nd','Queensland Fire Department, 2026'],
-'TacD-18-01-00':['TacD 18.01.00: Entry of Persons','1.3, 13 September 2024','none'],
+'TacD-18-01-00':['TacD 18.01.00: Entry of Persons','1.3, 13 September 2024','ok','Queensland Fire Department, 2024'],
 'TacD-18-04-00':['TacD 18.04.00: Dynamic Risk Assessments','1.1, 10 September 2021','by','Queensland Fire and Emergency Services, 2021'],
 'TacD-18-09-00':['TacD 18.09.00: Mayday Distress Call Communication','2.1, 9 December 2025','nd','Queensland Fire Department, 2025'],
 'TacG-01-02-00':['TacG 01.02.00: Travelling to Incidents','2.3, 5 December 2024','nd','Queensland Fire Department, 2024'],
-'TacG-01-03-00':['TacG 01.03.00: Approach, Arrival and Initial Action','3.1, 10 April 2025','nd','Queensland Fire Department, 2025']};
+'TacG-01-03-00':['TacG 01.03.00: Approach, Arrival and Initial Action','3.1, 10 April 2025','nd','Queensland Fire Department, 2025'],
+SO:['Station Officer Application Process 2025/2026, with the marking tool','1.3, 14 July 2025','text','Queensland Fire and Rescue, 2025']};
 /* marking tool code -> document above */
 const D2={OG1:'OG01',OG5:'OG05',OG9:'OG09',OG11:'OG11',G1:'TacG-01-03-00',T402:'TacD-04-02-00',T404:'TacD-04-04-00',T407:'TacD-04-07-00',T508:'TacD-05-08-00',T509:'TacD-05-09-00',T701:'TacD-07-01-00',T702:'TacD-07-02-00',T1102:'TacD-11-02-00',T1501:'TacD-15-01-00',T1503:'TacD-15-03-00',T1801:'TacD-18-01-00',T1804:'TacD-18-04-00'};
 /* Structure fire totals, OG 09 Appendix A */

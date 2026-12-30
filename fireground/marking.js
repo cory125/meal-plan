@@ -1,5 +1,5 @@
 /* QFR Practical Endorsement Marking Tool, Station Officer Application Process 2025/2026, version 1.3, Appendix A.
-   Criteria titles and points follow the document. Descriptors are shortened. */
+   Criteria titles and points follow the document. Full descriptor wording is in marking-full.js. */
 const TOOL={name:'Practical Endorsement Marking Tool',ver:'QFR Station Officer Application Process 2025/2026, version 1.3',pass:.7};
 const D_={OG1:'Operational Guide 1: Level 1 Incidents, Tactical Command',OG5:'Operational Guide 5: BA Safety Teams (BASTs)',OG9:'Operational Guide 9: GARS',OG11:'Operational Guide 11: Dynamic Risk Assessment',OG12:'Operational Guide 12: Incident Communication',
 G1:'TacG 01.03.00: Approach, Arrival and Initial Action',G4:'TacG 04.07.00: Fires at Public Assembly Buildings',
