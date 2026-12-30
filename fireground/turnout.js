@@ -5,9 +5,11 @@ const dot=s=>{s=s.trim();return s&&!/[.!?]$/.test(s)?s+'.':s};
 const chansText=(c,ch=c)=>['c1','c2','c3'].filter(k=>ch[k].trim()).map(k=>`${chs(c.net,k)} ${ch[k].trim().replace(/^(inc |tac )?(tg|talk ?group|channel|ch)\s+(?=\S)/i,'')}.`).join(' ');
 const respText=(c,l=garsFor(c.p))=>`${c.p} pumps${l>1?`, ${ord(l)} alarm`:''}`;
 const bldText=c=>`${type(c.t).name}, ${c.n} floor${c.n>1?'s':''}`;
-function autoTurnout(c,addr=c.addr,cross=c.cross){return[`Turnout. ${dot(nature(c))}`,`${addr}${cross?', near '+cross:''}.`,`${bldText(c)}.`,`${respText(c)} responding.`,chansText(c)].filter(Boolean).join(' ')}
+const ATT={'':'Not stated',yes:'In attendance',no:'Not in attendance'};
+function attText(c){const m=c.mgmt,s=c.sec,w=v=>v==='yes'?'in attendance':'not in attendance';if(!m&&!s)return'';if(m===s)return m==='yes'?'Management and security are in attendance.':'Management and security are not in attendance.';return[m&&`Management ${w(m)}.`,s&&`Security ${w(s)}.`].filter(Boolean).join(' ')}
+function autoTurnout(c,addr=c.addr,cross=c.cross){return[`Turnout. ${dot(nature(c))}`,`${c.biz.trim()?c.biz.trim()+', ':''}${addr}${cross?', near '+cross:''}.`,`${bldText(c)}.`,`${respText(c)} responding.`,c.fi==='no'?attText(c):'',chansText(c)].filter(Boolean).join(' ')}
 const missText=c=>c.mp==='random'?'It is not known if anyone is inside.':c.mp?`${people(c.mp)} reported missing.`:'Everyone is believed to be out.';
-function autoFurther(c){return[callOf(c).more,c.ff==='random'||callOf(c).ground||c.call==='afa'?'':`It is reported to be at ${lv(+c.ff).replace(/^(Ground)$/,'ground level')}.`,c.src==='multi'?'Multiple calls received.':'',missText(c)].filter(Boolean).join(' ')}
+function autoFurther(c){return[callOf(c).more,c.ff==='random'||callOf(c).ground||c.call==='afa'?'':`It is reported to be at ${lv(+c.ff).replace(/^(Ground)$/,'ground level')}.`,c.src==='multi'?'Multiple calls received.':'',missText(c),attText(c)].filter(Boolean).join(' ')}
 const turnoutText=s=>s.cfg.tmsg.trim()||autoTurnout(s.cfg,s.addr,s.cross);
 const furtherText=c=>c.fi==='no'?'':c.fmsg.trim()||autoFurther(c);
 const newPlace=()=>{const o=cfg.addr,x=cfg.cross;cfg.addr=cfg.cross='';const p=place(Math.random);cfg.addr=o;cfg.cross=x;return p};
@@ -25,7 +27,8 @@ function viewTurnout(){
   <div class="f"><label class="lab" for="ty">Building</label><select id="ty">${TYPES.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="two"><div class="f"><label for="fn">Total floors</label><input type="number" id="fn" inputmode="numeric" min="${t.min}" max="${t.max}" value="${cfg.n}"></div><div class="f"><label for="mp">Missing persons</label><select id="mp"><option value="random">Not known</option>${Array.from({length:11},(_,i)=>`<option value="${i}" ${String(cfg.mp)===String(i)?'selected':''}>${i||'None'}</option>`).join('')}</select></div></div>
   <fieldset class="pumps"><legend>Pumps responding</legend>${seg('p',[2,3,4,5,6].map(x=>[x,x]),cfg.p)}</fieldset>
-  ${f('addr','Address',80)}${f('cross','Nearest cross street',60)}<div class="row" style="margin-top:0"><button class="btn" id="na">New made-up address</button></div><p class="sm">Use a training address, not someone’s home.</p>
+  ${f('biz','Business name',60,'placeholder="Leave blank if there is none"')}<div class="two">${[['mgmt','Management'],['sec','Security']].map(([k,l])=>`<div class="f"><label for="${k}">${l}</label><select id="${k}">${Object.entries(ATT).map(([v,n])=>`<option value="${v}" ${v===cfg[k]?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div><p class="sm">${none?'Attendance is given in the turnout message, because nothing further is coming.':`Attendance is given with the further information at ${FURTHER} seconds.`}</p>
+  ${f('addr','Address',80)}${f('cross','Nearest cross street',60)}<div class="row" style="margin-top:0"><button class="btn" id="na">New made-up address</button></div><p class="sm">Use a training address, not someone’s home. If you name a real business, keep it to your own drills.</p>
   <div class="two">${f('inc','Incident number',12)}<div class="f"><label for="ct">Time of call</label><input type="time" id="ct" value="${esc(cfg.ct)}"></div></div>
   <div class="f"><label for="src">How the call came in</label><select id="src" ${cfg.call==='afa'?'disabled':''}>${Object.entries(SOURCES).filter(([v])=>v!=='afa'||cfg.call==='afa').map(([v,n])=>`<option value="${v}" ${v===cfg.src?'selected':''}>${n}</option>`).join('')}</select></div>
   <fieldset><legend>Radio channels</legend>${seg('net',[['dcn','Digital (DCN)'],['arn','Analogue (ARN)']],cfg.net)}</fieldset>${['c1','c2','c3'].map(k=>f(k,chn(cfg.net,k),24)).join('')}
@@ -43,9 +46,9 @@ function viewTurnout(){
   const re=()=>{save();const y=scrollY,a=document.activeElement,k=a?.id,nm=a?.name;viewTurnout();scrollTo(0,y);(k?$('#'+k):nm?$(`input[name=${nm}]:checked`):null)?.focus({preventScroll:true})};
   $('#cl').onchange=e=>{setCall(e.target.value);re()};$('#ty').onchange=e=>{cfg.t=e.target.value;cfg.n=type(cfg.t).def;cfg.ff=callOf(cfg).ground?0:'random';re()};
   $('#fn').onchange=e=>{const v=Math.min(t.max,Math.max(t.min,parseInt(e.target.value,10)||t.def));if(v!==+e.target.value)toast(`${t.name}: ${t.min} to ${t.max} floors`);cfg.n=v;if(cfg.ff!=='random'&&cfg.ff>=v)cfg.ff='random';re()};
-  $('#mp').onchange=e=>{cfg.mp=e.target.value==='random'?'random':+e.target.value;save();fill()};$('#src').onchange=e=>{cfg.src=e.target.value;save();fill()};$('#ct').onchange=e=>{cfg.ct=e.target.value;save()};
+  $('#mp').onchange=e=>{cfg.mp=e.target.value==='random'?'random':+e.target.value;save();fill()};['mgmt','sec'].forEach(k=>$('#'+k).onchange=e=>{cfg[k]=e.target.value;save();fill()});$('#src').onchange=e=>{cfg.src=e.target.value;save();fill()};$('#ct').onchange=e=>{cfg.ct=e.target.value;save()};
   $$('input[name=p]').forEach(e=>e.onchange=()=>{cfg.p=+e.value;save();fill()});$$('input[name=net],input[name=fi]').forEach(e=>e.onchange=()=>{cfg[e.name]=e.value;re()});$$('input[name=pw]').forEach(e=>e.onchange=()=>pdfWhat=e.value);
-  ['nat','addr','cross','inc','c1','c2','c3'].forEach(k=>{const e=$('#x_'+k);if(e)e.oninput=()=>{cfg[k]=e.value;save();fill()}});
+  ['nat','biz','addr','cross','inc','c1','c2','c3'].forEach(k=>{const e=$('#x_'+k);if(e)e.oninput=()=>{cfg[k]=e.value;save();fill()}});
   $('#na').onclick=()=>{const p=newPlace();cfg.addr=p.addr;cfg.cross=p.cross;re()};
   [['tm1','tmsg',()=>autoTurnout(cfg)],['tm2','fmsg',()=>autoFurther(cfg)]].forEach(([id,k,au])=>{const e=$('#'+id);e.oninput=()=>{cfg[k]=e.value.trim()===au()?'':e.value;save();fill()};e.onblur=()=>setTimeout(()=>$('#'+id)&&fill())});
   const file=()=>new File([turnoutPDF(cfg,none?'first':pdfWhat)],`Fireground turnout ${(cfg.addr.replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()||'sheet').slice(0,40)}.pdf`,{type:'application/pdf'});
@@ -78,7 +81,7 @@ function turnoutPDF(c,what){const M=48,W=595-M*2,pages=[];
     const room=h=>{if(y-h<52){pages.push(o);start()}};start();
     rows.filter(r=>r[1]).forEach(([a,b])=>{const L=wrapPDF(b,14,1,W-172);room(L.length*18+14);text(a,M,y-14,12,0,'0.3 0.35 0.44');L.forEach((l,i)=>text(l,M+172,y-14-i*18,14,1));y-=L.length*18+10;rect(M,y+2,W,.7,'0.77 0.81 0.86');y-=4});
     y-=22;room(60);text(head,M,y-8,15,1,'0.76 0.09 0.11');y-=24;const z=msg.length>330?15:19,g=z*1.42;wrapPDF(msg,z,0,W).forEach(l=>{room(g);text(l,M,y-z,z,0);y-=g});pages.push(o)};
-  const id=[['Incident number',c.inc.trim()?c.inc.trim()+' (training)':'']];
-  if(what!=='more')page('Turnout',nature(c),[...id,['Time of call',c.ct],['Address',c.addr],['Cross street',c.cross],['Building',bldText(c)],['Call from',SOURCES[c.src]],['Response',respText(c)],...['c1','c2','c3'].map(k=>[chn(c.net,k),c[k].trim()])],'Turnout message',turnoutText({cfg:c,addr:c.addr,cross:c.cross}));
-  if(what!=='first'&&c.fi!=='no')page('Further information',`Give this to crews ${FURTHER} seconds after turnout`,[...id,['Address',c.addr],['Missing persons',c.fmsg.trim()?'':c.mp==='random'?'Not known':c.mp?people(c.mp):'None reported']],'Message from Firecom',furtherText(c));
+  const att=[['Management',c.mgmt&&ATT[c.mgmt]],['Security',c.sec&&ATT[c.sec]]],id=[['Incident number',c.inc.trim()?c.inc.trim()+' (training)':'']];
+  if(what!=='more')page('Turnout',nature(c),[...id,['Time of call',c.ct],['Business',c.biz.trim()],['Address',c.addr],['Cross street',c.cross],['Building',bldText(c)],['Call from',SOURCES[c.src]],['Response',respText(c)],...(c.fi==='no'?att:[]),...['c1','c2','c3'].map(k=>[chn(c.net,k),c[k].trim()])],'Turnout message',turnoutText({cfg:c,addr:c.addr,cross:c.cross}));
+  if(what!=='first'&&c.fi!=='no')page('Further information',`Give this to crews ${FURTHER} seconds after turnout`,[...id,['Business',c.biz.trim()],['Address',c.addr],['Missing persons',c.fmsg.trim()?'':c.mp==='random'?'Not known':c.mp?people(c.mp):'None reported'],...att],'Message from Firecom',furtherText(c));
   return makePDF(pages)}
