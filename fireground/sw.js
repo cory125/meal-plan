@@ -1,4 +1,4 @@
-const V='fireground-7',FILES=['./','index.html','style.css?v=7','content.js?v=7','doctrine.js?v=7','marking-full.js?v=7','library.json?v=7','marking.js?v=7','turnout.js?v=7','app.js?v=7','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
+const V='fireground-8',FILES=['./','index.html','style.css?v=8','content.js?v=8','doctrine.js?v=8','marking-full.js?v=8','library.json?v=8','marking.js?v=8','turnout.js?v=8','app.js?v=8','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fireground-')&&n!==V&&n!=='fireground-docs').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Newest copy first, saved copy when offline or slow.

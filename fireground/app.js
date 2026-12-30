@@ -356,7 +356,7 @@ const src=k=>`<a href="#doc-${k}">${esc(DOCS[k][0])}</a>, version ${esc(DOCS[k][
 const credit=k=>{const d=DOCS[k];return d[2]==='none'?'Private pack':`© State of Queensland (${esc(d[3].replace(', ',') '))}. ${licURL[d[2]]?`<a href="${licURL[d[2]]}" target="_blank" rel="noopener">${licName[d[2]]}</a>`:'No licence stated in the document'}`};
 /* full text: public library plus the private pack kept on this device */
 let libP=null;async function packDocs(){try{return(await dbDo('readonly',s=>s.getAll())).filter(d=>d.w==='pack')}catch{return[]}}
-async function library(){libP??=fetch('library.json?v=7').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{libP=null;return{}});const L={...await libP};(await packDocs()).forEach(d=>L[d.k]=d.text);return L}
+async function library(){libP??=fetch('library.json?v=8').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{libP=null;return{}});const L={...await libP};(await packDocs()).forEach(d=>L[d.k]=d.text);return L}
 const blockText=b=>b[0]==='t'?b[1].flat().join(' '):b[0]==='li'?b[2]+' '+b[3]:b[1];
 const mark=(t,q)=>{if(!q)return esc(t);const l=t.toLowerCase();let o='',i=0,j;while((j=l.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length}return o+esc(t.slice(i))};
 function blocks(B,q){return B.map(b=>{if(b[0]==='t'){const R=b[1],w=R[0].length;return`<div class="tw"><table class="${w>2?'wide':''}"><tbody>${R.map((x,i)=>`<tr>${x.map(c=>i===0&&R.length>2?`<th>${mark(c,q)}</th>`:`<td>${mark(c,q)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
