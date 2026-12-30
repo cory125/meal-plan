@@ -365,6 +365,16 @@ const hit=(f,dur,v=.4,type='lowpass')=>{if(!AC)return;const s=AC.createBufferSou
 const beep=(f,t0=0,d=.13,v=.12)=>{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.mg);o.start(t);o.stop(t+d)};
 const vol=(n,v,f)=>{if(!AC)return;const t=AC.currentTime;au[n].g.gain.setTargetAtTime(v,t,.08);if(f)au[n].o.frequency.setTargetAtTime(f,t,.05)};
 
+/* Breathing apparatus: a valve hiss in, a hollow rush out, faster when hot or carrying */
+let brT=0,brIn=true,whT=0,lowSaid=false;
+const breath=(inn,d,v)=>{if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource(),b=AC.createBiquadFilter(),c=AC.createBiquadFilter(),g=AC.createGain();s.buffer=au.nb;b.type='bandpass';b.Q.value=inn?2.2:1.1;c.type='lowpass';c.frequency.value=inn?5200:1300;
+ b.frequency.setValueAtTime(inn?1500:620,t);b.frequency.linearRampToValueAtTime(inn?2500:330,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*(inn?.18:.12));g.gain.linearRampToValueAtTime(v*.7,t+d*.7);g.gain.linearRampToValueAtTime(.0001,t+d);
+ s.connect(b).connect(c).connect(g).connect(au.mg);s.start(t,random()*.8);s.stop(t+d+.02);if(inn)hit(2600,.03,.16,'bandpass');else hit(480,.05,.14)};
+const breathing=dt=>{const eff=clamp(heat/100*.7+(load?.45:0)+(me.sp>1?.18:0)+(air<25?.3:0),0,1);brT-=dt;if(brT<=0){const half=lerp(1.75,.72,eff);breath(brIn,half*(brIn?.72:.8),(brIn?.85:1.2)*lerp(.75,1.15,eff));brT=half;brIn=!brIn}
+ if(air<25){whT-=dt;if(whT<=0){whT=.55;beep(2750,0,.3,.05);beep(2820,.02,.28,.04)}if(!lowSaid){lowSaid=true;say('Low air! Get outside soon.')}}else lowSaid=false};
+/* Spoken radio call, using the device's own voice between two radio clicks */
+const SS=window.speechSynthesis;const speak=t=>{hit(2200,.12,.35,'bandpass');beep(1180,0,.07,.07);if(mute||!SS)return;try{SS.cancel();const u=new SpeechSynthesisUtterance(t),v=SS.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/AU/i.test(v.lang))||v[0]||null;u.lang=u.voice?u.voice.lang:'en-AU';u.rate=1.12;u.pitch=.85;u.onend=()=>{if(mode==='play'){beep(1180,0,.06,.06);hit(2200,.1,.25,'bandpass')}};SS.speak(u)}catch{}};
+const primeVoice=()=>{try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch{}};
 /* ---------- State ---------- */
 let mode='title',stage=0,ci=0,T=0,time=0,house=100,bumps=0,parkQ=0,pulls=0,arrive=0,hstep=0,sprayMode=0,siren=true,shake=0,holdP=0,parkT=0,parkOK=0,doorHits=0,doorA=0,wet=0,heat=0,air=100,spreadT=0,busy=false,sayT=0,step=0;
 const tr={x:0,z:0,h:0,v:0,st:0,y:0,roll:0,cd:0},me={x:0,y:0,z:0,yaw:0,pit:0,bob:0,sp:0},cam={p:[0,8,0],f:[0,0,1],yaw:0,pit:0,fov:1};
@@ -384,7 +394,7 @@ function carPos(c){const a=c.pts[c.seg],b=c.pts[(c.seg+1)%4],l=hypot(b[0]-a[0],b
 const toBay=()=>{tr.x=H.x-22;tr.z=H.rz-3;tr.h=PI/2;tr.v=0;tr.y=0};
 function footSpawn(){const s=sin(tr.h)>0?1:-1;tr.h=s*PI/2;tr.v=0;tr.st=0;tr.y=0;solids=solids.filter(q=>q.t!=='truck');sol(tr.x-4.6,0,tr.z-1.35,tr.x+4.6,3,tr.z+1.35,'truck');me.x=tr.x-s*6.2;me.z=tr.z-3;me.y=.15;me.yaw=Math.atan2(tr.x-s*4-me.x,tr.z-me.z);me.pit=-.12}
 const rear=()=>[tr.x-sin(tr.h)*4.8,1.2,tr.z],panel=()=>[tr.x+sin(tr.h)*1.1,1.4,tr.z-1.5];
-function begin(i,s=0){sound();setup(i);mode='play';stage=0;for(const e of['title','end','menu'])$(e).hidden=true;$('hud').hidden=false;
+function begin(i,s=0){sound();primeVoice();brT=1;brIn=true;setup(i);mode='play';stage=0;for(const e of['title','end','menu'])$(e).hidden=true;$('hud').hidden=false;
  if(s>0){toBay();arrive=45;time=45;parkQ=80}
  if(s>1){tr.x=H.bay[0];tr.z=H.bay[1];startFoot()}
  if(s>2){hstep=4;carrying=2;supply=curve(rear(),H.hyd);wet=1;trail=[[panel()[0],.2,panel()[2]-.2]];me.x=H.x;me.z=H.z+8.8;me.yaw=PI;me.y=.18;for(let k=1;k<=12;k++)trail.push([lerp(trail[0][0],me.x,k/12),.22,lerp(trail[0][2],me.z,k/12)])}
@@ -461,7 +471,7 @@ function actions(dt){actNow=null;const near=(p,r)=>hypot(p[0]-me.x,p[2]-me.z)<r;
    else if(hstep===3){carrying=2;trail=[[panel()[0],.9,panel()[2]+.25],[panel()[0],.2,panel()[2]-.3]];hstep=4;say('Attack line charged. Take it to the front door.')}
    else{doorHits++;shake=.35;hit(180,.3,.8);if(doorHits>=4){H.door.off=true;stage=3;spreadT=0;stageUI();hit(120,.7,.9);say('Jet reaches far. Fog spreads wide and cools you.',5);for(let i=0;i<16;i++)puff(1,H.x+rnd(-.5,.5),H.y+rnd(1,2.2),H.z+6.8,rnd(-.4,.4),rnd(.5,1.4),rnd(1,3),2.6,.5,2,SM,.6)}else say(['Again!','It is giving!','One more!'][doorHits-1],1)}}}}
  else if(stage===3&&load){if(me.z>H.z+8.6){const w=load;load=null;safe(w)}else actNow={t:'Set her down',f:setDown}}
- else if(stage===3){const w=ppl.find(w=>pd(w)<2.1&&(w.st==='wait'||w.st==='ready'));if(w)actNow=w.st==='ready'?{t:'Lift together',hold:2.2,f:()=>{w.st='carry';load=w;inp.spray=0;hit(300,.3,.4);say('Got her. Carry '+w.n+' out the front door.')}}:w.big?{t:'Call a partner',hold:.8,f:()=>{const k=exitI();w.path=trail.slice(k).map(p=>[...p]);w.st='called';w.t=0;[w.px,w.py,w.pz]=w.path[0];beep(990,0,.08);beep(990,.12,.08);say(w.n+' needs a two-person lift. Partner on the way in.')}}:{t:'Help '+w.n,hold:.8,f:()=>{w.path=trail.slice(exitI()).map(p=>[...p]).reverse();w.st='out';w.t=0;beep(660);beep(880,.12);say(w.n+' is following your hose out.')}};
+ else if(stage===3){const w=ppl.find(w=>pd(w)<2.1&&(w.st==='wait'||w.st==='ready'));if(w)actNow=w.st==='ready'?{t:'Lift together',hold:2.2,f:()=>{w.st='carry';load=w;inp.spray=0;hit(300,.3,.4);say('Got her. Carry '+w.n+' out the front door.')}}:w.big?{t:'Call a partner',hold:.8,f:()=>{const k=exitI();w.path=trail.slice(k).map(p=>[...p]);w.st='called';w.t=0;[w.px,w.py,w.pz]=w.path[0];speak('We got a big one! I need some help!');say('"We got a big one, I need some help!" Partner on the way in.',5)}}:{t:'Help '+w.n,hold:.8,f:()=>{w.path=trail.slice(exitI()).map(p=>[...p]).reverse();w.st='out';w.t=0;beep(660);beep(880,.12);say(w.n+' is following your hose out.')}};
   const p=pets.find(p=>!p.got&&hypot(p.x-me.x,p.z-me.z)<1.9&&abs(p.y-me.y)<1);if(p&&!actNow)actNow={t:'Rescue '+p.k,f:()=>{p.got=true;beep(660);beep(880,.12);beep(1100,.24);say('You have the '+p.k+'.')}}}
  if(actNow&&actNow.hold){if(inp.act){holdP+=dt/actNow.hold;if(random()<.3)hit(1400,.04,.15,'bandpass');if(holdP>=1){holdP=0;inp.act=0;actNow.f()}}else holdP=max(0,holdP-dt)}else holdP=0}
 const exitI=()=>{let b=0,d=9e9;trail.forEach((p,i)=>{const e=hypot(p[0]-H.x,p[2]-H.z-9.6);if(e<d){d=e;b=i}});return min(b,max(0,trail.length-2))};
@@ -494,7 +504,7 @@ function finish(win){mode='end';quiet();const sc=house-bumps*3-pulls*8-(100-park
  $('et').textContent=win?'Fire out':'House lost';$('es').innerHTML=win?star(n):'';$('ep').textContent=win?call.addr+' is safe.':'The fire got too big. Get there faster and hit the largest flames first.';
  $('ed').innerHTML=[['House saved',round(house)+'%'],['Response time',mmss(arrive)],['Parking',parkQ+'%'],['Bumps on the road',bumps],['Times pulled out',pulls],['People rescued',ppl.filter(w=>w.st==='safe').length+' of '+ppl.length],['Pets rescued',pets.filter(p=>p.got).length+' of '+pets.length],['Total time',mmss(time)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
  $('next').textContent=!win?'Try again':ci<2?'Next call: '+CALLS[ci+1].name:'Back to station';$('next').onclick=()=>!win?begin(ci):ci<2?begin(ci+1):title();$('redo').hidden=!win;$('hud').hidden=true;$('end').hidden=false;if(document.pointerLockElement)document.exitPointerLock()}
-const quiet=()=>{for(const n of['water','fire','eng','sir'])vol(n,0)};
+const quiet=()=>{try{SS&&SS.cancel()}catch{}for(const n of['water','fire','eng','sir'])vol(n,0)};
 function title(){mode='title';setup(ci);$('hud').hidden=$('menu').hidden=$('end').hidden=true;$('title').hidden=false;quiet();cards()}
 function cards(){$('calls').innerHTML=CALLS.map((c,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===ci)+'">'+c.name+star(save[i]||0)+'</button>').join('');$('brief').textContent=call.txt}
 function pause(p){if(p&&mode==='play'){mode='pause';quiet();$('menu').hidden=false;$('keys').textContent=stage<2?'Turn the wheel to steer. Keyboard: arrows or WASD, H for the siren.':'Left pad walks. Drag the right side to look, or drag on Water to aim while spraying. Keyboard: WASD, mouse to look, Space or click for water, F for jet or fog, E to act.'}else if(!p&&mode==='pause'){mode='play';$('menu').hidden=true;sound()}}
@@ -570,7 +580,7 @@ let prev=0,fr=0,ft=0;
 function tick(dt){T+=dt;if(mode==='play'&&!busy){time+=dt;inp.kx=stage<2?(inp.key.ArrowRight||inp.key.KeyD?1:0)-(inp.key.ArrowLeft||inp.key.KeyA?1:0):0;inp.ky=stage<2?(inp.key.ArrowUp||inp.key.KeyW?1:0)-(inp.key.ArrowDown||inp.key.KeyS||inp.key.Space?1:0):0;
   if(stage<2){drive(dt);wheel+=tr.v*dt/.52}else{walk(dt);people(dt);actions(dt);water(dt)}if(wet&&wet<1)wet=min(1,wet+dt*.7);if(H.door.off)doorA=lerp(doorA,1.75,min(1,dt*7));burn(dt)}
  if(mode!=='pause'){traffic(dt);emitFires(dt);stepParts(dt)}
- if(mode==='play'){vol('eng',stage<2?.09+abs(tr.v)*.004:.02,42+abs(tr.v)*4.2);vol('sir',stage<2&&siren?.035:0,820+sin(T*3.4)*330);const d=fires.reduce((s,f)=>s+f.hp/(1+fd(f)*.5),0);vol('fire',stage>1?min(.45,d*.22):0);if(stage===3&&random()<d*dt*5)hit(rnd(900,2600),.05,rnd(.05,.25),'bandpass')}}
+ if(mode==='play'){vol('eng',stage<2?.09+abs(tr.v)*.004:.02,42+abs(tr.v)*4.2);vol('sir',stage<2&&siren?.035:0,820+sin(T*3.4)*330);const d=fires.reduce((s,f)=>s+f.hp/(1+fd(f)*.5),0);vol('fire',stage>1?min(.45,d*.22):0);if(stage===3&&!busy)breathing(dt);if(stage===3&&random()<d*dt*5)hit(rnd(900,2600),.05,rnd(.05,.25),'bandpass')}}
 function frame(t){requestAnimationFrame(frame);const raw=(t-prev)/1000;prev=t;const dt=min(.05,max(.001,raw));tick(dt);if(!H)return;camera(dt);render();if(mode==='play'||mode==='pause')hud(dt);
  if(raw<.2){ft+=raw;if(++fr===50){if(ft/50>.027&&scale>.8)scale*=.85;fr=0;ft=0}}}
 
@@ -591,7 +601,7 @@ hold('gas','gas');hold('brake','brk');hold('act','act');
 const flip=()=>{sprayMode^=1;hit(2000,.05,.2)},sir=()=>{siren=!siren};
 $('mode').addEventListener('pointerdown',flip);$('siren').addEventListener('pointerdown',sir);
 $('pause').onclick=()=>pause(true);$('resume').onclick=()=>pause(false);$('again').onclick=()=>begin(ci);$('quit').onclick=$('home').onclick=title;$('redo').onclick=()=>begin(ci);
-$('snd').onclick=()=>{mute=!mute;$('snd').textContent='Sound: '+(mute?'off':'on');if(AC)au.mg.gain.value=mute?0:.7};
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent='Sound: '+(mute?'off':'on');if(AC)au.mg.gain.value=mute?0:.7;if(mute&&SS)SS.cancel()};
 $('start').onclick=()=>begin(ci);$('jump').onclick=e=>{const s=e.target.dataset.s;if(s)begin(ci,+s)};
 $('calls').onclick=e=>{const b=e.target.closest('button');if(b){setup(+b.dataset.i);cards()}};
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP'){pause(mode==='play');return}if(mode!=='play')return;$('hud').classList.add('kb');if(/^(Arrow|Space|Key[WASDEFH])/.test(e.code))e.preventDefault();inp.key[e.code]=1;if(e.repeat)return;if(e.code==='KeyE'){inp.act=1;tap()}if(e.code==='KeyF')flip();if(e.code==='KeyH')sir()});
