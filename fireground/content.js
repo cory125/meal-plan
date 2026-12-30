@@ -45,8 +45,25 @@ const TASKS=[
  {id:'external',n:'External water stream',who:'any',dur:99,fl:1,d:'Defensive attack from outside'}
 ];
 
+/* What the call is for. say = turnout wording, more = further information, sz = fire size on arrival, ground = always at ground level, where = seat of the fire */
+const FURTHER=90;
+const CALLS=[
+ {id:'struct',name:'Structure fire',say:'Structure fire',more:'Caller can see smoke and fire at the building.',sz:38},
+ {id:'afa',name:'Automatic fire alarm',say:'Automatic fire alarm',more:'A second detector has now activated. No calls from people at the building.',sz:16},
+ {id:'smoke',name:'Reports of smoke issuing',say:'Reports of smoke issuing from a building',more:'Caller can see smoke coming from the building. No flames seen, and the source is not known.',sz:24},
+ {id:'carin',name:'Car into a building, on fire',say:'Car into a building, car on fire',more:'Caller says a car has hit the building and is on fire. Flames are reaching the building.',sz:46,ground:1,where:'the car inside the front wall'},
+ {id:'bin',name:'Bin on fire next to a building',say:'Bin on fire next to a building',more:'Caller says a large bin is on fire against the wall. Flames are close to the eaves and a window.',sz:46,ground:1,where:'the bin outside, now into the wall'},
+ {id:'scoot',name:'E-scooter on fire in a building',say:'E-scooter on fire in a building',more:'Caller says an e-scooter was on charge and is now on fire inside. There is thick smoke and popping sounds.',sz:38,where:'an e-scooter on charge'},
+ {id:'other',name:'Something else',say:'Incident',more:'The caller has not given any more detail.',sz:34}
+];
+
 /* Injects: b = index of the best option */
 const INJECTS=[
+ {id:'reset',at:4,call:'afa',who:'Site staff',t:'A staff member wants to silence the alarm and reset the panel. They say it goes off all the time.',o:['Let them reset it and see if it comes back','Leave the panel as it is until a crew has checked the area that activated','Send the other pumps home'],b:1,w:'Resetting wipes the best information you have. Check the area that activated first, and treat it as a fire until you know.'},
+ {id:'source',at:4,call:'smoke',who:'Interior crew',t:'Light smoke on more than one floor and the crew cannot find where it is coming from.',o:['Open every window and wait','Tell crews to take off BA because it is only light smoke','Keep BA on with a line ready, and check floor by floor with a thermal imaging camera'],b:2,w:'Smoke with no clear source can be a hidden fire in a void, duct or shaft. Search in order and stay protected.'},
+ {id:'prop',at:4,call:'carin',who:'Pump operator',t:'The car has pushed in part of the front wall and the floor above is sagging over it.',crit:1,o:['Pull the car out with a winch straight away','Keep people clear of that area, set a collapse zone and ask for a structural engineer','Send a crew under the damage to check the car'],b:1,w:'The car may be holding the building up. Set the zone, fight the fire from a safe position, and get advice before anything is moved.'},
+ {id:'eaves',at:4,call:'bin',who:'Crew outside',t:'The bin is knocked down, but smoke is now coming from the eaves above it.',o:['Treat it as a fire in the building, and send a BA crew to check the wall, ceiling and roof space','Keep wetting the bin until the smoke stops','Send the stop message'],b:0,w:'An outside fire can get into a wall or roof space unseen. Check inside and above before you call it out.'},
+ {id:'batt',at:4,call:'scoot',who:'Interior crew',t:'The scooter battery is hissing, jetting flame and giving off thick white vapour.',crit:1,o:['Carry the scooter out through the building','Treat it as a normal contents fire once the flames drop','Stay in BA, keep water on it, ventilate, and watch for it to re-ignite'],b:2,w:'The vapour is toxic and can ignite. Lithium batteries can re-ignite after the flames are out, so keep cooling and keep watching.'},
  {id:'mum',at:3,who:'Occupant',t:'A resident runs to you and says someone is still inside on the fire floor.',o:['Ask who, where and when last seen, then task a search and tell Firecom','Tell them to wait for police','Send your crew in without telling the BAEO'],b:0,w:'Specific information shapes the search. Firecom needs to know that people are reported missing.'},
  {id:'warden',at:4,sys:'FIP',who:'Chief warden',t:'The warden says a second detector has activated on the floor above.',o:['Ignore it, detectors above always go off','Treat it as possible spread, get a crew to check and update the plan','Order every crew to that floor'],b:1,w:'A second activation may be smoke travel or fire spread. One crew confirms it without stripping the attack.'},
  {id:'lift',at:6,sys:'Lifts',who:'Fire panel crew',t:'The panel shows one lift stopped between floors.',o:['Assume it is empty','Force the doors with the attack crew','Treat as possibly occupied, make contact by intercom and assign a crew'],b:2,w:'Treat a stopped lift as occupied until you know otherwise, and keep the attack crew on the fire.'},
