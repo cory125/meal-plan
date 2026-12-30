@@ -19,15 +19,7 @@ const TYPES=[
  {id:'build',name:'Building under construction',min:2,max:30,def:6,g:1.3,occ:'Construction site, workers on site',con:'Formwork and scaffold, services incomplete',fire:'stored formwork and insulation',people:[0,2],sys:[]}
 ];
 
-/* Totals at the scene, not extra appliances. ok:true = found in a public study source. */
-const GARS_DEFAULT=[
- {n:1,pumps:3,ex:[],src:'Set by the pump response you choose'},
- {n:2,pumps:4,ex:['control','senior'],src:'Study flashcards, Brisbane Region. QFR describes a Southeast 2nd alarm as 18 personnel',ok:true},
- {n:3,pumps:6,ex:['control','senior','aerial','bahaz','sci','senior2'],src:'Study flashcards, Brisbane Region',ok:true},
- {n:4,pumps:8,ex:['control','senior','aerial','bahaz','sci','senior2'],src:'Placeholder for training'},
- {n:5,pumps:10,ex:['control','senior','aerial','bahaz','sci','senior2'],src:'Placeholder for training'}
-];
-const EXTRA={control:'Control vehicle',senior:'Senior officer',senior2:'Second senior officer',aerial:'Aerial appliance',bahaz:'BA/Hazmat unit',sci:'Scientific officer'};
+const EXTRA={control:'Control vehicle',senior:'Command officer',senior2:'Second command officer',senior3:'Third command officer',senior4:'Fourth command officer',rescue:'Rescue appliance',aerial:'Aerial appliance',bahaz:'BA/Hazmat unit',sci:'Scientific officer'};
 const AGENCY={qas:'Ambulance (QAS)',qps:'Police (QPS)',power:'Electricity distributor',gas:'Gas supplier',fiu:'Fire investigation',council:'Council or structural engineer'};
 
 const TASKS=[
@@ -35,10 +27,10 @@ const TASKS=[
  {id:'search',n:'Primary search and rescue',ba:1,who:'ba',dur:5,fl:1,d:'Search one floor'},
  {id:'search2',n:'Secondary search',ba:1,who:'ba',dur:6,fl:1,d:'Thorough check once fire is controlled'},
  {id:'evac',n:'Clear floors above',ba:1,who:'ba',dur:7,fl:1,d:'Move people out or protect in place'},
- {id:'standby',n:'BA safety team (BAST)',ba:1,who:'ba',dur:0,d:'Dedicated, rigged and not committed'},
- {id:'init',n:'BA entry and initial BAST',who:'out',dur:0,d:'Short-term cover until a dedicated BAST arrives'},
+ {id:'standby',n:'BA safety team (BAST)',ba:1,who:'any',dur:0,d:'Dedicated, rigged and not committed'},
+ {id:'init',n:'BA entry and initial BAST',who:'out',dur:0,d:'OIC and pump operator, until more crews arrive. One board, 4 wearers'},
  {id:'vent',n:'Ventilation',ba:1,who:'ba',dur:4,fl:1,d:'Coordinated with the attack crew'},
- {id:'baeco',n:'BA entry officer (BAEO)',who:'out',dur:0,d:'Track teams, air and time'},
+ {id:'baeco',n:'BA entry officer (BAEO)',who:'out',dur:0,d:'Dedicated. Up to three boards, 12 wearers'},
  {id:'hydrant',n:'Water supply from hydrant',who:'out',dur:3,d:'Secure continuous supply'},
  {id:'boost',n:'Boost building hydrants',who:'out',dur:4,d:'Needed for lines on level 3 and above'},
  {id:'panel',n:'Fire panel and building information',who:'out',dur:2,d:'Read the panel, talk to wardens'},
@@ -46,6 +38,8 @@ const TASKS=[
  {id:'gas',n:'Isolate gas',who:'out',dur:2,d:'Meter, bottles or building valve'},
  {id:'decon',n:'Decontamination area',who:'out',dur:0,d:'Marked, with water, before BA teams come out'},
  {id:'staging',n:'Staging area',who:'out',dur:0,d:'Hold arriving crews ready'},
+ {id:'hr2',n:'Forward point two floors below',who:'out',dur:0,hr:1,d:'BA entry, spare equipment and BAST base'},
+ {id:'lift',n:'Lift operator',who:'out',dur:0,hr:1,d:'Stays in the lift with BA, radio and tools'},
  {id:'casualty',n:'Casualty care point',who:'out',dur:0,d:'Until QAS takes over'},
  {id:'expo',n:'Protect exposures',who:'any',dur:0,d:'Cover lines to neighbours and floors'},
  {id:'external',n:'External water stream',who:'any',dur:99,fl:1,d:'Defensive attack from outside'}
@@ -57,7 +51,7 @@ const INJECTS=[
  {id:'warden',at:4,sys:'FIP',who:'Chief warden',t:'The warden says a second detector has activated on the floor above.',o:['Ignore it, detectors above always go off','Treat it as possible spread, get a crew to check and update the plan','Order every crew to that floor'],b:1,w:'A second activation may be smoke travel or fire spread. One crew confirms it without stripping the attack.'},
  {id:'lift',at:6,sys:'Lifts',who:'Fire panel crew',t:'The panel shows one lift stopped between floors.',o:['Assume it is empty','Force the doors with the attack crew','Treat as possibly occupied, make contact by intercom and assign a crew'],b:2,w:'Treat a stopped lift as occupied until you know otherwise, and keep the attack crew on the fire.'},
  {id:'water',at:7,who:'Pump operator',t:'Pressure is dropping on the hydrant supply.',o:['Tell interior crews, secure a second supply and withdraw them if water is lost','Tell no one until it fails','Turn the lines off and wait'],b:0,w:'Crews inside rely on that water. They need to know early enough to leave.'},
- {id:'red',at:9,who:'Interior crew',t:'A DSU is sounding. "Red Red Red." A firefighter on the fire floor is in distress.',crit:1,o:['Keep normal radio traffic going','Clear the channel, task the BAST with a plan, account for all crews, tell Firecom and upgrade','Send whoever is closest without tracking them'],b:1,w:'Clear air, a ready team, a head count and more resources. Keep other crews containing the fire. Your BAST is now committed, so replace it.'},
+ {id:'red',at:9,who:'Interior crew',t:'“Mayday, Mayday, Mayday. BA team 1, fire floor. One firefighter trapped, low on air.”',crit:1,o:['Some Mayday actions were missed or unsafe','A full Mayday response'],b:1,w:'Acknowledge, clear the air, account for everyone, send the BAST through the BAEO, tell Firecom, get QAS and more crews, and keep the fire contained. Then close the Mayday properly.'},
  {id:'press',at:11,who:'Police',t:'Media and onlookers are moving inside the hose lines.',o:['Leave it, the fire is the priority','Give the media a detailed interview now','Ask police to set a wider cordon and nominate a media point'],b:2,w:'Police can hold the cordon. Section 149I also lets an authorised fire officer keep people out of an area around the danger.'},
  {id:'cyl',at:8,not:['hroff','hrres'],who:'Crew outside',t:'There are gas cylinders close to the fire.',o:['Set an exclusion zone, cool from a protected position and tell all crews','Have a firefighter carry them out','Note it for later'],b:0,w:'Heated cylinders can fail without warning. Distance, cooling and telling everyone come first.'},
  {id:'crack',at:13,who:'Safety observation',t:'A crew reports a sagging ceiling and cracking sounds on the fire floor.',crit:1,o:['Withdraw interior crews, count them out and review the strategy','Tell crews to be careful','Send in more crews to finish quickly'],b:0,w:'Signs of failure mean getting crews out first. The strategy may need to change to defensive.'},
@@ -65,23 +59,6 @@ const INJECTS=[
  {id:'ev',at:6,only:['carpark'],who:'Panel crew',t:'CCTV shows an electric car involved, with jetting flame under it.',o:['Treat it like any car','Plan for long water supply, toxic smoke and re-ignition, and ask for specialist advice','Close the ramp doors and leave'],b:1,w:'Battery fires can need a lot of water and can re-ignite. Smoke in a basement is a serious hazard to crews.'},
  {id:'rack',at:7,only:['factory'],who:'Site manager',t:'The manager says the racks hold pool chlorine and solvents.',o:['Ask for the manifest, warn crews and request hazmat and scientific support','Attack harder to finish before it spreads','Wait for a senior officer to decide'],b:0,w:'The manifest tells you what you have. Run-off and mixed chemicals change the plan and the exclusion zone.'},
  {id:'carers',at:5,only:['care'],who:'Duty nurse',t:'Eleven residents near the fire compartment cannot walk.',o:['Evacuate the whole building at once','Move them sideways through fire doors to the next compartment first','Leave them until the fire is out'],b:1,w:'Moving people sideways into the next fire compartment is faster and safer than carrying them outside.'}
-];
-
-const SRC_M='Public QFES manual, 2017',SRC_G='General practice, check QFD procedure',SRC_S='Study flashcards, check QFD procedure';
-const DOCTRINE=[
- {h:'Arrival and size-up',s:SRC_M,u:VFM,b:['The first crew on scene does the size-up. Crews report facts, not opinions.','The first arriving Incident Controller sends Firecom an arrival message with an arrival code and a short description.','Later appliances announce arrival with Code 8.','Ask: How big is it? What colour is the smoke? Where is it going? Who or what is threatened? Where is the water? What help do I need?']},
- {h:'Priorities and strategy',s:SRC_M,u:VFM,b:['Life first, then property, then everything else.','Strategies are extinguish, contain or observe.','Tactics are offensive or defensive.','State your mode of operation in your messages.']},
- {h:'Situation reports',s:SRC_M,u:VFM,b:['Send the first description as soon as practical.','Follow up once crews are tasked and size-up is complete.','After that, report about every 20 minutes or when something changes.','Reportable changes include injuries, a search starting or finishing, missing people accounted for, under control, and stop.']},
- {h:'Red Red Red',s:SRC_M,u:VFM,b:['Use it to break into radio traffic with a life-critical message.','A crew can start it. Only Firecom can declare or lift Code Red.','Everyone else keeps radio silence until Firecom lifts it.']},
- {h:'Incident management (AIIMS)',s:SRC_M,u:VFM,b:['One Incident Controller, management by objectives, span of control and delegation.','Level 1: local or initial resources, usually controlled in an hour or two.','Level 2: more resources, sectors and some functional roles filled.','Level 3: large, long or complex, with a full incident management team.']},
- {h:'Briefing with SMEACS',s:SRC_M,u:VFM,b:['Situation: what has happened, what is happening now, what may happen.','Mission: the objective in one sentence.','Execution: who is doing what and where.','Administration and logistics: water, air, relief, equipment.','Command and communications: structure, channels, command point.','Safety: hazards, exclusion zones, emergency signals.']},
- {h:'Radio codes',s:'Public QFES manual and scanner wiki. Older sources, check the current list',u:VFM,b:['Code 1: arrived. Give the address. No windscreen sit rep needed.','Code 2: arrived, incident in evidence, followed by a windscreen sit rep.','Code 4: leaving the incident and available.','Code 6: malicious false alarm, available.','Code 8: arrived, incident already being managed.','Code 30: proceeding under normal road rules.']},
- {h:'Asking for more help',s:SRC_M,u:VFM,b:['GARS is used early in an incident to ask for resources. It is not for long campaign events and is not a wildfire warning level.','Your request names the alarm level and any extra resources needed.','The Incident Controller decides what is needed to work safely.']},
- {h:'RECEO',s:'QFR marking tool, priorities as used in Element 7',b:['Rescue: confirm who is missing, then search and rescue.','Exposures: protect what the fire threatens, inside and out.','Containment: stop it spreading sideways or upwards.','Extinguishment: use enough water and the right medium.','Overhaul: find hidden fire, make safe and preserve the scene.']},
- {h:'High-rise fires',s:SRC_G,b:['Get information from the fire panel, wardens and building staff before committing crews above.','Do not take a lift to the fire floor. Stop below it and use the stairs.','Set up a forward point below the fire floor with spare air, hose and a relief team.','Boost the building hydrants. A pump tank will not supply upper floors.','Decide which stair is for attack and which is for people leaving.','Crews tire fast. Plan relief from the start.']},
- {h:'BA and crew safety',s:SRC_G,b:['Set up entry control before teams go in, and record names, air and time.','Teams stay together, carry a radio and take a charged line where there is fire.','Have a BA safety team (BAST) in place before a BA team leaves the control point, and replace it if it is tasked.','Bring teams out with air in reserve. Relief goes in before the old team leaves.']},
- {h:'Signs the building may fail',s:SRC_G,b:['Sagging floors or roof, cracks opening, doors that no longer fit, creaking or popping.','Lightweight trusses and unprotected steel can fail early.','If in doubt, get crews out, count them, then decide.']},
- {h:'Basement and car park fires',s:SRC_G,b:['Crews enter from above, through heat and smoke.','Find another way in and a way for smoke to get out first.','Expect long travel distances, poor radio coverage and heavy air use.','Electric cars can re-ignite. Plan for extended cooling and monitoring.']}
 ];
 
 const ACT_VER='Checked against the Act as in force 30 April 2026';
@@ -114,5 +91,5 @@ const LAWS=[
  ['Fire Services Regulation 2011 and other QFD laws','QFD’s own legislation page',QFDLEG],
  ['Work Health and Safety Act 2011','Duties to workers and others','https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-2011-018'],
  ['Work Health and Safety Regulation 2011','Detailed safety requirements','https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2011-0240'],
- ['QFES Firefighter Minimum Skills manual, 2017','The public manual used for parts of the Doctrine tab',VFM]
+ ['QFES Firefighter Minimum Skills manual, 2017','A public manual on basic skills',VFM]
 ];
