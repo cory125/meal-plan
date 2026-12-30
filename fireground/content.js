@@ -68,6 +68,7 @@ const INJECTS=[
 const CRIT_DEFAULT={
  note:'Draft practice criteria written for this app. This is not the QFD Station Officer Program marking guide.',
  3:[
+  ['Turnout','Tells Firecom the type of response and confirms channels','respond'],
   ['Arrival and size-up','Gives an arrival message promptly','arrival'],
   ['Arrival and size-up','Describes the building and conditions accurately','sizeup'],
   ['Arrival and size-up','Takes command and says so','command'],
@@ -79,6 +80,7 @@ const CRIT_DEFAULT={
   ['Tasking','Gets a hoseline to the fire','attack'],
   ['Tasking','Secures a water supply that suits the building','water'],
   ['Tasking','Searches the fire floor','search'],
+  ['Tasking','Accounts for everyone reported missing','missing'],
   ['Tasking','Protects people above the fire','above'],
   ['Crew safety','Has BA entry control in place when teams enter','baeco'],
   ['Crew safety','Has an emergency BA team ready','standby'],

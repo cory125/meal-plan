@@ -1,4 +1,4 @@
-const V='fireground-1',FILES=['./','index.html','style.css','content.js','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
+const V='fireground-2',FILES=['./','index.html','style.css','content.js','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fireground-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Newest copy first, saved copy when offline or slow.
