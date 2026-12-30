@@ -9,6 +9,6 @@ A personal meal planner that runs in a web browser and installs to a phone's Hom
 People's details stay on their own device. Nothing personal is stored here.
 
 - `fireground/`: a separate app, a structural command trainer. Its training text and GARS defaults are in `fireground/content.js`, and the marking tool is in `fireground/marking.js`
-  Doctrine notes are in `fireground/doctrine.js`. PDFs in `fireground/docs/` are unaltered and © State of Queensland, under the CC BY 4.0 or CC BY-ND 4.0 licence stated in each
+  Doctrine notes are in `fireground/doctrine.js`. PDFs in `fireground/docs/` are unaltered and © State of Queensland, under the CC BY 4.0 or CC BY-ND 4.0 licence stated in each (TacD 05.09.00, 15.01.00 and 18.01.00 state no licence)
 
 `fireground/library.json` holds the full wording of 21 documents and `marking-full.js` the full marking descriptors. Guides whose notices prohibit copying are not in this repository; the app loads them from a private file kept on the user's device.
