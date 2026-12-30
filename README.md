@@ -7,3 +7,5 @@ A personal meal planner that runs in a web browser and installs to a phone's Hom
 - `sw.js`: offline use and background updates
 
 People's details stay on their own device. Nothing personal is stored here.
+
+- `fireground/`: a separate app, a structural command trainer. Its training text, GARS defaults and draft marking criteria are in `fireground/content.js`
