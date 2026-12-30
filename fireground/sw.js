@@ -1,4 +1,4 @@
-const V='fireground-12',FILES=['./','index.html','style.css?v=12','content.js?v=12','doctrine.js?v=12','marking-full.js?v=12','library.json?v=12','marking.js?v=12','turnout.js?v=12','wordback.js?v=12','audio.js?v=12','photo.js?v=12','app.js?v=12','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
+const V='fireground-13',FILES=['./','index.html','style.css?v=13','content.js?v=13','doctrine.js?v=13','marking-full.js?v=13','library.json?v=13','marking.js?v=13','turnout.js?v=13','wordback.js?v=13','audio.js?v=13','photo.js?v=13','app.js?v=13','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','qr.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fireground-')&&n!==V&&n!=='fireground-docs').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Newest copy first, saved copy when offline or slow.
