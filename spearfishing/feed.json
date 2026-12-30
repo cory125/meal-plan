@@ -1,59 +1,59 @@
 {
- "checkedAt": "2026-12-30T03:34:45+10:00",
+ "checkedAt": "2026-12-31T03:34:38+10:00",
  "forecast": {
   "gold": {
    "days": [
     {
-     "date": "2026-12-30",
-     "seas": "1 to 1.5 m, rising to 1.5 to 2 m in the afternoon",
-     "swell": "East, below 1 m",
-     "weather": "Partly cloudy, chance of a thunderstorm",
-     "wind": "North, 15 to 20 knots"
-    },
-    {
      "date": "2026-12-31",
-     "seas": "1.5 m, rising to 1.5 to 2 m offshore north of Point Lookout",
+     "seas": "1 to 1.5 m, rising to 1.5 to 2 m offshore",
      "swell": "East, below 1 m",
-     "weather": "Mostly sunny, 60% chance of showers, chance of a thunderstorm late afternoon and evening",
-     "wind": "North, 15 to 25 knots"
+     "weather": "Mostly sunny, 60% chance of showers, chance of a thunderstorm with possible squalls late afternoon and evening",
+     "wind": "North, 15 to 20 knots, up to 25 knots offshore in the afternoon and evening"
     },
     {
      "date": "2027-01-01",
-     "seas": "1 to 1.5 m, rising to 1 to 2 m offshore",
-     "swell": "East, around 1 m",
-     "weather": "Partly cloudy, 80% chance of showers, chance of a thunderstorm in the morning",
-     "wind": "North, 20 to 25 knots, turning northwest 15 to 25 knots in the morning, then southeast 15 to 20 knots in the afternoon"
+     "seas": "1.5 to 2 m, easing to 1 to 1.5 m in the morning, then rising to 1.5 to 2 m in the afternoon",
+     "swell": "South, below 1 m inshore, rising to 1 to 1.5 m offshore by early evening, plus northeast to southeast around 1 m",
+     "weather": "Partly cloudy, 80% chance of showers, chance of a thunderstorm early morning",
+     "wind": "North to northwest, 15 to 25 knots, turning west to northwest 15 to 20 knots in the morning, then southeast 15 to 25 knots around midday"
+    },
+    {
+     "date": "2027-01-02",
+     "seas": "1 to 2 m",
+     "swell": "South, around 1 m inshore, rising to 1.5 to 2 m offshore",
+     "weather": "Sunny",
+     "wind": "Southeast, 15 to 20 knots"
     }
    ],
-   "issued": "Tuesday 29 December, 3:06 pm",
+   "issued": "Wednesday 30 December, 3:00 pm",
    "name": "Gold Coast waters, Cape Moreton to Point Danger",
    "url": "https://www.bom.gov.au/qld/forecasts/gold-coast-waters.shtml"
   },
   "sunshine": {
    "days": [
     {
-     "date": "2026-12-30",
-     "seas": "Around 1 m, rising to 1 to 1.5 m in the afternoon",
-     "swell": "East, below 1 m",
-     "weather": "Mostly sunny, chance of a thunderstorm",
-     "wind": "North, 15 to 20 knots"
-    },
-    {
      "date": "2026-12-31",
-     "seas": "1 to 2 m",
+     "seas": "1 to 1.5 m, rising to 1.5 to 2 m in the afternoon",
      "swell": "East, below 1 m",
-     "weather": "Partly cloudy, chance of a thunderstorm late afternoon and evening",
-     "wind": "North, 15 to 25 knots"
+     "weather": "Mostly sunny, 50% chance of showers in the evening, chance of a thunderstorm late afternoon and evening",
+     "wind": "North, 15 to 20 knots, up to 25 knots offshore in the afternoon and evening"
     },
     {
      "date": "2027-01-01",
-     "seas": "1 to 1.5 m",
-     "swell": "East, below 1 m",
-     "weather": "Partly cloudy, 90% chance of showers, chance of a thunderstorm",
-     "wind": "North to northwest, 15 to 20 knots, shifting southeast in the evening"
+     "seas": "1 to 1.5 m, easing to about 1 m around midday, then rising to 1 to 2 m in the afternoon",
+     "swell": "South, around 1 m offshore",
+     "weather": "Partly cloudy, 80% chance of showers, chance of thunderstorms in the morning and afternoon",
+     "wind": "North, 15 to 20 knots, turning northwest before dawn, then southeast 15 to 25 knots by midday, up to 30 knots offshore south of Maroochydore in the late afternoon"
+    },
+    {
+     "date": "2027-01-02",
+     "seas": "1.5 to 2 m",
+     "swell": "South, around 1 m inshore, rising to 1 to 2 m offshore",
+     "weather": "Mostly sunny",
+     "wind": "Southeast, 15 to 20 knots"
     }
    ],
-   "issued": "Tuesday 29 December, 3:07 pm",
+   "issued": "Thursday 31 December, 3:00 am",
    "name": "Sunshine Coast waters, Double Island Point to Cape Moreton",
    "url": "https://www.bom.gov.au/qld/forecasts/sunshine-coast-waters.shtml"
   }
@@ -64,27 +64,11 @@
    "place": "Bribie Island",
    "text": "A public shark-bite kit was stolen less than two weeks after it was installed.",
    "url": "https://www.abc.net.au/news/2026-12-23/sunshine-coast-local-news-briefing/107530794"
-  },
-  {
-   "date": "2026-12-16",
-   "place": "South East Queensland",
-   "text": "Drone patrols expanded to 31 Queensland beaches for summer, with Mooloolaba and Maroochydore added.",
-   "url": "https://www.indailyqld.com.au/news/just-in/2026/12/16/jaw-dropping-shark-watch-for-queensland-beaches"
   }
  ],
  "tides": {
   "bar": {
    "highs": [
-    {
-     "date": "2026-12-30",
-     "m": 1.9,
-     "time": "02:16"
-    },
-    {
-     "date": "2026-12-30",
-     "m": 2.22,
-     "time": "14:21"
-    },
     {
      "date": "2026-12-31",
      "m": 1.92,
@@ -124,6 +108,26 @@
      "date": "2027-01-03",
      "m": 1.7,
      "time": "18:17"
+    },
+    {
+     "date": "2027-01-04",
+     "m": 2.28,
+     "time": "07:21"
+    },
+    {
+     "date": "2027-01-04",
+     "m": 1.69,
+     "time": "19:15"
+    },
+    {
+     "date": "2027-01-05",
+     "m": 2.35,
+     "time": "08:06"
+    },
+    {
+     "date": "2027-01-05",
+     "m": 1.72,
+     "time": "20:05"
     }
    ],
    "name": "Brisbane Bar",
@@ -131,16 +135,6 @@
   },
   "mooloolaba": {
    "highs": [
-    {
-     "date": "2026-12-30",
-     "m": 1.33,
-     "time": "00:48"
-    },
-    {
-     "date": "2026-12-30",
-     "m": 1.6,
-     "time": "13:02"
-    },
     {
      "date": "2026-12-31",
      "m": 1.35,
@@ -200,6 +194,36 @@
      "date": "2027-01-05",
      "m": 1.22,
      "time": "18:27"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 1.86,
+     "time": "07:20"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 1.25,
+     "time": "19:09"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 1.91,
+     "time": "07:55"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 1.29,
+     "time": "19:49"
+    },
+    {
+     "date": "2027-01-08",
+     "m": 1.94,
+     "time": "08:29"
+    },
+    {
+     "date": "2027-01-08",
+     "m": 1.31,
+     "time": "20:27"
     }
    ],
    "name": "Mooloolaba",
@@ -207,16 +231,6 @@
   },
   "seaway": {
    "highs": [
-    {
-     "date": "2026-12-30",
-     "m": 1.2,
-     "time": "01:14"
-    },
-    {
-     "date": "2026-12-30",
-     "m": 1.45,
-     "time": "13:08"
-    },
     {
      "date": "2026-12-31",
      "m": 1.23,
@@ -266,11 +280,27 @@
      "date": "2027-01-04",
      "m": 1.02,
      "time": "18:04"
+    },
+    {
+     "date": "2027-01-05",
+     "m": 1.6,
+     "time": "06:51"
+    },
+    {
+     "date": "2027-01-05",
+     "m": 1.05,
+     "time": "18:51"
     }
    ],
    "name": "Gold Coast Seaway",
    "url": "https://tides.willyweather.com.au/qld/gold-coast/gold-coast-seaway.html"
   }
  },
- "warnings": []
+ "warnings": [
+  {
+   "text": "Strong wind warning for Friday 1 January for Sunshine Coast waters, Moreton Bay and Gold Coast waters.",
+   "until": "2027-01-01",
+   "url": "https://www.bom.gov.au/qld/warnings/"
+  }
+ ]
 }
