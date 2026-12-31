@@ -1,43 +1,36 @@
 {
- "checkedAt": "2026-12-31T03:34:38+10:00",
+ "checkedAt": "2027-01-01T03:35:05+10:00",
  "forecast": {
   "gold": {
    "days": [
     {
-     "date": "2026-12-31",
-     "seas": "1 to 1.5 m, rising to 1.5 to 2 m offshore",
-     "swell": "East, below 1 m",
-     "weather": "Mostly sunny, 60% chance of showers, chance of a thunderstorm with possible squalls late afternoon and evening",
-     "wind": "North, 15 to 20 knots, up to 25 knots offshore in the afternoon and evening"
-    },
-    {
      "date": "2027-01-01",
      "seas": "1.5 to 2 m, easing to 1 to 1.5 m in the morning, then rising to 1.5 to 2 m in the afternoon",
-     "swell": "South, below 1 m inshore, rising to 1 to 1.5 m offshore by early evening, plus northeast to southeast around 1 m",
-     "weather": "Partly cloudy, 80% chance of showers, chance of a thunderstorm early morning",
-     "wind": "North to northwest, 15 to 25 knots, turning west to northwest 15 to 20 knots in the morning, then southeast 15 to 25 knots around midday"
+     "swell": "South, below 1 m inshore, rising to 1 to 1.5 m offshore by early evening, plus east to northeast around 1 m",
+     "weather": "Partly cloudy, 80% chance of showers, chance of thunderstorms in the morning",
+     "wind": "North, 15 to 20 knots, turning northwest 15 to 25 knots before dawn, then southeast in the late morning, up to 30 knots inshore in the early afternoon, possible squalls with the change"
     },
     {
      "date": "2027-01-02",
-     "seas": "1 to 2 m",
-     "swell": "South, around 1 m inshore, rising to 1.5 to 2 m offshore",
-     "weather": "Sunny",
+     "seas": "1 to 1.5 m",
+     "swell": "South, around 1 m inshore, rising to 1 to 2 m offshore, plus east to northeast around 1 m",
+     "weather": "Mostly sunny",
      "wind": "Southeast, 15 to 20 knots"
+    },
+    {
+     "date": "2027-01-03",
+     "seas": "Around 1 m",
+     "swell": "Southeast, 1 to 1.5 m, dropping below 0.5 m in the morning, plus a second southeast swell around 1 m inshore, rising to 1 to 1.5 m offshore in the morning",
+     "weather": "Mostly sunny",
+     "wind": "East to southeast, 10 to 15 knots"
     }
    ],
-   "issued": "Wednesday 30 December, 3:00 pm",
+   "issued": "Thursday 31 December, 3:00 pm",
    "name": "Gold Coast waters, Cape Moreton to Point Danger",
    "url": "https://www.bom.gov.au/qld/forecasts/gold-coast-waters.shtml"
   },
   "sunshine": {
    "days": [
-    {
-     "date": "2026-12-31",
-     "seas": "1 to 1.5 m, rising to 1.5 to 2 m in the afternoon",
-     "swell": "East, below 1 m",
-     "weather": "Mostly sunny, 50% chance of showers in the evening, chance of a thunderstorm late afternoon and evening",
-     "wind": "North, 15 to 20 knots, up to 25 knots offshore in the afternoon and evening"
-    },
     {
      "date": "2027-01-01",
      "seas": "1 to 1.5 m, easing to about 1 m around midday, then rising to 1 to 2 m in the afternoon",
@@ -69,16 +62,6 @@
  "tides": {
   "bar": {
    "highs": [
-    {
-     "date": "2026-12-31",
-     "m": 1.92,
-     "time": "03:19"
-    },
-    {
-     "date": "2026-12-31",
-     "m": 2.03,
-     "time": "15:12"
-    },
     {
      "date": "2027-01-01",
      "m": 1.98,
@@ -135,16 +118,6 @@
   },
   "mooloolaba": {
    "highs": [
-    {
-     "date": "2026-12-31",
-     "m": 1.35,
-     "time": "02:03"
-    },
-    {
-     "date": "2026-12-31",
-     "m": 1.45,
-     "time": "13:59"
-    },
     {
      "date": "2027-01-01",
      "m": 1.41,
@@ -232,16 +205,6 @@
   "seaway": {
    "highs": [
     {
-     "date": "2026-12-31",
-     "m": 1.23,
-     "time": "02:21"
-    },
-    {
-     "date": "2026-12-31",
-     "m": 1.28,
-     "time": "14:00"
-    },
-    {
      "date": "2027-01-01",
      "m": 1.31,
      "time": "03:30"
@@ -290,6 +253,16 @@
      "date": "2027-01-05",
      "m": 1.05,
      "time": "18:51"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 1.64,
+     "time": "07:29"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 1.08,
+     "time": "19:32"
     }
    ],
    "name": "Gold Coast Seaway",
@@ -298,7 +271,7 @@
  },
  "warnings": [
   {
-   "text": "Strong wind warning for Friday 1 January for Sunshine Coast waters, Moreton Bay and Gold Coast waters.",
+   "text": "Strong wind warning for Friday 1 January for Gold Coast waters and Moreton Bay.",
    "until": "2027-01-01",
    "url": "https://www.bom.gov.au/qld/warnings/"
   }
