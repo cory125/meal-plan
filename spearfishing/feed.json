@@ -1,52 +1,59 @@
 {
- "checkedAt": "2027-01-01T03:35:05+10:00",
+ "checkedAt": "2027-01-02T03:34:46+10:00",
  "forecast": {
   "gold": {
    "days": [
     {
-     "date": "2027-01-01",
-     "seas": "1.5 to 2 m, easing to 1 to 1.5 m in the morning, then rising to 1.5 to 2 m in the afternoon",
-     "swell": "South, below 1 m inshore, rising to 1 to 1.5 m offshore by early evening, plus east to northeast around 1 m",
-     "weather": "Partly cloudy, 80% chance of showers, chance of thunderstorms in the morning",
-     "wind": "North, 15 to 20 knots, turning northwest 15 to 25 knots before dawn, then southeast in the late morning, up to 30 knots inshore in the early afternoon, possible squalls with the change"
-    },
-    {
      "date": "2027-01-02",
      "seas": "1 to 1.5 m",
-     "swell": "South, around 1 m inshore, rising to 1 to 2 m offshore, plus east to northeast around 1 m",
+     "swell": "South, around 1 m inshore, rising to 1.5 to 2 m offshore",
      "weather": "Mostly sunny",
-     "wind": "Southeast, 15 to 20 knots"
+     "wind": "South to southeast, 15 to 20 knots, turning east to southeast 10 to 15 knots in the afternoon and evening"
     },
     {
      "date": "2027-01-03",
-     "seas": "Around 1 m",
-     "swell": "Southeast, 1 to 1.5 m, dropping below 0.5 m in the morning, plus a second southeast swell around 1 m inshore, rising to 1 to 1.5 m offshore in the morning",
+     "seas": "Below 1 m",
+     "swell": "Southeast, 1.5 m, easing to around 1 m in the morning, plus a second swell below 0.5 m, becoming southeast 1 to 1.5 m in the morning",
      "weather": "Mostly sunny",
      "wind": "East to southeast, 10 to 15 knots"
+    },
+    {
+     "date": "2027-01-04",
+     "seas": "Around 1 m",
+     "swell": "Southeast, around 1 m inshore, rising to 1 to 1.5 m offshore",
+     "weather": "Partly cloudy",
+     "wind": "East to southeast, below 10 knots, rising to 10 to 15 knots in the morning"
     }
    ],
-   "issued": "Thursday 31 December, 3:00 pm",
+   "issued": "Saturday 2 January, 3:00 am",
    "name": "Gold Coast waters, Cape Moreton to Point Danger",
    "url": "https://www.bom.gov.au/qld/forecasts/gold-coast-waters.shtml"
   },
   "sunshine": {
    "days": [
     {
-     "date": "2027-01-01",
-     "seas": "1 to 1.5 m, easing to about 1 m around midday, then rising to 1 to 2 m in the afternoon",
-     "swell": "South, around 1 m offshore",
-     "weather": "Partly cloudy, 80% chance of showers, chance of thunderstorms in the morning and afternoon",
-     "wind": "North, 15 to 20 knots, turning northwest before dawn, then southeast 15 to 25 knots by midday, up to 30 knots offshore south of Maroochydore in the late afternoon"
+     "date": "2027-01-02",
+     "seas": "1 to 1.5 m",
+     "swell": "South to southeast, around 1 m inshore, rising to 1.5 to 2 m offshore",
+     "weather": "Mostly sunny",
+     "wind": "Southeast, 15 to 20 knots"
     },
     {
-     "date": "2027-01-02",
-     "seas": "1.5 to 2 m",
-     "swell": "South, around 1 m inshore, rising to 1 to 2 m offshore",
+     "date": "2027-01-03",
+     "seas": "Around 1 m",
+     "swell": "Southeast, 1 to 1.5 m, easing below 1 m in the morning, plus a second swell below 0.5 m, becoming southeast 1 to 1.5 m in the morning",
      "weather": "Mostly sunny",
+     "wind": "Southeast, 10 to 15 knots, turning east in the evening"
+    },
+    {
+     "date": "2027-01-04",
+     "seas": "Around 1 m, rising to 1 to 1.5 m offshore north of Maroochydore in the afternoon",
+     "swell": "Southeast, 1 to 1.5 m, easing to around 1 m in the afternoon",
+     "weather": "Partly cloudy",
      "wind": "Southeast, 15 to 20 knots"
     }
    ],
-   "issued": "Thursday 31 December, 3:00 am",
+   "issued": "Saturday 2 January, 3:00 am",
    "name": "Sunshine Coast waters, Double Island Point to Cape Moreton",
    "url": "https://www.bom.gov.au/qld/forecasts/sunshine-coast-waters.shtml"
   }
@@ -62,16 +69,6 @@
  "tides": {
   "bar": {
    "highs": [
-    {
-     "date": "2027-01-01",
-     "m": 1.98,
-     "time": "04:27"
-    },
-    {
-     "date": "2027-01-01",
-     "m": 1.87,
-     "time": "16:09"
-    },
     {
      "date": "2027-01-02",
      "m": 2.07,
@@ -111,6 +108,26 @@
      "date": "2027-01-05",
      "m": 1.72,
      "time": "20:05"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 2.4,
+     "time": "08:46"
+    },
+    {
+     "date": "2027-01-06",
+     "m": 1.75,
+     "time": "20:48"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 2.43,
+     "time": "09:24"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 1.79,
+     "time": "21:25"
     }
    ],
    "name": "Brisbane Bar",
@@ -118,16 +135,6 @@
   },
   "mooloolaba": {
    "highs": [
-    {
-     "date": "2027-01-01",
-     "m": 1.41,
-     "time": "03:16"
-    },
-    {
-     "date": "2027-01-01",
-     "m": 1.32,
-     "time": "14:55"
-    },
     {
      "date": "2027-01-02",
      "m": 1.5,
@@ -205,16 +212,6 @@
   "seaway": {
    "highs": [
     {
-     "date": "2027-01-01",
-     "m": 1.31,
-     "time": "03:30"
-    },
-    {
-     "date": "2027-01-01",
-     "m": 1.16,
-     "time": "14:59"
-    },
-    {
      "date": "2027-01-02",
      "m": 1.39,
      "time": "04:32"
@@ -263,17 +260,21 @@
      "date": "2027-01-06",
      "m": 1.08,
      "time": "19:32"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 1.68,
+     "time": "08:04"
+    },
+    {
+     "date": "2027-01-07",
+     "m": 1.11,
+     "time": "20:09"
     }
    ],
    "name": "Gold Coast Seaway",
-   "url": "https://tides.willyweather.com.au/qld/gold-coast/gold-coast-seaway.html"
+   "url": "https://www.bom.gov.au/australia/tides/print.php?aac=QLD_TP011&type=tide&region=QLD&tz=Australia%2FBrisbane&days=7"
   }
  },
- "warnings": [
-  {
-   "text": "Strong wind warning for Friday 1 January for Gold Coast waters and Moreton Bay.",
-   "until": "2027-01-01",
-   "url": "https://www.bom.gov.au/qld/warnings/"
-  }
- ]
+ "warnings": []
 }
