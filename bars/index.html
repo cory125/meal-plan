@@ -45,7 +45,7 @@ header{background:var(--wine);color:#fff}header .in{padding-top:22px;position:re
 </style>
 <div id="bar"><div class="in"><div class="scroll" id="regions" role="group" aria-label="Region"></div><div class="scroll" id="kinds" role="group" aria-label="Filters" style="margin-top:6px"></div></div></div>
 <section id="now" aria-labelledby="nowh" hidden><div class="in"><h2 id="nowh">On today</h2><ul id="nowl"></ul></div></section>
-<main class="in"><div class="tools"><input id="q" type="search" placeholder="Search bars, suburbs, drinks" aria-label="Search"><select id="sort" aria-label="Sort by"><option value="rate">Top rated<option value="near">Nearest<option value="name">A to Z</select></div>
+<main class="in"><div class="tools"><input id="q" type="search" placeholder="Search bars, suburbs, drinks" aria-label="Search"><select id="sort" aria-label="Sort by"><option value="rate">Top rated<option value="near">Nearest to me<option value="name">A to Z</select></div>
 <p class="m" id="count" role="status">Loading bars.</p><div id="grid"></div></main>
 <style>footer{background:var(--wine);color:#ffdcdc;padding:26px 0 40px}footer a{color:#fff}footer p+p{margin-top:8px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,680px);max-width:none;max-height:none;height:100dvh;margin:0 auto;overflow-y:auto}dialog::backdrop{background:#2f0616cc}@media(min-width:760px){dialog{height:auto;max-height:92dvh;margin:auto;border-radius:22px}}
@@ -65,7 +65,9 @@ const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const SET={beach:'Beachside',water:'Waterfront',rooftop:'Rooftop',under:'Underground',lane:'Laneway',hidden:'Hidden',heritage:'Heritage building',hotel:'Hotel bar',vineyard:'Vineyard',village:'Village street',city:'City street',warehouse:'Warehouse'};
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('bars:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bars:'+k,JSON.stringify(v))}catch{}}};
-let D=null,F={special:{},events:[],news:[],overrides:{}},me=null,saved=new Set(ls.get('saved',[])),S={region:'All',wine:0,cocktail:0,open:0,saved:0,book:0,free:0,set:'',q:'',sort:'rate',...ls.get('filters',{}),q:''};if(S.sort=='near')S.sort='rate';
+let D=null,F={special:{},events:[],news:[],overrides:{}},me=null,asked=0,S={region:'All',wine:0,cocktail:0,open:0,book:0,free:0,set:'',q:'',sort:'rate',...ls.get('filters',{}),q:''};if(S.sort=='near')S.sort='rate';delete S.saved;try{localStorage.removeItem('bars:saved')}catch{}
+/* "Nearest" always means nearest to the device that is asking. The position stays in this page's memory and is never stored or sent. */
+const NEAR=/\b(near(est|by)?|closest)\b/i,isNear=()=>S.sort=='near'||NEAR.test(S.q);
 /* Queensland has no daylight saving, so Brisbane time is always UTC+10. */
 const bne=()=>{const d=new Date(Date.now()+36e5*10);return{dow:d.getUTCDay(),h:d.getUTCHours()+d.getUTCMinutes()/60,iso:d.toISOString().slice(0,10)}};
 const shift=(iso,n)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
@@ -87,13 +89,13 @@ const art=v=>{const s=v.sets,sky=s.includes('under')?'#47071d':s.includes('beach
 const pic=v=>`${art(v)}${url(v.photo)?`<img src="${url(v.photo)}" alt="Inside or outside ${e(v.name)}" loading="lazy" referrerpolicy="no-referrer">`:''}`;
 const stars=v=>`<span class="rt"><span class="stars" style="--p:${(+v.rating||0)*20}%" aria-hidden="true"></span><span>${(+v.rating||0).toFixed(1)}<span class="m"> out of 5 (${(+v.reviews||0).toLocaleString('en-AU')})</span></span></span>`;
 const freeNear=v=>near(v,D.parking.filter(p=>p[3]=='free'),1.2)[0];
-function list(){const q=S.q.trim().toLowerCase();let a=D.venues.filter(v=>(S.region=='All'||v.region==S.region)&&(!S.wine||v.kind.includes('wine'))&&(!S.cocktail||v.kind.includes('cocktail'))&&(!S.open||state(v).o)&&(!S.saved||saved.has(v.id))&&(!S.book||v.book)&&(!S.free||freeNear(v))&&(!S.set||v.sets.includes(S.set)||S.set=='beach'&&v.sets.includes('water'))&&(!q||[v.name,v.area,v.region,v.where,v.about,...v.sets.map(s=>SET[s]),...v.menu.drinks.flat(),...v.menu.food.flat()].join(' ').toLowerCase().includes(q)));
- const d=v=>km(me[0],me[1],v.lat,v.lon);return a.sort((x,y)=>S.sort=='near'&&me?d(x)-d(y):S.sort=='name'?x.name.localeCompare(y.name):y.rating-x.rating||y.reviews-x.reviews)}
-function card(v){const s=state(v);return`<button class="c" data-id="${e(v.id)}"><span class="ph">${pic(v)}<span class="st ${s.c}">${s.t}</span></span><span class="b"><h3>${e(v.name)}</h3>${stars(v)}<span>${v.sets.map(x=>SET[x]).join(', ')}</span><span class="m">${e(v.area)}${me&&S.sort=='near'?', '+km(me[0],me[1],v.lat,v.lon).toFixed(1)+' km away':''}</span></span></button>`}
+function list(){const q=(NEAR.test(S.q)?S.q.replace(/\b(near(est|by)?|closest|to|me|bars?|the)\b/gi,' ').replace(/\s+/g,' '):S.q).trim().toLowerCase();let a=D.venues.filter(v=>(S.region=='All'||v.region==S.region)&&(!S.wine||v.kind.includes('wine'))&&(!S.cocktail||v.kind.includes('cocktail'))&&(!S.open||state(v).o)&&(!S.book||v.book)&&(!S.free||freeNear(v))&&(!S.set||v.sets.includes(S.set)||S.set=='beach'&&v.sets.includes('water'))&&(!q||[v.name,v.area,v.region,v.where,v.about,...v.sets.map(s=>SET[s]),...v.menu.drinks.flat(),...v.menu.food.flat()].join(' ').toLowerCase().includes(q)));
+ const d=v=>km(me[0],me[1],v.lat,v.lon);return a.sort((x,y)=>isNear()&&me?d(x)-d(y):S.sort=='name'?x.name.localeCompare(y.name):y.rating-x.rating||y.reviews-x.reviews)}
+function card(v){const s=state(v);return`<button class="c" data-id="${e(v.id)}"><span class="ph">${pic(v)}<span class="st ${s.c}">${s.t}</span></span><span class="b"><h3>${e(v.name)}</h3>${stars(v)}<span>${v.sets.map(x=>SET[x]).join(', ')}</span><span class="m">${e(v.area)}${me&&isNear()?', '+km(me[0],me[1],v.lat,v.lon).toFixed(1)+' km from you':''}</span></span></button>`}
 function chips(){$('regions').innerHTML=['All','Gold Coast','Brisbane','Sunshine Coast','Toowoomba'].map(r=>`<button data-r="${r}" aria-pressed="${S.region==r}">${r}</button>`).join('');
- $('kinds').innerHTML=[['open','Open now'],['cocktail','Cocktails'],['wine','Wine'],['book','Takes bookings'],['free','Free parking nearby'],['saved','Saved']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${!!S[k]}">${t}</button>`).join('')+(S.set?`<button data-k="set" aria-pressed="true">${SET[S.set]} ×</button>`:'');
+ $('kinds').innerHTML=[['open','Open now'],['cocktail','Cocktails'],['wine','Wine'],['book','Takes bookings'],['free','Free parking nearby']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${!!S[k]}">${t}</button>`).join('')+(S.set?`<button data-k="set" aria-pressed="true">${SET[S.set]} ×</button>`:'');
  document.querySelectorAll('#scene [data-set]').forEach(g=>{const on=g.dataset.set==S.set;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)})}
-function draw(){if(!D)return;chips();const a=list();$('count').textContent=a.length?a.length+(a.length==1?' bar':' bars')+', '+a.filter(v=>state(v).o).length+' open right now':'No bars match. Try removing a filter.';$('grid').innerHTML=a.map(card).join('');
+function draw(){if(!D)return;chips();const a=list();$('count').textContent=a.length?a.length+(a.length==1?' bar':' bars')+', '+a.filter(v=>state(v).o).length+' open right now'+(me&&isNear()?', nearest to you first':''):'No bars match. Try removing a filter.';$('grid').innerHTML=a.map(card).join('');
  const n=bne(),by=Object.fromEntries(D.venues.map(v=>[v.id,v])),ok=v=>v&&(S.region=='All'||v.region==S.region);
  const ev=F.events.filter(x=>x.days?.includes(n.dow)&&ok(by[x.id])&&hoursOn(by[x.id],n.iso).length),nw=F.news.filter(x=>x.date>=shift(n.iso,-7)&&ok(by[x.id])),cl=D.venues.filter(v=>ok(v)&&F.special?.[n.iso]?.[v.id]==='closed');
  const row=(v,t)=>`<li><button data-id="${e(v.id)}">${e(v.name)}</button> ${e(t)}</li>`;
@@ -106,7 +108,7 @@ function show(id){const v=D.venues.find(x=>x.id==id);if(!v)return;cur=v;const s=
  const pk=(x,l,c)=>`<div class="g"><i class="${c}">${l}</i><div><a href="${e(dirTo(x.p))}">${e(x.p[0])}</a><br>${walk(x.d)}. ${e(x.p[4])}.</div></div>`;
  const site=url(v.site),book=url(v.book),tel=v.tel?v.tel.replace(/\s/g,''):'';
  $('body').innerHTML=`<div class="ph">${pic(v)}<span class="st ${s.c}">${s.t}</span></div><div class="d"><div><h2 id="dn" tabindex="-1">${e(v.name)}</h2>${stars(v)}<p style="margin-top:8px">${e(v.about)}</p></div>
- <div class="acts">${book?`<a class="btn" href="${book}">Book a table</a>`:`<a class="btn" href="${e(dir(v,'driving'))}">Get directions</a>`}<button data-jump="menu" class="q">Menu</button>${tel?`<a class="btn q" href="tel:${e(tel)}">Call ${e(v.tel)}</a>`:''}${book?`<a class="btn q" href="${e(dir(v,'driving'))}">Directions</a>`:''}${site?`<a class="btn q" href="${site}">Website</a>`:''}<button class="q" id="sv" aria-pressed="${saved.has(v.id)}">${saved.has(v.id)?'Saved':'Save'}</button><a class="btn q" href="${e(gmap(v))}">Photos and reviews</a></div>
+ <div class="acts">${book?`<a class="btn" href="${book}">Book a table</a>`:`<a class="btn" href="${e(dir(v,'driving'))}">Get directions</a>`}<button data-jump="menu" class="q">Menu</button>${tel?`<a class="btn q" href="tel:${e(tel)}">Call ${e(v.tel)}</a>`:''}${book?`<a class="btn q" href="${e(dir(v,'driving'))}">Directions</a>`:''}${site?`<a class="btn q" href="${site}">Website</a>`:''}<a class="btn q" href="${e(gmap(v))}">Photos and reviews</a></div>
  ${book?'':`<p class="m">${v.walkins?'Walk-ins only. This venue doesn’t take table bookings.':'No online booking page found.'+(tel?' Call to ask about a table.':'')}</p>`}
  <section><h3>Location</h3><p><b>${v.sets.map(x=>SET[x]).join(', ')}.</b> ${e(v.where)}.</p><p class="m">${e(v.addr)}</p><button class="q" id="mp" style="margin-top:10px">Show map</button><div id="mapbox"></div></section>
  <section id="menu"><h3>Menu</h3><div id="mn"></div><p class="m" style="margin:10px 0">${e(v.menu.src)}</p><div class="row">${v.menu.links.filter(l=>url(l[1])).map(l=>`<a class="btn" href="${url(l[1])}">${e(l[0])}</a>`).join('')||`<a class="btn q" href="${e(gmap(v))}">Look for the menu on Google</a>`}</div></section>
@@ -118,19 +120,21 @@ document.addEventListener('error',x=>{if(x.target.tagName=='IMG')x.target.remove
 document.addEventListener('click',x=>{const t=x.target.closest('button,[data-set]');if(!t)return;
  if(t.dataset.id)return show(t.dataset.id);if(t.dataset.t)return menu(cur,t.dataset.t);if(t.dataset.jump)return $('menu').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  if(t.id=='x')return $('dlg').close();
- if(t.id=='sv'){saved.has(cur.id)?saved.delete(cur.id):saved.add(cur.id);ls.set('saved',[...saved]);t.textContent=saved.has(cur.id)?'Saved':'Save';t.setAttribute('aria-pressed',saved.has(cur.id));return draw()}
  if(t.id=='mp'){$('mapbox').innerHTML=`<iframe title="Map of ${e(cur.name)}" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cur.name+', '+cur.addr)}&z=16&output=embed"></iframe>`;t.remove();return}
  if(t.dataset.r)S.region=t.dataset.r;else if(t.dataset.k=='set')S.set='';else if(t.dataset.k)S[t.dataset.k]=S[t.dataset.k]?0:1;else if(t.dataset.set)S.set=S.set==t.dataset.set?'':t.dataset.set;else return;ls.set('filters',S);draw()});
 $('scene').addEventListener('keydown',x=>{if(x.key=='Enter'||x.key==' '){x.preventDefault();x.target.closest('[data-set]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('dlg').addEventListener('click',x=>{if(x.target==$('dlg'))$('dlg').close()});$('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
-$('q').addEventListener('input',x=>{S.q=x.target.value;draw()});$('sort').value=S.sort;
-$('sort').addEventListener('change',x=>{const v=x.target.value,set=()=>{S.sort=v;ls.set('filters',S);draw()};if(v!='near')return set();const no=()=>{x.target.value=S.sort=='near'?'rate':S.sort;$('count').textContent='Your location isn’t available. Allow location for this site, then choose Nearest again.'};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];set()},no,{timeout:12000,maximumAge:3e5})});
+let typing;
+function locate(){asked=1;S.region='All';const no=()=>{me=null;if(S.sort=='near'){S.sort='rate';$('sort').value='rate'}draw();$('count').textContent='Your location isn’t available, so these are in rating order. Allow location for this site, then choose Nearest again.'};
+ if(!navigator.geolocation)return no();$('count').textContent='Finding your location.';navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];draw()},no,{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+$('q').addEventListener('input',x=>{S.q=x.target.value;draw();clearTimeout(typing);if(!NEAR.test(S.q)){if(S.sort!='near')asked=0}else if(!asked)typing=setTimeout(locate,500)});$('sort').value=S.sort;
+$('sort').addEventListener('change',x=>{S.sort=x.target.value;ls.set('filters',S);if(S.sort=='near')locate();else draw()});
 async function load(){const g=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
  try{const[d,f]=await Promise.all([g('venues.json'),g('feed.json').catch(()=>null)]);if(f)F={special:{},events:[],news:[],overrides:{},...f};
   for(const v of d.venues){const o=F.overrides?.[v.id];if(o&&typeof o=='object')for(const k of['rating','reviews','hours','photo','book','tel','site','menu','walkins','about'])if(o[k]!=null)v[k]=o[k]}
   d.venues=d.venues.filter(v=>!F.overrides?.[v.id]?.closedForGood);D=d;draw()}catch{if(!D)$('count').textContent='The bars could not load. Check your connection and refresh.'}}
 load().then(()=>{const h=location.hash.slice(1);if(D&&h)show(h)});addEventListener('hashchange',()=>D&&location.hash.length>1&&show(location.hash.slice(1)));
-setInterval(()=>{if(!document.hidden)draw()},6e4);setInterval(load,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+setInterval(()=>{if(!document.hidden)draw()},6e4);setInterval(load,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();if(isNear()&&me)navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];draw()},()=>{},{timeout:15000,maximumAge:0})}});
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
