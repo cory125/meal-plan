@@ -16,4 +16,4 @@ The Turnout tab and its PDF writer are in `fireground/turnout.js`; the call type
 
 `fireground/library.json` holds the full wording of 21 documents and `marking-full.js` the full marking descriptors. Guides whose notices prohibit copying are not in this repository; the app loads them from a private file kept on the user's device.
 
-- `bars/`: Top Shelf, a separate guide to wine and cocktail bars. `venues.json` holds the bars, parking and stops, and `feed.json` holds the regular updates
+- `bars/`: forwards old links to Top Shelf, which now has its own repository, `Top-shelf`
