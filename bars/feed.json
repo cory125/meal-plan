@@ -1,0 +1,69 @@
+{
+ "checkedAt": "2027-01-02T16:12:00+10:00",
+ "special": {
+  "2027-01-02": {
+   "burly": "closed",
+   "wineology": "closed",
+   "pressd": "closed"
+  },
+  "2027-01-03": {
+   "wineology": "closed"
+  },
+  "2027-01-04": {
+   "soko": "closed",
+   "lina": "closed"
+  }
+ },
+ "events": [
+  {
+   "id": "kirra",
+   "days": [
+    3
+   ],
+   "text": "Steak night from 5pm, $28",
+   "url": "https://kirrabeachhouse.com/"
+  },
+  {
+   "id": "kirra",
+   "days": [
+    4
+   ],
+   "text": "Pizza Social from 5pm, $19 pizzas",
+   "url": "https://kirrabeachhouse.com/"
+  },
+  {
+   "id": "paloma",
+   "days": [
+    3
+   ],
+   "text": "Cheeseburger night from 4pm",
+   "url": "https://www.palomawinebar.com/menu"
+  },
+  {
+   "id": "sueno",
+   "days": [
+    0
+   ],
+   "text": "Sunday Sesión on the rooftop from 2pm",
+   "url": "https://www.friendsof.com.au/venues/sueno"
+  },
+  {
+   "id": "roosevelt",
+   "days": [
+    5,
+    6
+   ],
+   "text": "Live DJ",
+   "url": "https://gennarigroup.com.au/roosevelt-lounge-broadbeach"
+  }
+ ],
+ "news": [
+  {
+   "date": "2027-01-02",
+   "id": "estancia",
+   "text": "Reopens today after the Christmas break, Thursday to Sunday from 4pm",
+   "url": ""
+  }
+ ],
+ "overrides": {}
+}
